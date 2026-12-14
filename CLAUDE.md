@@ -38,6 +38,8 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 
 Adding a lesson should only ever mean editing a data file. Each data file's comment explains the fields.
 
+Private details (school email etc.) live in `CLAUDE.local.md`, which is git-ignored and never pushed.
+
 ## Content rules
 - Add lessons/readings/projects **one at a time, only when he asks** for that specific one.
 - **Teacher's Slides only after class**, when he says so (leave `slides:''` until then).
@@ -46,8 +48,8 @@ Adding a lesson should only ever mean editing a data file. Each data file's comm
   his choice, so he keeps his materials if he changes schools). Social Studies has its own Drive folder.
   The "Class Hub Planner" sheet only holds links that are not in that Drive folder.
 - Drive access rule: **"1 Student" folders, One Pager / Spanish folders and slides** = personal account
-  + tjeong@comptonusd.net (editor) + anyone with the link (viewer). **"2 Teacher" folders** = personal
-  account + tjeong@comptonusd.net only (never link-shared). Never link-share a unit/lesson folder or a Quiz folder.
+  + his school account (editor; address in `CLAUDE.local.md`) + anyone with the link (viewer). **"2 Teacher" folders** = personal
+  account + his school account only (never link-shared). Never link-share a unit/lesson folder or a Quiz folder.
 - Slides students must fill in themselves (e.g. group project slides): link them with `/copy` instead of
   `/edit` (`https://docs.google.com/presentation/d/FILE_ID/copy`), so a tap makes the student's own copy.
 - Drive file names: `Unit N Lesson N - <Title> - Guided Notes (Student)`, `... - Homework (Student)`,
