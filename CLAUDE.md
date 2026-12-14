@@ -36,6 +36,8 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 | `site/css/style.css` | All styles |
 | `site/js/app.js` | Page code (reads the globals above) |
 
+Files loaded by `index.html` end in `?v=dev`; the publish workflow swaps it for the commit id so students get fresh files. Keep `?v=dev` on any new CSS/JS file.
+
 Adding a lesson should only ever mean editing a data file. Each data file's comment explains the fields.
 
 Private details (school email etc.) live in `CLAUDE.local.md`, which is git-ignored and never pushed.
