@@ -37,6 +37,7 @@ function applyTheme(){
  const inkD = readable(c3, '#ffffff', [dWash, dSoft, dCard, dBg], 4.6);
  const muteL = readable('#6b6258', '#000000', [c6, c5, PAPER, card], 4.6);
  const muteD = readable('#b6ab9e', '#ffffff', [dWash, dSoft, dCard], 4.6);
+ const yelD = mixC(c3, dBg, .1);
  const set = (k,v) => r.setProperty(k,v);
  set('--bg', `light-dark(${PAPER}, ${dBg})`);
  set('--card', `light-dark(${card}, ${dCard})`);
@@ -47,8 +48,8 @@ function applyTheme(){
  set('--mute', `light-dark(${muteL}, ${muteD})`);
  set('--blue', main);
  set('--blue-ink', `light-dark(${inkL}, ${inkD})`);
- set('--yel', `light-dark(${c3}, ${mixC(c3, dBg, .1)})`);
- set('--on-accent', '#2e2822');
+ set('--yel', `light-dark(${c3}, ${yelD})`);
+ set('--on-accent', `light-dark(${readable('#2e2822', '#000000', [c3], 4.6)}, ${readable('#2e2822', '#000000', [yelD], 4.6)})`);
  [c2,c3,c4,c5,c6].forEach((c,i) => set(`--c${i+2}`, `light-dark(${c}, ${mixC(c, dBg, .12)})`));
  set('--art-line', 'light-dark(#3a322b, #efe6da)');
  set('--wc', `0 12px 24px -16px light-dark(${mixC(c3, '#000000', .15)}, #000000), 0 3px 0 -1px light-dark(${mixC(c4, PAPER, .45)}, ${mixC(c3, dBg, .82)})`);
