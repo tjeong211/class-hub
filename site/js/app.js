@@ -528,8 +528,19 @@ function setLang(l){
  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===l));
  q.placeholder = T[l].find;
  document.title = l==='es' ? 'Centro de la clase de 6.º grado' : '6th Grade Class Hub';
- renderLinks(); renderRegion(); renderWeek(); render();
+ renderLinks(); renderRegion(); renderWeek(); render(); renderUpdated();
  lockHeaderText();
+}
+/* Footer "Updated …" line: shows UPDATED exactly as written (no Date object, so no time-zone shift). */
+function renderUpdated(){
+ const el = document.getElementById('updated');
+ const s = typeof UPDATED === 'string' ? UPDATED.trim() : '';
+ const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s);
+ const mo = m ? +m[2] : 0, d = m ? +m[3] : 0, y = m ? +m[1] : 0;
+ const days = [31, (y%4===0 && y%100!==0) || y%400===0 ? 29 : 28, 31,30,31,30,31,31,30,31,30,31];
+ if(!m || mo < 1 || mo > 12 || d < 1 || d > days[mo-1]){ el.hidden = true; el.textContent = ''; return; }
+ el.textContent = T[lang].updated.replace('{m}', T[lang].monthsS[mo-1]).replace('{d}', d).replace('{y}', y);
+ el.hidden = false;
 }
 
 document.getElementById('sampleNote').hidden = !SHOW_SAMPLE_NOTE;

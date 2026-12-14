@@ -5,6 +5,7 @@
      (a) the link starts with https://
      (b) the link goes to an allowed host (Google Drive / Docs, TCI)
      (c) the same link is not used twice
+   It also checks UPDATED in settings.js: a real date written YYYY-MM-DD, not later than today.
    Problems are listed with the file and the place in the data. Exit code 1 = problems found. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 
@@ -13,6 +14,7 @@ const DATA_DIR = process.argv[2] || path.join(__dirname, '..', 'site', 'data');
 
 const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.js')).sort();
 const links = [];                       // {url, file, where}
+let updated = null;                     // {value, file} from settings.js
 const looksLikeLink = s => /^[a-z][a-z0-9+.-]*:\/\//i.test(s) || /^www\./i.test(s);
 
 function walk(v, where, file) {
@@ -29,9 +31,22 @@ for (const f of files) {
     vm.runInContext(src + `\n;this.__vals = {${names.join(',')}};`, ctx, {filename: f});
   } catch (e) { console.log(`✗ ${f}: the file has a typo and cannot be read (${e.message})`); process.exitCode = 1; continue; }
   for (const n of names) walk(ctx.__vals[n], n, f);
+  if (names.includes('UPDATED')) updated = {value: ctx.__vals.UPDATED, file: f};
 }
 
 const problems = [];
+
+// UPDATED: must be a real date written YYYY-MM-DD and not in the future.
+// "Today" is the later of this computer's date and the UTC date, so a time-zone gap never gives a false alarm.
+const ymd = d => [d.getFullYear(), d.getMonth() + 1, d.getDate()].map((x, i) => String(x).padStart(i ? 2 : 4, '0')).join('-');
+const now = new Date(), utc = now.toISOString().slice(0, 10), today = ymd(now) > utc ? ymd(now) : utc;
+if (!updated) problems.push('[UPDATED missing] site/data/settings.js should have  const UPDATED = \'YYYY-MM-DD\';');
+else {
+  const v = updated.value, m = typeof v === 'string' && /^(\d{4})-(\d{2})-(\d{2})$/.exec(v);
+  const real = m && (() => { const d = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])); return d.toISOString().slice(0, 10) === v; })();
+  if (!real) problems.push(`[UPDATED not a YYYY-MM-DD date] ${updated.file} → UPDATED\n    ${JSON.stringify(v)}`);
+  else if (v > today) problems.push(`[UPDATED is in the future] ${updated.file} → UPDATED\n    ${v} (today is ${today})`);
+}
 const seen = new Map();
 for (const l of links) {
   const at = `${l.file} → ${l.where}`;
@@ -46,4 +61,4 @@ for (const l of links) {
 
 console.log(`Checked ${links.length} links in ${files.length} files (${files.join(', ')}).`);
 if (problems.length) { console.log(`\n${problems.length} problem(s):\n`); problems.forEach(p => console.log(' - ' + p)); process.exitCode = 1; }
-else console.log('No problems found: every link is https, goes to Drive/Docs/TCI, and is used once.');
+else console.log(`No problems found: every link is https, goes to Drive/Docs/TCI, and is used once. UPDATED = ${updated.value}.`);

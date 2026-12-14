@@ -55,6 +55,7 @@ Private details (school email etc.) live in `CLAUDE.local.md`, which is git-igno
 - Drive file names: `Unit N Lesson N - <Title> - Guided Notes (Student)`, `... - Homework (Student)`,
   `... - Slides`, `Unit N Lesson N - One Pager`. Before adding a link, check the file name is a student file.
 - Every student item should have a Spanish version over time (`es:{notes, slides, one}` in a lesson).
+- Whenever site content changes, set `UPDATED` in `site/data/settings.js` to today's date (`YYYY-MM-DD`).
 
 ## Look and accessibility (do not drift)
 - Adventure map / field notebook, not cheesy: cream paper, pastel watercolor, bold black marker stickers.

@@ -14,6 +14,7 @@ Add this Math lesson to the class hub: **$ARGUMENTS**
    - `date` and `due` stay `''` unless he gave them.
    - If a Spanish version exists in the unit's "Unit N - Spanish (Español)" folder, add `es:{notes, one}`.
 3. A new unit also needs one line in `MATH_UNITS` (English + Spanish name).
+4. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
 
 ## Rules that always apply (from CLAUDE.md)
 - Do **only** the one item named in the command. If none is named, ask which one — do not guess, do not add others "while you are at it".

@@ -198,7 +198,7 @@ body:has(.fab:not([hidden])) .lang{margin-inline-end:140px}
 
 /* ---- from index.html line 279 ---- */
 footer{border-top:2px solid var(--line);font-size:15px;color:var(--mute)}
-footer p{margin:0 0 6px}footer strong{color:var(--ink);font-weight:500}
+footer p{margin:0 0 6px}footer .updated{font-size:13px;margin-top:10px}footer strong{color:var(--ink);font-weight:500}
 
 /* ---- from index.html line 295 ---- */
 /* ---------- Pastel watercolor skin (colours come from THEMES) ---------- */
