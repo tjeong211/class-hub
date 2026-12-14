@@ -1,1 +1,13 @@
+# Never commit these: student info usually lives in spreadsheets, PDFs, docs and photos.
+# (Drive holds all class files; the site only links to them.)
+*.csv
+*.xlsx
+*.xls
+*.pdf
+*.docx
+*.jpg
+*.jpeg
+*.heic
+screenshots/
+# Private notes for Claude (school email etc.)
 CLAUDE.local.md
