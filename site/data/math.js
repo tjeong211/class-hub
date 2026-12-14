@@ -202,7 +202,7 @@ const MATH_WORDS = {
  'distributive property': {en:'Multiplying a number by a sum is the same as multiplying it by each number in the sum, then adding. a(b + c) = a × b + a × c.',
                        es:'Multiplicar un número por una suma es lo mismo que multiplicarlo por cada número de la suma y luego sumar. a(b + c) = a × b + a × c.'},
  'greatest common factor (gcf)': {en:'The greatest number that is a factor of both numbers. The GCF of 36 and 8 is 4.',
-                       es:'Máximo común divisor (MCD): el número más grande que es factor de los dos números. El MCD de 36 y 8 es 4.'},
+                       es:'El número más grande que es factor de los dos números. El MCD de 36 y 8 es 4.'},
  'sum':               {en:'The answer to an addition problem. In 36 + 8 = 44, 44 is the sum.',
                        es:'La respuesta de un problema de suma. En 36 + 8 = 44, 44 es la suma.'},
  'equivalent':        {en:'Equal in value. 4(9 + 2) is equivalent to 36 + 8.',

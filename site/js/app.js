@@ -599,15 +599,29 @@ document.addEventListener('click', e => {
  if(!e.target.closest('[data-home]')) return;
  go('');
 });
-/* Tap a key word: show its definition under the words (tap again to close). */
+/* Tap a key word: its definition pops up in a speech bubble under the word.
+   Tap the word again, tap anywhere else, or press Esc to close. */
+function closeDefs(){
+ document.querySelectorAll('.wdef[aria-expanded=true]').forEach(b => b.setAttribute('aria-expanded', 'false'));
+ document.querySelectorAll('.defbox').forEach(x => { x.hidden = true; x.textContent = ''; });
+}
 document.addEventListener('click', e => {
- const wb = e.target.closest('.wdef'); if(!wb) return;
- const words = wb.closest('.words'), box = words.querySelector('.defbox'), open = wb.getAttribute('aria-expanded') === 'true';
- words.querySelectorAll('.wdef').forEach(b => b.setAttribute('aria-expanded', 'false'));
- if(open){ box.hidden = true; box.textContent = ''; return; }
+ if(e.target.closest('.defbox')) return;
+ const wb = e.target.closest('.wdef');
+ const wasOpen = wb && wb.getAttribute('aria-expanded') === 'true';
+ closeDefs();
+ if(!wb || wasOpen) return;
+ const words = wb.closest('.words'), box = words.querySelector('.defbox');
  wb.setAttribute('aria-expanded', 'true');
  box.innerHTML = `<b>${esc(wb.dataset.word)}</b>${esc(wb.dataset.def)}`; box.hidden = false;
+ // place the bubble under the word, kept inside the words area; the tail points at the word
+ const wr = words.getBoundingClientRect(), br = wb.getBoundingClientRect();
+ const w = Math.min(340, wr.width), mid = br.left + br.width / 2 - wr.left;
+ const left = Math.max(0, Math.min(mid - w / 2, wr.width - w));
+ box.style.width = w + 'px'; box.style.left = left + 'px'; box.style.top = (br.bottom - wr.top + 12) + 'px';
+ box.style.setProperty('--tail', (mid - left) + 'px');
 });
+document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDefs(); });
 document.getElementById('back').addEventListener('click', () => {
  if(q.value.trim()){ q.value=''; render(); return; }
  if(loc.l!=null || loc.op){ const u = loc.u; go(hashOf({f:loc.f,p:loc.p,u})); }
