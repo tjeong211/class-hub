@@ -456,8 +456,10 @@ function renderWeek(){
 }
 function renderWeekInner(){
  const t = T[lang], el = document.getElementById('weekIn'), sec = document.getElementById('weekSec');
- sec.hidden = !loc.f;
- if(!loc.f){ el.innerHTML = ''; return; }
+ /* This Week is for Math only: Social Studies and Intervention Math go straight to their materials */
+ const show = !!loc.f && TYPE(loc.f)==='lessons';
+ sec.hidden = !show;
+ if(!show){ el.innerHTML = ''; return; }
  const id = loc.f + loc.p, {f,p} = topInfo(id), wk = wkOf(id), today = isoD(TODAY);
  const mon = mondayOf(TODAY), sun = new Date(mon); sun.setDate(mon.getDate() + 6);
  const done = doneSet(), isR = f.type==='readings', isP = f.type==='projects';
