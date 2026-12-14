@@ -2,7 +2,7 @@
 const T = {
  en:{title1:"Mr. Jeong's 6th Grade",title2:'Class Hub',lede:'Find your lessons, homework, and class materials here.',
   s1:'Open your class and period folder.',s2:'Pick your lesson from the list.',s3:'Turn in homework in class.',
-  lessonsH:'Lesson materials',sample:'Sample lessons — Mr. Jeong will add the real links.',findL:'Find a lesson',find:'Find a lesson',
+  lessonsH:'Lesson materials',sample:'Sample lessons — Mr. Jeong will add the real links.',findL:'Find a lesson',find:'Find a lesson',findR:'Find a reading',findP:'Find a project',
   home:'Home',pickH:'Pick your class',back:'Back',period:'Period',periodsW:'Periods',lesson1:'lesson',lessonN:'lessons',results:'Search results',themeL:'Try a monthly theme',autoT:'Auto',homeB:'Home',recent:'Recent',nowW:'Now',doneU:'Done',opAll:'All One Pagers for this unit',lessonsW:'Lessons',unitLessons:'Lessons in this unit',done:'Done',opF:'One Pagers',opSub:'All one pagers for this unit',opN:'Lessons 1–{n} in one file',unit:'Unit',lessonW:'Lesson',
   notes:'Guided Notes',slides:"Teacher's Slides",one:'One Pager',hw:'Homework',hwSub:'Turn in the paper copy to Mr. Jeong. No copies left? Do it on lined paper and turn that in.',
   esH:'Spanish version',helpH:'Extra help',worked:'Worked Example',video:'Video Help',afterClass:'Available after class',due:'Due',pastDue:'Past due',
@@ -18,7 +18,7 @@ const T = {
   missed:'Missed a day?',missedSub:'What we did this week',ask:'Ask Mr. Jeong',askHow:'Opens ClassLink. Tap Canvas, then Inbox.',askWeb:'Open in Safari',moreH:'More links',allOne:'All Lessons',allOneSub:'One file with every One Pager'},
  es:{title1:'Centro de la clase de 6.º grado',title2:'del Sr. Jeong',lede:'Aquí encuentras tus lecciones, tareas y materiales de la clase.',
   s1:'Abre la carpeta de tu clase y periodo.',s2:'Elige tu lección de la lista.',s3:'Entrega la tarea en clase.',
-  lessonsH:'Materiales de las lecciones',sample:'Lecciones de ejemplo: el Sr. Jeong va a agregar los enlaces reales.',findL:'Busca una lección',find:'Busca una lección',
+  lessonsH:'Materiales de las lecciones',sample:'Lecciones de ejemplo: el Sr. Jeong va a agregar los enlaces reales.',findL:'Busca una lección',find:'Busca una lección',findR:'Busca una lectura',findP:'Busca un proyecto',
   home:'Inicio',pickH:'Elige tu clase',back:'Atrás',period:'Periodo',periodsW:'Periodos',lesson1:'lección',lessonN:'lecciones',results:'Resultados de búsqueda',themeL:'Prueba un tema del mes',autoT:'Automático',homeB:'Inicio',recent:'Recientes',nowW:'Ahora',doneU:'Terminada',opAll:'Todas las hojas resumen de esta unidad',lessonsW:'Lecciones',unitLessons:'Lecciones de esta unidad',done:'Listo',opF:'Hojas resumen (One Pagers)',opSub:'Todas las hojas resumen de esta unidad',opN:'Lecciones 1–{n} en un archivo',unit:'Unidad',lessonW:'Lección',
   notes:'Apuntes guiados',slides:'Diapositivas del maestro',one:'Hoja resumen (One Pager)',hw:'Tarea',hwSub:'Entrega la copia en papel al Sr. Jeong. ¿No quedan copias? Hazla en papel de rayas y entrégala.',
   esH:'Versión en español',helpH:'Ayuda extra',worked:'Ejemplo resuelto',video:'Video de ayuda',afterClass:'Disponible después de la clase',due:'Fecha de entrega',pastDue:'Atrasada',

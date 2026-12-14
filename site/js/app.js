@@ -375,6 +375,8 @@ function recentList(){
 
 function render(){
  const keepY = scrollY;
+ /* search box words follow the folder: readings / projects / lessons */
+ q.placeholder = T[lang][TYPE(loc.f)==='readings' ? 'findR' : TYPE(loc.f)==='projects' ? 'findP' : 'find'];
  const t = T[lang], term = q.value.trim().toLowerCase(), v = document.getElementById('view');
  let h = '';
  if(term){
@@ -509,7 +511,10 @@ function renderWeekInner(){
   const unit = un != null ? UNITS.find(u => u.folder===f.id && u.n===un) : null;
   goalTxt = unit && unit.goal ? tx(unit.goal) : '';
  }
- const ms = missedItems(f, p);
+ /* winter break etc. (settings.js BREAK): the lesson box shows the break words; due and missed are hidden */
+ const brk = onBreak();
+ if(brk) a = `<div class="today none">${hIco('i-cal')}<span><small>${isR ? t.todayR : t.todayL}</small><b style="font-size:19px">${esc(brk)}</b></span></div>`;
+ const ms = brk ? [] : missedItems(f, p);
  const miss = ms.length ? `<div class="card missed"><h3>${hIco('i-cal')}${t.missed}<span class="hsub">${t.missedSub}</span></h3><ul class="ul">${ms.map(x => { const dt = parseD(x.d);
    return `<li><button type="button" class="mrow" data-go="${x.go}"><span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button></li>`; }).join('')}</ul></div>` : '';
  const A = `<div class="acol">${a}${miss}</div>`;
@@ -518,7 +523,7 @@ function renderWeekInner(){
  const items = dueItems(f, p);
  const dues = items.filter(x => parseD(x.due) >= mon && parseD(x.due) <= sun).sort((x,y) => x.due.localeCompare(y.due) || x.o1-y.o1 || x.o2-y.o2);
  const dIco = isR ? 'i-notes' : 'i-hw';
- const b = `<div class="card duec"><h3>${hIco(dIco)}${isR ? t.dueWeekR : isP ? t.dueWeekP : t.dueWeek}</h3>${dues.length ? `<ul class="dl">${dues.map(x => {
+ const b = brk ? '' : `<div class="card duec"><h3>${hIco(dIco)}${isR ? t.dueWeekR : isP ? t.dueWeekP : t.dueWeek}</h3>${dues.length ? `<ul class="dl">${dues.map(x => {
    const d = dayDiff(x.due), fin = done.has(x.key), cls = fin ? 'done' : d===0 ? 'red' : d===1 ? 'yel' : '';
    return `<li><button type="button" class="drow ${cls}" style="--c:${f.c}" data-go="${x.go}">${hIco(dIco)}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span>${fin ? `<span class="due ok">✓ ${t.doneB} · ${shortDate(x.due)}</span>` : dueBadge(x.due, true)}</button></li>`;
   }).join('')}</ul>` : `<p class="muted">${isR ? t.noDueR : isP ? t.noDueP : t.noDue}</p>`}</div>`;
@@ -544,7 +549,7 @@ function renderWeekInner(){
 
  const wn = weekNo();
  el.innerHTML = `<div class="wkhead"><h2 id="weekH">${t.weekH}</h2><span class="pill cc" style="--c:${f.c}">${esc(f[lang])} · ${t.period} ${p}</span><span class="when">${wn ? `${t.weekN} ${wn} · ` : ''}${dLabel(TODAY)}</span><span class="wkbtns"><button type="button" class="pbtn" data-home>${t.change}</button></span></div>
-  <div class="wkgrid">${A}${b}${c}${d}${e}</div>`;
+  <div class="wkgrid${brk ? ' nob' : ''}">${A}${b}${c}${d}${e}</div>`;
 }
 
 /* the title block gets the height of the longer language, so nothing moves when EN/ES is switched */
@@ -570,19 +575,21 @@ function setLang(l){
  document.body.classList.toggle('es-on', l==='es');
  document.querySelectorAll('[data-t]').forEach(el => { const v = T[l][el.dataset.t]; if(v) el.textContent = v; });
  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===l));
- q.placeholder = T[l].find;
  document.title = l==='es' ? 'Centro de la clase de 6.º grado' : '6th Grade Class Hub';
  renderLinks(); renderRegion(); renderWeek(); render(); renderUpdated(); renderBreak();
  lockHeaderText();
 }
 /* Footer "Updated …" line: shows UPDATED exactly as written (no Date object, so no time-zone shift). */
 /* Break banner (settings.js BREAK): shown from "from" until the day before "back" */
-function renderBreak(){
- const el = document.getElementById('brk'), b = typeof BREAK === 'object' && BREAK ? BREAK : {};
+function onBreak(){
+ const b = typeof BREAK === 'object' && BREAK ? BREAK : {};
  const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d||''), today = isoD(TODAY);
- const on = ok(b.from) && ok(b.back) && b.from <= today && today < b.back && b[lang];
+ return ok(b.from) && ok(b.back) && b.from <= today && today < b.back && b[lang] ? b[lang] : '';
+}
+function renderBreak(){
+ const el = document.getElementById('brk'), on = onBreak();
  el.hidden = !on;
- el.innerHTML = on ? `${TH ? sticker(TH.divider, 'brk-pic', 'c4') : ''}<span>${esc(b[lang])}</span>` : '';
+ el.innerHTML = on ? `${TH ? sticker(TH.divider, 'brk-pic', 'c4') : ''}<span>${esc(on)}</span>` : '';
 }
 function renderUpdated(){
  const el = document.getElementById('updated');
