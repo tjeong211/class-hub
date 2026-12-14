@@ -20,7 +20,15 @@ Add this Math lesson to the class hub: **$ARGUMENTS**
    Check it with `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`:
    `author_name` must be exactly "Khan Academy". Add `help:{video:'https://www.youtube.com/watch?v=ID'}`.
    English only (he does not want Spanish videos). Show him the title and link with the screenshots.
-5. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
+5. **Unit review page** (he asked for this on every unit): in `MATH_UNITS`, in that unit's `review`
+   (create `review:{words:[], tips:[]}` for a new unit):
+   - `tips`: add one entry for this lesson — `{n, f:{en,es}, s:{en,es}}`. `f` = the formula or a short worked
+     example, `s` = the strategy. Take both from the lesson's **One Pager** (KEY IDEA / steps). Keep the meaning
+     the same; only make it shorter and simpler. Keep `f` on one line if it is written vertically on the page.
+   - `words`: the unit keeps only the **5–7 most important** key words (each needs a `MATH_WORDS` entry).
+     Suggest changes to the list to him; do not drop a word without saying so.
+   - Show him the review page (`#math1-uN-rv`) with the screenshots and get his OK on the wording.
+6. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
 
 ## Rules that always apply (from CLAUDE.md)
 - Do **only** the one item named in the command. If none is named, ask which one — do not guess, do not add others "while you are at it".
