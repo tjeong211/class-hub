@@ -214,6 +214,10 @@ const dueBadge = (s, rel) => {
 };
 
 const fileTile = (key, url, cls='', l=null, name=null) => {
+ const tile = fileTile0(key, url, cls, l, name);
+ return key==='hw' && sayBtn(T[lang].hwSub) ? `<div class="sayw">${tile}${sayBtn(T[lang].hwSub)}</div>` : tile;
+};
+const fileTile0 = (key, url, cls='', l=null, name=null) => {
  const [id,c] = ICON[key], u = safe(url), t = T[lang];
  const sub = key==='hw' ? t.hwSub : t.open, off = key==='slides' ? t.afterClass : t.soon;
  const due = key==='hw' && l ? dueBadge(l.due, false) : '';
@@ -303,6 +307,39 @@ function classView(){
  }).join('') + `</div>`;
 }
 
+/* Read aloud (🔊): only the iPad's own voices (speechSynthesis) — no internet, nothing saved, never automatic.
+   EN uses an en-US voice (else any English); ES uses es-US, then es-MX, then any Spanish.
+   No voice for the page language → the buttons stay hidden (CSS reads html[data-say]). */
+const SAY_OK = 'speechSynthesis' in window && typeof SpeechSynthesisUtterance === 'function';
+const SPK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 9a4.2 4.2 0 0 1 0 6M18 6.5a7.6 7.6 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const STOPI = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="currentColor"/></svg>';
+/* only words are read: sentences with a worked example (12 ÷ 3 = 4) or blanks (__) are skipped; arrows become pauses */
+const speakable = text => String(text).split(/(?<=[.!?])\s+/).filter(x => !/\d\s*[×÷=+\-−]\s*\d|=|__/.test(x)).join(' ').replace(/\s*→\s*/g, ', ').trim();
+const sayBtn = text => SAY_OK && text && speakable(text) ? `<button type="button" class="say" data-say="${esc(speakable(text))}" aria-label="${T[lang].sayL}">${SPK}</button>` : '';
+function sayVoice(l){
+ if(!SAY_OK) return null;
+ const vs = speechSynthesis.getVoices(), is = tag => v => v.lang.replace('_','-').toLowerCase() === tag;
+ return l === 'es' ? (vs.find(is('es-us')) || vs.find(is('es-mx')) || vs.find(v => /^es([-_]|$)/i.test(v.lang)) || null)
+                   : (vs.find(is('en-us')) || vs.find(v => /^en([-_]|$)/i.test(v.lang)) || null);
+}
+function sayLangs(){ document.documentElement.dataset.say = ['en','es'].filter(sayVoice).join(' '); }
+if(SAY_OK){ sayLangs(); speechSynthesis.addEventListener && speechSynthesis.addEventListener('voiceschanged', sayLangs); }
+let sayCur = null;
+function sayReset(b){ if(b){ b.classList.remove('on'); b.innerHTML = SPK; b.setAttribute('aria-label', T[lang].sayL); } }
+function sayStop(){ if(!SAY_OK) return; const b = sayCur; sayCur = null; sayReset(b); speechSynthesis.cancel(); }
+document.addEventListener('click', e => {
+ const b = e.target.closest('.say'); if(!b) return;
+ e.preventDefault(); e.stopPropagation();
+ if(sayCur === b){ sayStop(); return; }
+ sayStop();
+ const v = sayVoice(lang); if(!v) return;
+ const u = new SpeechSynthesisUtterance(b.dataset.say);
+ u.voice = v; u.lang = v.lang; u.rate = 0.9;
+ u.onend = u.onerror = () => { if(sayCur === b){ sayCur = null; sayReset(b); } };
+ sayCur = b; b.classList.add('on'); b.innerHTML = STOPI; b.setAttribute('aria-label', T[lang].sayStop);
+ speechSynthesis.speak(u);
+}, true);
+
 /* Key word definitions (tap a word to see it). Math: MATH_WORDS in data/math.js. Social Studies: SS_WORDS in data/social-studies.js. */
 const GLOSS = { lessons: typeof MATH_WORDS === 'object' ? MATH_WORDS : {}, readings: typeof SS_WORDS === 'object' ? SS_WORDS : {} };
 const defOf = (l, word) => { const g = GLOSS[F(l.folder).type] || {}; const d = g[String(word).toLowerCase()]; return d && d[lang] ? d : null; };
@@ -310,7 +347,7 @@ const wordsHtml = l => {
  const ws = (l.words||[]).filter(Boolean); if(!ws.length) return '';
  const chip = w => { const [a, b] = Array.isArray(w) ? w : [w, '']; const inner = `${esc(a)}${b ? ` <i>· ${esc(b)}</i>` : ''}`;
   const d = defOf(l, a);
-  return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
+  return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}" data-say="${esc(`${lang==='es' && b ? b : a}. ${d[lang]}`)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
  return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(chip).join('')}<p class="defbox" role="status" hidden></p></div>`;
 };
 /* Unit review (Math only): the unit's 5–7 key words with meanings, then each lesson's formula, strategy and Video Help.
@@ -323,13 +360,14 @@ function reviewView(){
  const esOf = w => { for(const [l] of rows) for(const x of (l.words||[])) if(Array.isArray(x) && x[0].toLowerCase()===w.toLowerCase()) return x[1]; return ''; };
  const g = GLOSS.lessons || {};
  const list = (rv.words||[]).map(w => { const d = g[w.toLowerCase()], es = esOf(w);
-  return `<li><b>${esc(w)}${es ? ` <i>· ${esc(es)}</i>` : ''}</b>${d && d[lang] ? `<span>${esc(d[lang])}</span>` : ''}</li>`; }).join('');
+  const say = d && d[lang] ? sayBtn(`${lang==='es' && es ? es : w}. ${d[lang]}`) : '';
+  return `<li><b>${esc(w)}${es ? ` <i>· ${esc(es)}</i>` : ''}</b>${d && d[lang] ? `<span>${esc(d[lang])}</span>` : ''}${say}</li>`; }).join('');
  const words = list ? `<section class="card rvc"><h3>${hIco('i-book')}${t.keyW}</h3><ul class="rvw">${list}</ul></section>` : '';
  const tips = rows.map(([l,i]) => {
   const tp = (rv.tips||[]).find(x => x.n===l.n), vid = safe((l.help||{}).video);
   if(!tp && !vid) return '';
   const fx = tp && tp.f ? (tp.f[lang] || tp.f.en) : '', sx = tp && tp.s ? (tp.s[lang] || tp.s.en) : '';
-  return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${fx ? `<p class="rvf">${esc(fx)}</p>` : ''}${sx ? `<p class="rvs1"><b>${t.rvStrat}</b> ${esc(sx)}</p>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
+  return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${fx ? `<p class="rvf">${esc(fx)}</p>` : ''}${sx ? `<p class="rvs1"><b>${t.rvStrat}</b> ${esc(sx)}${sayBtn(sx)}</p>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
  }).join('');
  if(!words && !tips) return `<div class="empty">${t.emptyF}</div>`;
  return `<p class="rvnote">${t.rvNote}</p><div class="rvs" style="--c:${f.c}">${words}${tips ? `<h3 class="psec">${t.rvTips}</h3>${tips}` : ''}</div>`;
@@ -356,7 +394,7 @@ function lessonView(i){
     <li aria-hidden="true">${arr}</li>
     <li><span class="tci-n">${esc(l.n)}</span><span>${t.tciLesson} ${esc(l.n)}</span></li>
    </ol>
-   <p class="tci-s">${t.tciHow}</p>
+   <p class="tci-s">${t.tciHow}${sayBtn(t.tciHow)}</p>
    ${classLinkBtn()}</div>`;
   const due = dueBadge(l.due, false);
   const chkT = chk ? `<a class="tile hw" style="--c:${ICON.hw[1]}" href="${esc(chk)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small>${t.checkSub}</small>${due}</span></a>`
@@ -421,6 +459,7 @@ function recentList(){
 
 function render(){
  const keepY = scrollY;
+ sayStop();
  /* search box words follow the folder: readings / projects / lessons */
  q.placeholder = T[lang][TYPE(loc.f)==='readings' ? 'findR' : TYPE(loc.f)==='projects' ? 'findP' : 'find'];
  const t = T[lang], term = q.value.trim().toLowerCase(), v = document.getElementById('view');
@@ -525,6 +564,7 @@ const hIco = id => `<svg class="ico"><use href="#${id}"/></svg>`;
 function holdScroll(y){ if(Math.abs(scrollY - y) > 1) window.scrollTo({top:y, left:0, behavior:'instant'}); (window.requestAnimationFrame || setTimeout)(() => { if(Math.abs(scrollY - y) > 1) window.scrollTo({top:y, left:0, behavior:'instant'}); }); }
 function renderWeek(){
  const keepY = scrollY;
+ sayStop();
  try{ renderWeekInner(); } finally { holdScroll(keepY); }
 }
 function renderWeekInner(){
@@ -577,7 +617,7 @@ function renderWeekInner(){
   }).join('')}</ul>` : `<p class="muted">${isR ? t.noDueR : isP ? t.noDueP : t.noDue}</p>`}</div>`;
 
  /* c: learning goal (Intervention: what you'll make) */
- const c = `<div class="card goal">${doodle(0)}<h3>${hIco(goalIco)}${goalH}</h3>${goalTxt ? `<p>${esc(goalTxt)}</p>` : `<p class="muted">${t.noGoal}</p>`}</div>`;
+ const c = `<div class="card goal">${doodle(0)}<h3>${hIco(goalIco)}${goalH}</h3>${goalTxt ? `<p>${esc(goalTxt)}${sayBtn(goalTxt)}</p>` : `<p class="muted">${t.noGoal}</p>`}</div>`;
 
  /* d: check missing work */
  const sortBy = store.get('hub-hwsort')==='new' ? 'new' : 'soon';
@@ -704,7 +744,7 @@ document.addEventListener('click', e => {
  if(!wb || wasOpen) return;
  const words = wb.closest('.words'), box = words.querySelector('.defbox');
  wb.setAttribute('aria-expanded', 'true');
- box.innerHTML = `<b>${esc(wb.dataset.word)}</b>${esc(wb.dataset.def)}`; box.hidden = false;
+ box.innerHTML = `<b>${esc(wb.dataset.word)}${sayBtn(wb.dataset.say)}</b>${esc(wb.dataset.def)}`; box.hidden = false;
  // place the bubble under the word, kept inside the words area; the tail points at the word
  const wr = words.getBoundingClientRect(), br = wb.getBoundingClientRect();
  const w = Math.min(340, wr.width), mid = br.left + br.width / 2 - wr.left;

@@ -15,7 +15,7 @@ const T = {
   projectsH:'Projects',project:'Project',project1:'project',projectN:'projects',projSheet:'Project Sheet',
   curProj:'Current Project',noProj:'No project right now.',nextStep:'Next step',allSteps:'All steps done!',dueWeekP:'Steps Due This Week',noDueP:'No steps due this week.',
   make:"What you'll make",stepsH:'Steps',materials:'Materials',finalP:'Final product',finalDue:'Final product due',upP:'Coming up',doneP:'Done',
-  missed:'Missed a day?',missedSub:'What we did this week',ask:'Ask Mr. Jeong',askHow:'Opens ClassLink. Tap Canvas, then Inbox.',askWeb:'Open in Safari',moreH:'More links',clNote:'{a}, {n}, and {c} are in ClassLink.',allOne:'All Lessons',allOneSub:'One file with every One Pager'},
+  missed:'Missed a day?',missedSub:'What we did this week',ask:'Ask Mr. Jeong',askHow:'Opens ClassLink. Tap Canvas, then Inbox.',askWeb:'Open in Safari',moreH:'More links',sayL:'Read aloud',sayStop:'Stop reading',clNote:'{a}, {n}, and {c} are in ClassLink.',allOne:'All Lessons',allOneSub:'One file with every One Pager'},
  es:{title1:'Centro de la clase de 6.º grado',title2:'del Sr. Jeong',lede:'Aquí encuentras tus lecciones, tareas y materiales de la clase.',
   s1:'Abre la carpeta de tu clase y periodo.',s2:'Elige tu lección de la lista.',s3:'Entrega la tarea en clase.',
   lessonsH:'Materiales de las lecciones',sample:'Lecciones de ejemplo: el Sr. Jeong va a agregar los enlaces reales.',findL:'Busca una lección',find:'Busca una lección',findR:'Busca una lectura',findP:'Busca un proyecto',
@@ -31,5 +31,5 @@ const T = {
   projectsH:'Proyectos',project:'Proyecto',project1:'proyecto',projectN:'proyectos',projSheet:'Hoja del proyecto',
   curProj:'Proyecto actual',noProj:'No hay proyecto por ahora.',nextStep:'Siguiente paso',allSteps:'¡Terminaste todos los pasos!',dueWeekP:'Pasos de esta semana',noDueP:'No hay pasos para esta semana.',
   make:'Lo que vas a hacer',stepsH:'Pasos',materials:'Materiales',finalP:'Producto final',finalDue:'Entrega del producto final',upP:'Lo que viene',doneP:'Terminados',
-  missed:'¿Faltaste un día?',missedSub:'Lo que hicimos esta semana',ask:'Pregúntale al Sr. Jeong',askHow:'Abre ClassLink. Toca Canvas y luego Bandeja de entrada.',askWeb:'Abrir en Safari',moreH:'Más enlaces',clNote:'{a}, {n} y {c} están en ClassLink.',allOne:'Todas las lecciones',allOneSub:'Un archivo con todas las hojas resumen'}
+  missed:'¿Faltaste un día?',missedSub:'Lo que hicimos esta semana',ask:'Pregúntale al Sr. Jeong',askHow:'Abre ClassLink. Toca Canvas y luego Bandeja de entrada.',askWeb:'Abrir en Safari',moreH:'Más enlaces',sayL:'Leer en voz alta',sayStop:'Dejar de leer',clNote:'{a}, {n} y {c} están en ClassLink.',allOne:'Todas las lecciones',allOneSub:'Un archivo con todas las hojas resumen'}
 };

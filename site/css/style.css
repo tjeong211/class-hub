@@ -372,3 +372,18 @@ button.region.static{cursor:default}button.region.static .chev{display:none}
 .clnote .clapp{font-weight:600;color:var(--ink,inherit);white-space:nowrap}
 .clnote .clapp .ico{width:20px;height:20px;margin-right:4px;vertical-align:-4px;color:var(--blue-ink)}
 .morein .tci-open{margin-top:0}
+/* Read aloud buttons: shown only when the iPad has a voice for the page language (html[data-say]) */
+.say{display:none;flex:none;align-items:center;justify-content:center;width:44px;height:44px;margin-left:8px;padding:0;vertical-align:middle;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--blue-ink);cursor:pointer}
+html[data-say~="en"] body:not(.es-on) .say,html[data-say~="es"] body.es-on .say{display:inline-flex}
+button.say>svg{width:24px;height:24px;flex:none}
+.say:focus-visible{outline:3px solid var(--blue-ink);outline-offset:2px}
+.say.on{background:var(--blue-ink);border-color:var(--blue-ink);color:var(--card)}
+@media (prefers-reduced-motion:no-preference){.say.on{animation:sayp 1.4s ease-in-out infinite}}
+@keyframes sayp{50%{box-shadow:0 0 0 5px color-mix(in srgb,var(--blue-ink) 25%,transparent)}}
+.sayw{position:relative;display:grid}
+.sayw>.tile{padding-bottom:60px}
+.sayw>.say{position:absolute;bottom:10px;right:10px;margin:0}
+.rvw li{position:relative;padding-right:62px}
+.rvw li>.say{position:absolute;top:50%;right:8px;transform:translateY(-50%);margin:0}
+.defbox b:has(.say){display:flex;align-items:center;justify-content:space-between;gap:8px}
+.defbox b .say{margin:-4px -6px 2px 0}
