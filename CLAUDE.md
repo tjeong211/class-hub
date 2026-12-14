@@ -24,16 +24,17 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 ## Files
 | Path | What it holds |
 |---|---|
-| `index.html` | Page markup only; loads everything below in order |
-| `data/settings.js` | Edit-area rules comment, feature switches, class folders, More links, school start date, This Week (`WEEK`) |
-| `data/math.js` | `MATH_UNITS` + `LESSONS` (Math 6, periods 1 & 4) |
-| `data/social-studies.js` | `SS_UNITS` + `READINGS` (Social Studies, periods 3 & 5, TCI History Alive) |
-| `data/intervention.js` | `PROJECTS` (Intervention Math, periods 6 & 7, project-based) |
-| `i18n/strings.js` | Every word on the page, `en` and `es` |
-| `themes/themes.js` | Monthly pastel palettes + sticker choices |
-| `calendars/`, `doodles/` | Month calendar art and sticker PNGs |
-| `css/style.css` | All styles |
-| `js/app.js` | Page code (reads the globals above) |
+| `site/` | **Everything students see.** GitHub Pages publishes only this folder (`.github/workflows/pages.yml`). Files outside it (this file, README, tools) are never on the site. |
+| `site/index.html` | Page markup only; loads everything below in order |
+| `site/data/settings.js` | Edit-area rules comment, feature switches, class folders, More links, school start date, This Week (`WEEK`) |
+| `site/data/math.js` | `MATH_UNITS` + `LESSONS` (Math 6, periods 1 & 4) |
+| `site/data/social-studies.js` | `SS_UNITS` + `READINGS` (Social Studies, periods 3 & 5, TCI History Alive) |
+| `site/data/intervention.js` | `PROJECTS` (Intervention Math, periods 6 & 7, project-based) |
+| `site/i18n/strings.js` | Every word on the page, `en` and `es` |
+| `site/themes/themes.js` | Monthly pastel palettes + sticker choices |
+| `site/calendars/`, `site/doodles/` | Month calendar art and sticker PNGs |
+| `site/css/style.css` | All styles |
+| `site/js/app.js` | Page code (reads the globals above) |
 
 Adding a lesson should only ever mean editing a data file. Each data file's comment explains the fields.
 
@@ -62,7 +63,7 @@ Adding a lesson should only ever mean editing a data file. Each data file's comm
 - Big buttons, touch targets ≥ 44px, `prefers-reduced-motion`, dark mode.
 
 ## Checking a change
-Serve the folder (`python3 -m http.server`) and screenshot at iPad size (820×1180) in EN and ES,
+Serve the site folder (`cd site && python3 -m http.server`) and screenshot at iPad size (820×1180) in EN and ES,
 light and dark. For changes meant to look the same, compare before/after pixels.
 
 ## Later (not yet — only when he asks)
