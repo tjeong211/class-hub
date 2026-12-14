@@ -148,10 +148,11 @@ function readHash(){
  if(TYPE(loc.f)==='projects' || !/^u\d+$/.test(u||'') || !unitsOf(loc.f).includes(+u.slice(1))) return;
  loc.u = +u.slice(1);
  if(l==='op' && TYPE(loc.f)==='lessons'){ loc.op = true; return; }
+ if(l==='rv'){ loc.rv = true; return; }
  const i = /^l\d+$/.test(l||'') ? +l.slice(1) : -1, src = SRC(loc.f);
  if(src[i] && src[i].folder===loc.f && src[i].unit===loc.u && lp(src[i]).includes(loc.p)) loc.l = i;
 }
-const hashOf = o => o.f ? [o.f+o.p, o.u!=null ? 'u'+o.u : null, o.op ? 'op' : o.l!=null ? 'l'+o.l : null].filter(x => x!=null).join('-') : '';
+const hashOf = o => o.f ? [o.f+o.p, o.u!=null ? 'u'+o.u : null, o.op ? 'op' : o.rv ? 'rv' : o.l!=null ? 'l'+o.l : null].filter(x => x!=null).join('-') : '';
 const lessonHash = (l,i) => hashOf({f:l.folder, p:(loc.f===l.folder && lp(l).includes(loc.p)) ? loc.p : lp(l)[0], u:l.unit, l:i});
 function go(h){
  q.value = '';
@@ -212,12 +213,13 @@ function renderCrumbs(){
  if(term) parts.push(['#search', t.results]);
  else {
   if(loc.f) parts.push([hashOf({f:loc.f,p:loc.p}), `${F(loc.f)[lang]} · ${t.period} ${loc.p}`]);
-  if(loc.u!=null && (loc.l!=null || loc.op)) parts.push([hashOf({f:loc.f,p:loc.p,u:loc.u}), unitName(loc.f,loc.u)]);
+  if(loc.u!=null && (loc.l!=null || loc.op || loc.rv)) parts.push([hashOf({f:loc.f,p:loc.p,u:loc.u}), unitName(loc.f,loc.u)]);
   if(loc.op) parts.push([hashOf(loc), t.opF]);
+  if(loc.rv) parts.push([hashOf(loc), t.rvF]);
   if(loc.l!=null) parts.push([hashOf(loc), tx(SRC(loc.f)[loc.l].title)]);
  }
  /* in a class folder the back button already says "Home", so the path starts at the folder */
- if(!term && loc.f && loc.l==null && !loc.op) parts.shift();
+ if(!term && loc.f && loc.l==null && !loc.op && !loc.rv) parts.shift();
  document.getElementById('crumbs').innerHTML = parts.map(([h,lab],i) => {
   const last = i===parts.length-1;
   return (i ? '<span class="sep" aria-hidden="true">›</span>' : '') +
@@ -225,7 +227,7 @@ function renderCrumbs(){
  }).join('');
  const back = document.getElementById('back');
  back.disabled = !term && !loc.f;
- const bl = term ? t.back : (loc.l!=null || loc.op) ? `${t.unit} ${loc.u}` : loc.f ? t.home : '';
+ const bl = term ? t.back : (loc.l!=null || loc.op || loc.rv) ? `${t.unit} ${loc.u}` : loc.f ? t.home : '';
  document.getElementById('backTxt').textContent = bl;
  back.setAttribute('aria-label', `${t.back}: ${bl}`);
 }
@@ -270,7 +272,8 @@ function classView(){
      const due = isR && validD(l.due) ? ` · ${t.due}: ${shortDate(l.due)}` : '';
      return `<li class="${st}${l.project ? ' proj' : ''}"><span class="dot" aria-hidden="true">${numOf(l)}</span><button type="button" class="tile" style="--c:${f.c}" data-go="${hashOf({f:f.id,p,u,l:i})}"><span><b><span class="sr">${esc(nameN(l))}: </span>${esc(tx(l.title))}${st==='now' ? `<span class="nowchip">${t.dayToday}</span>` : ''}</b><small>${esc(nameN(l))}${when ? ' · ' + when : ''}${due}</small></span></button></li>`;
     }).join('')}</ol>` +
-    (isR ? '' : `<button type="button" class="tile opall" style="--c:${ICON.one[1]}" data-go="${hashOf({f:f.id,p,u,op:true})}"><svg class="ico"><use href="#i-one"/></svg><span><b>${t.opAll}</b><small>${t.opN.replace('{n}', nL)}</small></span></button>`)
+    (isR ? '' : `<button type="button" class="tile opall" style="--c:${ICON.one[1]}" data-go="${hashOf({f:f.id,p,u,op:true})}"><svg class="ico"><use href="#i-one"/></svg><span><b>${t.opAll}</b><small>${t.opN.replace('{n}', nL)}</small></span></button>`) +
+    (hasReview(rows) ? `<button type="button" class="tile opall" style="--c:${ICON.video[1]}" data-go="${hashOf({f:f.id,p,u,rv:true})}"><svg class="ico"><use href="#i-book"/></svg><span><b>${t.rvAll}</b><small>${isR ? t.rvSubR : t.rvSub}</small></span></button>` : '')
    : `<div class="empty">${t.emptyF}</div>`;
    body = `<div class="ubody">${body}</div>`;
   }
@@ -288,6 +291,20 @@ const wordsHtml = l => {
   return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
  return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(chip).join('')}<p class="defbox" role="status" hidden></p></div>`;
 };
+/* Unit review: every key word with its meaning, and each lesson's Video Help, on one page (no quiz content) */
+const revWords = l => (l.words||[]).filter(Boolean).map(w => Array.isArray(w) ? w : [w, '']);
+const hasReview = rows => rows.some(([l]) => !l.project && (revWords(l).length || safe((l.help||{}).video)));
+function reviewView(){
+ const t = T[lang], f = F(loc.f), rows = pick(loc.f, loc.p, loc.u).filter(([l]) => !l.project);
+ const cards = rows.map(([l,i]) => {
+  const ws = revWords(l), vid = safe((l.help||{}).video);
+  if(!ws.length && !vid) return '';
+  const list = ws.map(([a,b]) => { const d = defOf(l, a);
+   return `<li><b>${esc(a)}${b ? ` <i>· ${esc(b)}</i>` : ''}</b>${d ? `<span>${esc(d[lang])}</span>` : ''}</li>`; }).join('');
+  return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${list ? `<ul class="rvw">${list}</ul>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
+ }).join('');
+ return cards ? `<p class="rvnote">${f.type==='readings' ? t.rvNoteR : t.rvNote}</p><div class="rvs" style="--c:${f.c}">${cards}</div>` : `<div class="empty">${t.emptyF}</div>`;
+}
 function lessonView(i){
  const t = T[lang], src = SRC(loc.f), l = src[i], L = l.links||{}, f = F(l.folder), isR = f.type==='readings';
  const sib = pick(loc.f, loc.p, l.unit), k = sib.findIndex(([,j]) => j===i);
@@ -394,6 +411,8 @@ function render(){
   }).join('')}</div>` + recentList();
  } else if(TYPE(loc.f)==='projects'){
   h = projectsView();
+ } else if(loc.rv){
+  h = reviewView();
  } else if(!loc.op && loc.l==null){
   h = classView();
  } else if(loc.op){
@@ -667,7 +686,7 @@ document.addEventListener('click', e => {
 document.addEventListener('keydown', e => { if(e.key === 'Escape') closeDefs(); });
 document.getElementById('back').addEventListener('click', () => {
  if(q.value.trim()){ q.value=''; render(); return; }
- if(loc.l!=null || loc.op){ const u = loc.u; go(hashOf({f:loc.f,p:loc.p,u})); }
+ if(loc.l!=null || loc.op || loc.rv){ const u = loc.u; go(hashOf({f:loc.f,p:loc.p,u})); }
  else go('');
 });
 q.addEventListener('input', render);
