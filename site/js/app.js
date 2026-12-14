@@ -239,6 +239,12 @@ function lstate(l){
  if(ds.length) return ds[ds.length-1] < today ? 'past' : 'next';
  return l.unit < latestUnit(l.folder) ? 'past' : 'next';
 }
+/* the unit classView marks "Now" when there is no current lesson: the newest unit, unless all its lessons are past */
+function nowUnitNoDates(fid, p){
+ const u = latestUnit(fid); if(u == null) return null;
+ const rows = pick(fid, p, u), allPast = rows.length > 0 && rows.every(([l]) => lstate(l)==='past');
+ return allPast ? null : u;
+}
 function classView(){
  const t = T[lang], f = F(loc.f), p = loc.p, isR = f.type==='readings';
  const cur = currentLesson(f.id, p), units = unitsOf(f.id);
@@ -496,7 +502,9 @@ function renderWeekInner(){
   a = L
    ? `<button type="button" class="today" style="--c:${f.c}" data-go="${hashOf({f:f.id,p,u:L.unit,l:cur.i})}">${hIco(ico)}<span><small>${cur.today ? (isR ? t.todayR : t.todayL) : (isR ? t.latestR : t.latestL)}</small><b>${esc(tx(L.title))}</b><small>${esc(label(L))}</small></span><span class="go" aria-hidden="true">${CHEV(1)}</span></button>`
    : `<div class="today none">${hIco(ico)}<span><small>${isR ? t.todayR : t.todayL}</small><b style="font-size:19px">${isR ? t.noTodayR : t.noToday}</b></span></div>`;
-  const unit = L ? UNITS.find(u => u.folder===f.id && u.n===L.unit) : null;
+  /* no lesson today or lately (no dates yet): use the unit marked "Now" in the class folder */
+  const un = L ? L.unit : nowUnitNoDates(f.id, p);
+  const unit = un != null ? UNITS.find(u => u.folder===f.id && u.n===un) : null;
   goalTxt = unit && unit.goal ? tx(unit.goal) : '';
  }
  const ms = missedItems(f, p);
