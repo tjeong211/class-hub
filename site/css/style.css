@@ -363,3 +363,6 @@ button.region.static{cursor:default}button.region.static .chev{display:none}
 .rvw li{display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-left:4px solid var(--c);border-radius:6px;background:color-mix(in srgb,var(--soft) 55%,transparent)}
 .rvw b{font-weight:700}.rvw i{font-style:normal;font-weight:500;color:var(--mute)}
 .rvc .grid{margin-top:12px}
+.rvs .psec{margin:10px 0 0}
+.rvf{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:2px dashed var(--c);font-weight:600;font-size:18px;white-space:pre-line;font-variant-numeric:tabular-nums}
+.rvs1{margin:0}.rvs1 b{font-weight:700}

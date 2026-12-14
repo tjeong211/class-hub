@@ -3,14 +3,45 @@
 
 /* UNITS: the unit folders inside the Math and Social Studies period folders (listed in number order).
    goal (optional): the unit's learning goal, e.g. goal:{en:'I can…', es:'Puedo…'}. This Week shows the goal of the current unit.
-   onePager (optional, Math): one file with the One Pagers of every lesson — shows first in the unit's One Pagers folder. */
+   onePager (optional, Math): one file with the One Pagers of every lesson — shows first in the unit's One Pagers folder.
+   review (optional, Math): the unit's "Review this unit" page, taken from the unit One Pager.
+     words: 5–7 most important key words (each needs a MATH_WORDS entry for its meaning).
+     tips: one per lesson — n = lesson number, f = formula or worked example (\n = new line), s = strategy. */
 const MATH_UNITS = [
  {folder:'math', n:4, en:'Dividing Fractions', es:'División de fracciones',
-  onePager:'https://drive.google.com/file/d/1Q5UKjHkqEmN26lJ0HJNFpsFfAnYlqs8a/view'},
+  onePager:'https://drive.google.com/file/d/1Q5UKjHkqEmN26lJ0HJNFpsFfAnYlqs8a/view',
+  review:{words:['dividend','divisor','quotient','reciprocal','mixed number','improper fraction','volume'],
+   tips:[
+    {n:1, f:{en:'dividend ÷ divisor = quotient\nCheck: quotient × divisor = dividend', es:'dividendo ÷ divisor = cociente\nComprueba: cociente × divisor = dividendo'},
+          s:{en:'Draw a tape diagram. Ask: "How many groups?" or "How many in 1 group?"', es:'Dibuja un diagrama de cinta. Pregunta: "¿Cuántos grupos?" o "¿Cuántos hay en 1 grupo?"'}},
+    {n:2, f:{en:'a/b ÷ c/d = a/b × d/c', es:'a/b ÷ c/d = a/b × d/c'},
+          s:{en:'KCF: Keep the first fraction, Change ÷ to ×, Flip the second fraction.', es:'KCF: Mantén la primera fracción, Cambia ÷ por ×, Voltea la segunda fracción.'}},
+    {n:3, f:{en:'2 1/4 = (2 × 4 + 1)/4 = 9/4', es:'2 1/4 = (2 × 4 + 1)/4 = 9/4'},
+          s:{en:'Change mixed numbers to improper fractions first. Then use KCF.', es:'Primero cambia los números mixtos a fracciones impropias. Luego usa KCF.'}},
+    {n:4, f:{en:'dividend ÷ divisor = quotient ⇄ quotient × divisor = dividend', es:'dividendo ÷ divisor = cociente ⇄ cociente × divisor = dividendo'},
+          s:{en:'Missing dividend? Multiply. Missing divisor or quotient? Divide (KCF). Check: put your answer in the ?.', es:'¿Falta el dividendo? Multiplica. ¿Falta el divisor o el cociente? Divide (KCF). Comprueba: pon tu respuesta en el ?.'}},
+    {n:5, f:{en:'A ÷ B (B = the amount after "as" or "of")', es:'A ÷ B (B = la cantidad después de "que" o "de")'},
+          s:{en:'The amount after "as" or "of" is the divisor. It goes second. Quotient more than 1: A is more. Less than 1: A is less.', es:'La cantidad después de "que" o "de" es el divisor. Va en segundo lugar. Cociente mayor que 1: A es más. Menor que 1: A es menos.'}},
+    {n:6, f:{en:'V = l × w × h (units³)\nMissing edge = V ÷ (other two edges multiplied)', es:'V = l × a × h (unidades³)\nArista que falta = V ÷ (las otras dos aristas multiplicadas)'},
+          s:{en:'Volume? Multiply the edges. Missing edge? Divide. Change mixed numbers first.', es:'¿Volumen? Multiplica las aristas. ¿Falta una arista? Divide. Primero cambia los números mixtos.'}}
+   ]}},
  {folder:'math', n:5, en:'Decimal Arithmetic', es:'Aritmética decimal',
   goal:{en:'I can add, subtract, multiply, and divide multi-digit numbers and decimals, and use the GCF and the distributive property to rewrite a sum.',
         es:'Puedo sumar, restar, multiplicar y dividir números de varios dígitos y decimales, y usar el MCD y la propiedad distributiva para escribir una suma de otra forma.'},
-  onePager:'https://drive.google.com/file/d/1xpOol_sVJwwegecV3zFAwqVxfsUH0iIQ/view'},
+  onePager:'https://drive.google.com/file/d/1xpOol_sVJwwegecV3zFAwqVxfsUH0iIQ/view',
+  review:{words:['decimal','decimal place','product','quotient','remainder','greatest common factor (GCF)','distributive property'],
+   tips:[
+    {n:1, f:{en:'3.5 + 1.27 → 3.50 + 1.27 = 4.77', es:'3.5 + 1.27 → 3.50 + 1.27 = 4.77'},
+          s:{en:'Line up the decimal points. Fill empty places with zeros. Add or subtract. Bring the point straight down.', es:'Alinea los puntos decimales. Llena los lugares vacíos con ceros. Suma o resta. Baja el punto en línea recta.'}},
+    {n:2, f:{en:'1.3 × 0.4 → 13 × 4 = 52 → 2 places → 0.52', es:'1.3 × 0.4 → 13 × 4 = 52 → 2 lugares → 0.52'},
+          s:{en:'Multiply → Count → Place. Multiply like whole numbers. Count the decimal places in BOTH factors. Put that many in the product.', es:'Multiplica → Cuenta → Coloca. Multiplica como números enteros. Cuenta los lugares decimales en AMBOS factores. Pon esa cantidad en el producto.'}},
+    {n:3, f:{en:'Check: quotient × divisor + remainder = dividend', es:'Comprueba: cociente × divisor + residuo = dividendo'},
+          s:{en:'Divide → Multiply → Subtract → Bring down. Repeat until no digits are left.', es:'Divide → Multiplica → Resta → Baja. Repite hasta que no queden dígitos.'}},
+    {n:4, f:{en:'8.4 ÷ 0.4 = 84 ÷ 4 = 21', es:'8.4 ÷ 0.4 = 84 ÷ 4 = 21'},
+          s:{en:'Decimal divisor? Move both points to the right the same number of places. Put the point straight up. Divide like whole numbers.', es:'¿El divisor es decimal? Mueve los dos puntos a la derecha el mismo número de lugares. Sube el punto en línea recta. Divide como números enteros.'}},
+    {n:5, f:{en:'a(b + c) = a × b + a × c\n36 + 8 = 4(9 + 2)', es:'a(b + c) = a × b + a × c\n36 + 8 = 4(9 + 2)'},
+          s:{en:'Find the GCF. Divide each number by the GCF. Write GCF(__ + __). Distribute back to check.', es:'Encuentra el MCD. Divide cada número entre el MCD. Escribe MCD(__ + __). Distribuye para comprobar.'}}
+   ]}},
 ];
 
 /* LESSONS (Math)

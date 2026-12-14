@@ -291,21 +291,26 @@ const wordsHtml = l => {
   return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
  return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(chip).join('')}<p class="defbox" role="status" hidden></p></div>`;
 };
-/* Unit review (Math only): every key word with its meaning, and each lesson's Video Help, on one page (no quiz content) */
-const revWords = l => (l.words||[]).filter(Boolean).map(w => Array.isArray(w) ? w : [w, '']);
-const hasReview = rows => rows.some(([l]) => !l.project && (revWords(l).length || safe((l.help||{}).video)));
+/* Unit review (Math only): the unit's 5–7 key words with meanings, then each lesson's formula, strategy and Video Help.
+   Content: MATH_UNITS review (data/math.js), taken from the unit One Pager. No quiz content. */
+const unitOf = (fid, n) => UNITS.find(x => x.folder===fid && x.n===n);
+const hasReview = rows => { const l = rows[0] && rows[0][0]; const U = l && unitOf(l.folder, l.unit);
+ return !!(U && U.review) || rows.some(([l]) => !l.project && safe((l.help||{}).video)); };
 function reviewView(){
- const t = T[lang], f = F(loc.f), rows = pick(loc.f, loc.p, loc.u).filter(([l]) => !l.project);
- const seen = new Set();
- /* a word that came up in an earlier lesson of this unit is shown only once */
- const cards = rows.map(([l,i]) => {
-  const ws = revWords(l).filter(([a]) => { const k = String(a).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }), vid = safe((l.help||{}).video);
-  if(!ws.length && !vid) return '';
-  const list = ws.map(([a,b]) => { const d = defOf(l, a);
-   return `<li><b>${esc(a)}${b ? ` <i>· ${esc(b)}</i>` : ''}</b>${d ? `<span>${esc(d[lang])}</span>` : ''}</li>`; }).join('');
-  return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${list ? `<ul class="rvw">${list}</ul>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
+ const t = T[lang], f = F(loc.f), U = unitOf(loc.f, loc.u), rv = (U && U.review) || {}, rows = pick(loc.f, loc.p, loc.u).filter(([l]) => !l.project);
+ const esOf = w => { for(const [l] of rows) for(const x of (l.words||[])) if(Array.isArray(x) && x[0].toLowerCase()===w.toLowerCase()) return x[1]; return ''; };
+ const g = GLOSS.lessons || {};
+ const list = (rv.words||[]).map(w => { const d = g[w.toLowerCase()], es = esOf(w);
+  return `<li><b>${esc(w)}${es ? ` <i>· ${esc(es)}</i>` : ''}</b>${d && d[lang] ? `<span>${esc(d[lang])}</span>` : ''}</li>`; }).join('');
+ const words = list ? `<section class="card rvc"><h3>${hIco('i-book')}${t.keyW}</h3><ul class="rvw">${list}</ul></section>` : '';
+ const tips = rows.map(([l,i]) => {
+  const tp = (rv.tips||[]).find(x => x.n===l.n), vid = safe((l.help||{}).video);
+  if(!tp && !vid) return '';
+  const fx = tp && tp.f ? (tp.f[lang] || tp.f.en) : '', sx = tp && tp.s ? (tp.s[lang] || tp.s.en) : '';
+  return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${fx ? `<p class="rvf">${esc(fx)}</p>` : ''}${sx ? `<p class="rvs1"><b>${t.rvStrat}</b> ${esc(sx)}</p>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
  }).join('');
- return cards ? `<p class="rvnote">${t.rvNote}</p><div class="rvs" style="--c:${f.c}">${cards}</div>` : `<div class="empty">${t.emptyF}</div>`;
+ if(!words && !tips) return `<div class="empty">${t.emptyF}</div>`;
+ return `<p class="rvnote">${t.rvNote}</p><div class="rvs" style="--c:${f.c}">${words}${tips ? `<h3 class="psec">${t.rvTips}</h3>${tips}` : ''}</div>`;
 }
 function lessonView(i){
  const t = T[lang], src = SRC(loc.f), l = src[i], L = l.links||{}, f = F(l.folder), isR = f.type==='readings';
