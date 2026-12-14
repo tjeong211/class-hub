@@ -8,6 +8,8 @@ const MATH_UNITS = [
  {folder:'math', n:4, en:'Dividing Fractions', es:'División de fracciones',
   onePager:'https://drive.google.com/file/d/1Q5UKjHkqEmN26lJ0HJNFpsFfAnYlqs8a/view'},
  {folder:'math', n:5, en:'Decimal Arithmetic', es:'Aritmética decimal',
+  goal:{en:'I can add, subtract, multiply, and divide multi-digit numbers and decimals, and use the GCF and the distributive property to rewrite a sum.',
+        es:'Puedo sumar, restar, multiplicar y dividir números de varios dígitos y decimales, y usar el MCD y la propiedad distributiva para escribir una suma de otra forma.'},
   onePager:'https://drive.google.com/file/d/1xpOol_sVJwwegecV3zFAwqVxfsUH0iIQ/view'},
 ];
 
