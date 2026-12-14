@@ -115,7 +115,7 @@ const ICON = {notes:['i-notes','#1d3fc4'],slides:['i-slides','#e2412b'],one:['i-
 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safe = u => /^https:\/\//i.test(u||'') ? u : '';
-const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}}};
+const store = {get(k){try{return localStorage.getItem(k)}catch(e){return null}},set(k,v){try{localStorage.setItem(k,v)}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 let lang = store.get('hub-lang') || ((navigator.language||'').toLowerCase().startsWith('es') ? 'es' : 'en');
 const q = document.getElementById('q');
@@ -165,6 +165,17 @@ function readHash(){
  const old = /^l(\d+)$/.exec(l), i = old ? +old[1] : -1;          /* old form: place in the list */
  if(src[i] && rows.some(([,j]) => j===i)) loc.l = i;
  /* anything else (a lesson not posted yet): the unit page */
+}
+/* Last place on this iPad: 'hub-place' (new links). An older 'hub-loc' was saved with list-order numbers
+   (#math1-u4-l1 = 2nd in the list), so it is read the old way once, turned into the new link, and removed. */
+function savedPlace(){
+ const now = store.get('hub-place'); if(now) return now;
+ const old = store.get('hub-loc') || ''; store.del('hub-loc');
+ const m = /^([a-z]+)(\d+)-u(\d+)-l(\d+)$/.exec(old);
+ if(!m || !F(m[1])){ const h = /^[a-z]+\d/.test(old) && !/-l\d+$/.test(old) ? old : ''; if(h) store.set('hub-place', h); return h; }
+ const l = SRC(m[1])[+m[4]];
+ const h = l && l.folder===m[1] && l.unit===+m[3] && lp(l).includes(+m[2]) ? hashOf({f:m[1], p:+m[2], u:+m[3], l:+m[4]}) : `${m[1]}${m[2]}-u${m[3]}`;
+ store.set('hub-place', h); return h;
 }
 /* after readHash: put the full, new-form address in the address bar (no new history step) */
 function fixHash(){
@@ -766,14 +777,14 @@ window.addEventListener('hashchange', () => {
  readHash(); fixHash();
  const now = loc.f ? loc.f+loc.p : '';
  if(now) store.set('hub-myclass', now);
- store.set('hub-loc', hashOf(loc));
+ store.set('hub-place', hashOf(loc));
  renderWeek(); render();
 });
 
 /* First visit: Home. Next visits: the student's own class page (This Week), or where they last were inside it. */
 readHash();
 if(!location.hash.slice(1)){
- const saved = store.get('hub-loc') || '', mc = myClass();
+ const saved = savedPlace(), mc = myClass();
  const target = /^[a-z]+\d/.test(saved) ? saved : (mc || '');
  if(target){ history.replaceState(null, '', '#' + target); readHash(); }
 }
