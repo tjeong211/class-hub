@@ -269,9 +269,15 @@ function classView(){
  }).join('') + `</div>`;
 }
 
+/* Key word definitions (tap a word to see it). Math: MATH_WORDS in data/math.js. */
+const GLOSS = { lessons: typeof MATH_WORDS === 'object' ? MATH_WORDS : {} };
+const defOf = (l, word) => { const g = GLOSS[F(l.folder).type] || {}; const d = g[String(word).toLowerCase()]; return d && d[lang] ? d : null; };
 const wordsHtml = l => {
  const ws = (l.words||[]).filter(Boolean); if(!ws.length) return '';
- return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(w => Array.isArray(w) ? `<span class="w">${esc(w[0])}${w[1] ? ` <i>· ${esc(w[1])}</i>` : ''}</span>` : `<span class="w">${esc(w)}</span>`).join('')}</div>`;
+ const chip = w => { const [a, b] = Array.isArray(w) ? w : [w, '']; const inner = `${esc(a)}${b ? ` <i>· ${esc(b)}</i>` : ''}`;
+  const d = defOf(l, a);
+  return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
+ return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(chip).join('')}<p class="defbox" role="status" hidden></p></div>`;
 };
 function lessonView(i){
  const t = T[lang], src = SRC(loc.f), l = src[i], L = l.links||{}, f = F(l.folder), isR = f.type==='readings';
@@ -592,6 +598,15 @@ document.addEventListener('click', e => {
 document.addEventListener('click', e => {
  if(!e.target.closest('[data-home]')) return;
  go('');
+});
+/* Tap a key word: show its definition under the words (tap again to close). */
+document.addEventListener('click', e => {
+ const wb = e.target.closest('.wdef'); if(!wb) return;
+ const words = wb.closest('.words'), box = words.querySelector('.defbox'), open = wb.getAttribute('aria-expanded') === 'true';
+ words.querySelectorAll('.wdef').forEach(b => b.setAttribute('aria-expanded', 'false'));
+ if(open){ box.hidden = true; box.textContent = ''; return; }
+ wb.setAttribute('aria-expanded', 'true');
+ box.innerHTML = `<b>${esc(wb.dataset.word)}</b>${esc(wb.dataset.def)}`; box.hidden = false;
 });
 document.getElementById('back').addEventListener('click', () => {
  if(q.value.trim()){ q.value=''; render(); return; }

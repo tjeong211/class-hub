@@ -167,6 +167,10 @@ body:has(.fab:not([hidden])) .lang{margin-inline-end:140px}
 .words{display:flex;flex-wrap:wrap;gap:6px;font-size:15px}
 .words b{font-weight:500;color:var(--mute);width:100%}
 .w{border:1.5px dashed var(--line);border-radius:8px;padding:2px 8px}.w i{font-style:normal;color:var(--mute)}
+.wdef{font:inherit;color:var(--ink);background:var(--card);border-style:solid;min-height:44px;padding:4px 12px;cursor:pointer;text-decoration:underline dotted 1.5px;text-underline-offset:4px}
+.wdef[aria-expanded=true]{border-color:var(--blue-ink);background:var(--soft)}
+.defbox{width:100%;margin:4px 0 0;padding:10px 14px;border:2px solid var(--blue-ink);border-radius:12px;background:var(--card);color:var(--ink);font-size:16px;line-height:1.45}
+.defbox b{display:block;color:var(--blue-ink);font-weight:600;margin-bottom:2px}
 .grp{margin:26px 0 10px;font-size:17px;font-weight:700;display:flex;gap:8px;align-items:center}
 .grp .ico{width:24px;height:24px;color:var(--blue-ink)}
 .es-on .grp.esv{color:var(--blue-ink)}
