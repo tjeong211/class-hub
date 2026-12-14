@@ -283,9 +283,19 @@ function lessonView(i){
  const ds = ldates(l).slice().sort(), when = ds.length ? `<span>· ${ds.map(shortDate).join(', ')}</span>` : '';
  let h = `<div class="lhead"><div class="meta"><span class="pill cc" style="--c:${f.c}">${esc(f[lang])}</span><span class="pill">${plist(lp(l))}</span><span>${esc(label(l))}</span>${isR ? when : ''}</div><h3>${esc(tx(l.title))}</h3>${wordsHtml(l)}</div>`;
  if(isR){
-  const tci = safe(l.tci), chk = safe(l.check);
-  const tciT = tci ? `<a class="tile" style="--c:#1d3fc4" href="${esc(tci)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-book"/></svg><span><b>${t.tci}</b><small>${t.tciSub}</small></span></a>`
-                   : `<div class="tile off" style="--c:#1d3fc4" aria-disabled="true"><svg class="ico"><use href="#i-book"/></svg><span><b>${t.tci}</b><small class="soon">${t.soon}</small></span></div>`;
+  const chk = safe(l.check);
+  /* TCI opens only inside the ClassLink app, so this is a how-to card, not a link. */
+  const arr = `<svg class="tarr" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 16h20M18 9l7 7-7 7" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  const tciT = `<div class="tci-card" style="--c:#1d3fc4"><p class="tci-h"><svg class="ico"><use href="#i-book"/></svg>${t.tci}</p>
+   <p class="tci-l"><b>${t.tciLesson} ${esc(l.n)}</b> ${esc(tx(l.title))}</p>
+   <ol class="tci-path" aria-label="${t.tciHow}">
+    <li><svg class="tico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="4" width="10" height="10" rx="2.5"/><rect x="18" y="4" width="10" height="10" rx="2.5"/><rect x="4" y="18" width="10" height="10" rx="2.5"/><rect x="18" y="18" width="10" height="10" rx="2.5"/></g></svg><span>ClassLink</span></li>
+    <li aria-hidden="true">${arr}</li>
+    <li><svg class="tico"><use href="#i-book"/></svg><span>TCI</span></li>
+    <li aria-hidden="true">${arr}</li>
+    <li><span class="tci-n">${esc(l.n)}</span><span>${t.tciLesson} ${esc(l.n)}</span></li>
+   </ol>
+   <p class="tci-s">${t.tciHow}</p></div>`;
   const due = dueBadge(l.due, false);
   const chkT = chk ? `<a class="tile hw" style="--c:${ICON.hw[1]}" href="${esc(chk)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small>${t.checkSub}</small>${due}</span></a>`
                    : `<div class="tile off hw" style="--c:${ICON.hw[1]}" aria-disabled="true"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small class="soon">${t.soon}</small>${due}</span></div>`;
