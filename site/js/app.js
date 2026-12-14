@@ -375,8 +375,7 @@ function render(){
   h = rows.length ? `<div class="grid">${rows.map(([l,i]) => folderTile(lessonHash(l,i), F(l.folder).c, tx(l.title), `${F(l.folder)[lang]} · ${plist(lp(l))}`)).join('')}</div>`
                   : `<div class="empty">${t.none}</div>`;
  } else if(!loc.f){
-  const ask = safe(ASK_URL);
-  h = `<div class="homebar"><p>${t.pickClass}</p>${ask ? `<a class="pbtn" href="${esc(ask)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-inbox"/></svg>${t.ask}</a>` : ''}</div><div class="grid three">${TOPS.map(id => {
+  h = `<div class="homebar"><p>${t.pickClass}</p>${askHtml()}</div><div class="grid three">${TOPS.map(id => {
    const {f,p} = topInfo(id), name = `${f[lang]} · ${t.period} ${p}`;
    const rows = pick(f.id,p), nP = rows.filter(([l]) => l.project).length;
    const sub = f.type==='projects' ? count(myProjects(f.id,p).length, 'project') : f.type==='readings' ? count(rows.length, 'reading') : count(rows.length - nP) + (nP ? ` + ${nP} ${nP===1 ? t.project1 : t.projectN}` : '');
@@ -447,6 +446,17 @@ function missedItems(f, p){
    for(const d of ldates(l)) if(inWk(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i})});
  }
  return out.sort((a,b) => a.d.localeCompare(b.d));
+}
+/* Ask Mr. Jeong: on an iPad the button opens the ClassLink app (students reach Canvas only through ClassLink;
+   "launchpad://" is the ClassLink app's own link, tested on Mr. Jeong's iPad). Elsewhere it opens Canvas Inbox in the browser. */
+const CLASSLINK_APP = 'launchpad://';
+const isIPad = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
+function askHtml(){
+ const t = T[lang], web = safe(ASK_URL);
+ if(!web) return '';
+ const ico = '<svg class="ico"><use href="#i-inbox"/></svg>';
+ if(!isIPad) return `<a class="pbtn" href="${esc(web)}" target="_blank" rel="noopener">${ico}${t.ask}</a>`;
+ return `<div class="ask"><a class="pbtn" href="${CLASSLINK_APP}">${ico}${t.ask}</a><small>${t.askHow} <a class="alt" href="${esc(web)}" target="_blank" rel="noopener">${t.askWeb}</a></small></div>`;
 }
 const hIco = id => `<svg class="ico"><use href="#${id}"/></svg>`;
 /* redrawing never moves the page up or down: put the scroll back where it was, instantly */
