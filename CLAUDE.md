@@ -19,14 +19,14 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 - A **resource hub only**: Guided Notes, Teacher's Slides (posted after class), One Pager, Homework;
   Social Studies TCI readings + Reading Check PDFs; Intervention Math projects.
 - No submissions (homework is paper, turned in in class), no messaging (questions go to Canvas Inbox).
-- No quick-link buttons on the home page (his decision). The only outside button is **Ask Mr. Jeong** (Canvas Inbox through ClassLink). `MORE_LINKS` stay empty unless he asks.
+- No quick-link buttons on the home page (his decision). The only outside button is **Ask Mr. Jeong** (Canvas Inbox through ClassLink). The folded "More links" box holds only an **Open ClassLink** button (Aeries, NextGen Math, Classtime are inside ClassLink).
 
 ## Files
 | Path | What it holds |
 |---|---|
 | `site/` | **Everything students see.** GitHub Pages publishes only this folder (`.github/workflows/pages.yml`). Files outside it (this file, README, tools) are never on the site. |
 | `site/index.html` | Page markup only; loads everything below in order |
-| `site/data/settings.js` | Edit-area rules comment, feature switches, class folders, More links, school start date, This Week (`WEEK`) |
+| `site/data/settings.js` | Edit-area rules comment, feature switches, class folders, school start date, This Week (`WEEK`) |
 | `site/data/math.js` | `MATH_UNITS` + `LESSONS` (Math 6, periods 1 & 4) |
 | `site/data/social-studies.js` | `SS_UNITS` + `READINGS` (Social Studies, periods 3 & 5, TCI History Alive) |
 | `site/data/intervention.js` | `PROJECTS` (Intervention Math, periods 6 & 7, project-based) |

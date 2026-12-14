@@ -366,3 +366,9 @@ button.region.static{cursor:default}button.region.static .chev{display:none}
 .rvs .psec{margin:10px 0 0}
 .rvf{margin:0 0 10px;padding:10px 14px;border-radius:10px;border:2px dashed var(--c);font-weight:600;font-size:18px;white-space:pre-line;font-variant-numeric:tabular-nums}
 .rvs1{margin:0}.rvs1 b{font-weight:700}
+/* More links: ClassLink note + button */
+.morein{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.clnote{margin:0;color:var(--mute);font-size:15px;line-height:1.8}
+.clnote .clapp{font-weight:600;color:var(--ink,inherit);white-space:nowrap}
+.clnote .clapp .ico{width:20px;height:20px;margin-right:4px;vertical-align:-4px;color:var(--blue-ink)}
+.morein .tci-open{margin-top:0}

@@ -201,11 +201,12 @@ const fileTile = (key, url, cls='', l=null, name=null) => {
   : `<div class="tile off ${cls}" style="--c:${c}" aria-disabled="true"><svg class="ico"><use href="#${id}"/></svg><span><b>${name || t[key]}</b><small class="soon">${off}</small>${due}</span></div>`;
 };
 
-/* More links (above the footer): only links that are filled in; the whole box hides when none are */
+/* More links (above the footer): one "Open ClassLink" button; Aeries, NextGen Math and Classtime are inside ClassLink */
+const APPS = [['aeries','Aeries'],['nextgen','NextGen Math'],['classtime','Classtime']];
 function renderLinks(){
- const live = MORE_LINKS.filter(a => safe(a.url));
- document.getElementById('moreSec').hidden = !live.length;
- document.getElementById('moreIn').innerHTML = live.map(a => `<a class="tile" style="--c:${a.c}" href="${esc(safe(a.url))}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-${a.id}"/></svg><span><b>${esc(a.name)}</b><small>${esc(a[lang])}</small></span></a>`).join('');
+ const t = T[lang], [a, n, c] = APPS.map(([id, name]) => `<span class="clapp"><svg class="ico" aria-hidden="true"><use href="#i-${id}"/></svg>${name}</span>`);
+ document.getElementById('moreSec').hidden = false;
+ document.getElementById('moreIn').innerHTML = `<p class="clnote">${t.clNote.replace('{a}', a).replace('{n}', n).replace('{c}', c)}</p>${classLinkBtn()}`;
 }
 
 function renderCrumbs(){

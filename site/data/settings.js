@@ -40,13 +40,9 @@ const BREAK = {from:'2026-12-19', back:'2027-01-04',
 
 /* LINKS
    ASK_URL: Canvas Inbox link — shows an "Ask Mr. Jeong" button on the Home page (hidden while ""). On an iPad the button opens the ClassLink app, with a small "Open in Safari" link to this address.
-   MORE_LINKS: the folded "More links" box above the footer. An empty link is hidden; if all are empty, the box is hidden. */
+   The folded "More links" box above the footer holds one "Open ClassLink" button (Aeries, NextGen Math and Classtime
+   are all inside ClassLink). It is set in js/app.js (CLASSLINK_APP / CLASSLINK_WEB) — nothing to fill in here. */
 const ASK_URL = 'https://comptonusd.instructure.com/conversations#filter=type=inbox';
-const MORE_LINKS = [
- {id:'aeries',   url:'', c:'#1f7a9c', name:'Aeries',       en:'Check grades and attendance', es:'Revisa calificaciones y asistencia'},
- {id:'nextgen',  url:'', c:'#6a3fd1', name:'NextGen Math', en:'Math practice',               es:'Práctica de matemáticas'},
- {id:'classtime',url:'', c:'#0d8a5f', name:'Classtime',    en:'Class quizzes and checks',    es:'Pruebas y repasos de la clase'}
-];
 
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
