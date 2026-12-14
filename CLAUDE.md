@@ -69,7 +69,7 @@ Private details (school email etc.) live in `CLAUDE.local.md`, which is git-igno
 
 ## Commands (in `.claude/commands/`)
 - `/add-lesson Unit N Lesson N`, `/post-slides Unit N Lesson N`, `/add-reading ...`, `/add-project ...` — one item each, only when he asks.
-- `/safety-check` — runs `node tools/safety-check.js` (every data link: https, Drive/Docs/TCI only, no duplicates).
+- `/safety-check` — runs `node tools/safety-check.js` (every data link: https, Drive/Docs/TCI/Canvas/YouTube only, no duplicates).
 
 ## Checking a change
 Serve the site folder (`cd site && python3 -m http.server`) and screenshot at iPad size (820×1180) in EN and ES,

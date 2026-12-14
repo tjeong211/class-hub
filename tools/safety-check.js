@@ -3,13 +3,13 @@
    Run from the repo root:   node tools/safety-check.js
    It reads every site/data/*.js file, collects every link, and checks:
      (a) the link starts with https://
-     (b) the link goes to an allowed host (Google Drive / Docs, TCI, the school Canvas)
+     (b) the link goes to an allowed host (Google Drive / Docs, TCI, the school Canvas, YouTube videos)
      (c) the same link is not used twice
    It also checks UPDATED in settings.js: a real date written YYYY-MM-DD, not later than today.
    Problems are listed with the file and the place in the data. Exit code 1 = problems found. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 
-const ALLOWED_HOSTS = [/^drive\.google\.com$/, /^docs\.google\.com$/, /(^|\.)teachtci\.com$/, /^comptonusd\.instructure\.com$/];
+const ALLOWED_HOSTS = [/^drive\.google\.com$/, /^docs\.google\.com$/, /(^|\.)teachtci\.com$/, /^comptonusd\.instructure\.com$/, /^www\.youtube\.com$/];
 const DATA_DIR = process.argv[2] || path.join(__dirname, '..', 'site', 'data');
 
 const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.js')).sort();
@@ -53,12 +53,14 @@ for (const l of links) {
   let host = '';
   try { host = new URL(l.url).hostname.toLowerCase(); } catch (e) { problems.push(`[not a link] ${at}\n    ${l.url}`); continue; }
   if (!/^https:\/\//i.test(l.url)) problems.push(`[not https] ${at}\n    ${l.url}`);
-  if (!ALLOWED_HOSTS.some(r => r.test(host))) problems.push(`[not Drive/Docs/TCI/Canvas: ${host}] ${at}\n    ${l.url}`);
-  const key = l.url.replace(/[?#].*$/, '').replace(/\/(view|edit|copy|preview)$/, '').toLowerCase();
+  if (!ALLOWED_HOSTS.some(r => r.test(host))) problems.push(`[not Drive/Docs/TCI/Canvas/YouTube: ${host}] ${at}\n    ${l.url}`);
+  // YouTube links differ only in ?v=ID, so keep that part; other links drop ?… and #… before comparing
+  const yt = /^https:\/\/www\.youtube\.com\/watch\?(?:.*&)?v=([\w-]{11})/.exec(l.url);
+  const key = yt ? 'yt:' + yt[1] : l.url.replace(/[?#].*$/, '').replace(/\/(view|edit|copy|preview)$/, '').toLowerCase();
   if (seen.has(key)) problems.push(`[used twice] ${at}\n    also at ${seen.get(key)}\n    ${l.url}`);
   else seen.set(key, at);
 }
 
 console.log(`Checked ${links.length} links in ${files.length} files (${files.join(', ')}).`);
 if (problems.length) { console.log(`\n${problems.length} problem(s):\n`); problems.forEach(p => console.log(' - ' + p)); process.exitCode = 1; }
-else console.log(`No problems found: every link is https, goes to Drive/Docs/TCI/Canvas, and is used once. UPDATED = ${updated.value}.`);
+else console.log(`No problems found: every link is https, goes to Drive/Docs/TCI/Canvas/YouTube, and is used once. UPDATED = ${updated.value}.`);
