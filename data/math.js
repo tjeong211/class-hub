@@ -1,0 +1,81 @@
+/* Loaded by index.html before js/app.js. Plain JavaScript data: keep the commas and quotes.
+   Rules for what may go here are in CLAUDE.md (no quiz links, no answer keys / Teacher files, no student info). */
+
+/* UNITS: the unit folders inside the Math and Social Studies period folders (listed in number order).
+   goal (optional): the unit's learning goal, e.g. goal:{en:'I can…', es:'Puedo…'}. This Week shows the goal of the current unit.
+   onePager (optional, Math): one file with the One Pagers of every lesson — shows first in the unit's One Pagers folder. */
+const MATH_UNITS = [
+ {folder:'math', n:4, en:'Dividing Fractions', es:'División de fracciones',
+  onePager:'https://drive.google.com/file/d/1Q5UKjHkqEmN26lJ0HJNFpsFfAnYlqs8a/view'},
+ {folder:'math', n:5, en:'Decimal Arithmetic', es:'Aritmética decimal'},
+];
+
+/* LESSONS (Math)
+   folder: "math".   unit: unit number.   n: lesson number.
+   date:  the day you teach it (YYYY-MM-DD). Teaching it on more than one day? Use dates:['2026-12-15','2026-12-16'].
+          Empty date in a unit before the newest unit = that lesson counts as Done.
+   added: the day you posted it (YYYY-MM-DD). The 5 newest of the student's class show under "Recent" on Home.
+   due:   homework due date (YYYY-MM-DD). Shows on the Homework button, "Due This Week" and "Check Missing Work".
+   periods: leave it out to show the lesson in every period, or write e.g. periods:[4] for Period 4 only.
+   links: Guided Notes, Teacher's Slides, One Pager, Homework (the homework PDF — done on paper, turned in in class).
+          Teacher's Slides: leave "" until after class — students see "Available after class".
+          One Pagers also show together in the unit's "One Pagers" folder.
+   project:true = the unit project. It shows as "P" at the end of the lesson trail; hw = the student project sheet.
+   words: key words as ['English','Spanish'].
+   es:   Spanish-version files (optional): es:{notes:'',slides:'',one:''}
+   help: Worked Example and Video Help (optional): help:{worked:'',video:''}. A button only shows when it has a link. */
+const LESSONS = [
+ {folder:'math', unit:4, n:1, date:'', added:'2026-12-11',
+  title:{en:'Division Meanings',es:'Significados de la división'},
+  words:[['divide','dividir'],['quotient','cociente'],['divisor','divisor'],['dividend','dividendo'],['equal groups','grupos iguales']],
+  links:{notes:'https://drive.google.com/file/d/1VCn5S2Co2Y4UAxzLvIkBxHRikEEYyfrk/view',
+         slides:'https://docs.google.com/presentation/d/1qpjMz_HdLHr5hh7jidw-zb26sjB4zDP8oRvY93r1jIY/edit',
+         one:'https://drive.google.com/file/d/1uMGiw2oFX8L_6trOaLanUh4XmzXLteLU/view',
+         hw:'https://drive.google.com/file/d/10Z4e2J3aun6EOnkCXkFi5gxepv1Vzc7-/view'}},
+ {folder:'math', unit:4, n:2, date:'', added:'2026-12-11',
+  title:{en:'Multiply by the Reciprocal',es:'Multiplicar por el recíproco'},
+  words:[['reciprocal','recíproco'],['multiply','multiplicar'],['flip','voltear'],['fraction','fracción']],
+  links:{notes:'https://drive.google.com/file/d/1jLYGMdQwbhdpDmAZ8SLxZ-1TCR75xeJf/view',
+         slides:'https://docs.google.com/presentation/d/1rczFwFjb1M0hn8X2-MycjcRw_yQE5kd2D1VSexFdKCY/edit',
+         one:'https://drive.google.com/file/d/1Js-4gdmT9PIMB4LkX7JkjHh5kr_NjWeN/view',
+         hw:'https://drive.google.com/file/d/1Bmp174BFYz1-ADKii9tYsCI8qeviCIcr/view'}},
+ {folder:'math', unit:4, n:3, date:'', added:'2026-12-11',
+  title:{en:'Dividing Mixed Numbers',es:'Dividir números mixtos'},
+  words:[['mixed number','número mixto'],['improper fraction','fracción impropia'],['convert','convertir'],['reciprocal','recíproco']],
+  links:{notes:'https://drive.google.com/file/d/14YzOC7LSYgpgwZaZRT4NXC7TbmTFgRQ2/view',
+         slides:'https://docs.google.com/presentation/d/1Jlpw4e8NBQvMEBo1Z0Ar9SrSTEBptfceUuns9lIncrI/edit',
+         one:'https://drive.google.com/file/d/1BDuZmwZ3cZ5oUW67VCWbhxHdVVsUYcn8/view',
+         hw:'https://drive.google.com/file/d/1BHBO6osjgLZdgYNAtuddgDhIo-4uUw4Z/view'}},
+ {folder:'math', unit:4, n:4, date:'', added:'2026-12-11',
+  title:{en:'Find the Missing Number',es:'Encuentra el número que falta'},
+  words:[['unknown','desconocido'],['equation','ecuación'],['inverse','inverso'],['check','comprobar']],
+  links:{notes:'https://drive.google.com/file/d/1AfU8AhWSSud1EzXbmKgwSa_rAN80xnS0/view',
+         slides:'https://docs.google.com/presentation/d/1uQwwimfWa97zSd4MGypUWxrqxKTHPzE_pbHI0x4aLq0/edit',
+         one:'https://drive.google.com/file/d/1HR-kQdYYvgK2MAPsHvBVB-yqMoLXlLeE/view',
+         hw:'https://drive.google.com/file/d/1ZYY0dAyRCHHgUPU8bkR89Zd-fZECObZa/view'}},
+ {folder:'math', unit:4, n:5, date:'', added:'2026-12-11',
+  title:{en:'Comparing with Division',es:'Comparar con división'},
+  words:[['compare','comparar'],['times as much','veces más'],['how many','cuántos'],['quotient','cociente']],
+  links:{notes:'https://drive.google.com/file/d/15rfwgW2fhi3Fh6fnrobf9M1YiyHlzwt9/view',
+         slides:'https://docs.google.com/presentation/d/1yeHvKyYLXGl-Pyf-Tw2FuKR8sy6ipfXxbsu4LSRaoR8/edit',
+         one:'https://drive.google.com/file/d/1njaYEcWDJzGolovFbEBpGY9VuehuKYD8/view',
+         hw:'https://drive.google.com/file/d/1xh8iiOrKkijZe8p99BVoRKhw4VdFhOfF/view'}},
+ {folder:'math', unit:4, n:6, date:'', added:'2026-12-11',
+  title:{en:'Volume with Fractions',es:'Volumen con fracciones'},
+  words:[['volume','volumen'],['cubic units','unidades cúbicas'],['length','largo'],['width','ancho'],['height','altura']],
+  links:{notes:'https://drive.google.com/file/d/16vSbSOkep_o82kQtZfdOt2a4igxn-RJr/view',
+         slides:'https://docs.google.com/presentation/d/1nJp2wPswsVHyuwZQLiuX97eax6qzhjp0m6xHXabiZqc/edit',
+         one:'https://drive.google.com/file/d/1DxuGWQQlhG67S82IIbmY166bGAEQw4TQ/view',
+         hw:'https://drive.google.com/file/d/1i8sKFz8ygkhFHmzKLr2QUSAP4bnmVggC/view'}},
+ {folder:'math', unit:4, n:7, project:true, date:'', added:'2026-12-11',
+  title:{en:'Winter Bake Sale',es:'Venta de pasteles de invierno'},
+  links:{slides:'https://docs.google.com/presentation/d/1kQf5kV2Q_cfIYpx8wdjSgzDksIvT0UpgLPS1wAWDq0w/edit',
+         hw:'https://drive.google.com/file/d/1WmDzdl3KyNPVAsmpq3oV3_k1f57437PC/view'}},
+ {folder:'math', unit:5, n:1, date:'', added:'2026-12-11',
+  title:{en:'Adding and Subtracting Decimals',es:'Sumar y restar decimales'},
+  words:[['decimal','decimal'],['place value','valor posicional'],['tenths','décimos'],['hundredths','centésimos'],['line up','alinear']],
+  links:{notes:'https://drive.google.com/file/d/1POA4NmbD76wQrJvZ6jYMF54zE-HRrfZf/view',
+         slides:'',
+         one:'https://drive.google.com/file/d/1Uy7_RE9pbeieNDtE8yk-gvvc0qrV0l6X/view',
+         hw:'https://drive.google.com/file/d/1xSQtpaTTlmrtUMEAzcCELQtO8PWWskIM/view'}}
+];
