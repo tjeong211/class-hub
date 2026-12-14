@@ -7,7 +7,8 @@
 const MATH_UNITS = [
  {folder:'math', n:4, en:'Dividing Fractions', es:'División de fracciones',
   onePager:'https://drive.google.com/file/d/1Q5UKjHkqEmN26lJ0HJNFpsFfAnYlqs8a/view'},
- {folder:'math', n:5, en:'Decimal Arithmetic', es:'Aritmética decimal'},
+ {folder:'math', n:5, en:'Decimal Arithmetic', es:'Aritmética decimal',
+  onePager:'https://drive.google.com/file/d/1xpOol_sVJwwegecV3zFAwqVxfsUH0iIQ/view'},
 ];
 
 /* LESSONS (Math)
@@ -88,5 +89,33 @@ const LESSONS = [
          one:'https://drive.google.com/file/d/1Uy7_RE9pbeieNDtE8yk-gvvc0qrV0l6X/view',
          hw:'https://drive.google.com/file/d/1xSQtpaTTlmrtUMEAzcCELQtO8PWWskIM/view'},
   es:{notes:'https://drive.google.com/file/d/1LzT8JbWKnC7vN4EDnAF9Y8ntiYWk6NYQ/view',
-      one:'https://drive.google.com/file/d/1arXWsd3ctfVzv-cPkkHxHDKuYvVxfNR_/view'}}
+      one:'https://drive.google.com/file/d/1arXWsd3ctfVzv-cPkkHxHDKuYvVxfNR_/view'}},
+ {folder:'math', unit:5, n:2, date:'', added:'2026-12-14',
+  title:{en:'Multiplying Decimals',es:'Multiplicar decimales'},
+  words:[['product','producto'],['factor','factor'],['decimal place','lugar decimal'],['whole number','número entero']],
+  links:{notes:'https://drive.google.com/file/d/1w5qvg0utmlfZLnQ9MuPpJ0cWktZ-eqzH/view',
+         slides:'',
+         one:'https://drive.google.com/file/d/1XPdrMCyMVt0n_3cEDtuDKXNgRMv6mk4m/view',
+         hw:'https://drive.google.com/file/d/1icloIbCx8r4-NDXNYyN1GdFyZumjD5YS/view'}},
+ {folder:'math', unit:5, n:3, date:'', added:'2026-12-14',
+  title:{en:'Long Division',es:'División larga'},
+  words:[['dividend','dividendo'],['divisor','divisor'],['quotient','cociente'],['remainder','residuo']],
+  links:{notes:'https://drive.google.com/file/d/1Miz_RZNlzwRjSj2WKtEDQr7AKZqBqdl7/view',
+         slides:'',
+         one:'https://drive.google.com/file/d/1_aB-5LLn7_vpJQEnTqyJnn3hNHV7MH1l/view',
+         hw:'https://drive.google.com/file/d/18AlShZqlHJqpUPU6kcD1AnTg90NafTGT/view'}},
+ {folder:'math', unit:5, n:4, date:'', added:'2026-12-14',
+  title:{en:'Dividing Decimals',es:'Dividir decimales'},
+  words:[['divisor','divisor'],['dividend','dividendo'],['quotient','cociente'],['decimal point','punto decimal']],
+  links:{notes:'https://drive.google.com/file/d/1nkd6Bwf1RQj1DHznvMPagJYKkF_35-od/view',
+         slides:'',
+         one:'https://drive.google.com/file/d/1tQpvXhfSJLWHc3bj-2XEy1UuhcAhgDRP/view',
+         hw:'https://drive.google.com/file/d/1KaM8o7gehMCHVZwS18V6LoFdlsQEvNo8/view'}},
+ {folder:'math', unit:5, n:5, date:'', added:'2026-12-14',
+  title:{en:'Distributive Property',es:'Propiedad distributiva'},
+  words:[['distributive property','propiedad distributiva'],['greatest common factor (GCF)','máximo común divisor (MCD)'],['sum','suma'],['product','producto'],['equivalent','equivalente']],
+  links:{notes:'https://drive.google.com/file/d/1-4iehpm8RF9jHLCMYZJMptixP1oW_AVv/view',
+         slides:'',
+         one:'https://drive.google.com/file/d/1ri8C3EE4TkkqSs4CWZ5ovJQCYujQuYi9/view',
+         hw:'https://drive.google.com/file/d/1_ZHZmIx4-4URb3EPCWY2aLRAhqQYyHPc/view'}}
 ];
