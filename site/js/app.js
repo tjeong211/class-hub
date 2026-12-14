@@ -128,7 +128,7 @@ const lp = l => (l.periods && l.periods.length) ? l.periods.map(Number) : (F(l.f
 const count = (n, kind='lesson') => `${n} ${n===1 ? T[lang][kind+'1'] : T[lang][kind+'N']}`;
 const plist = ps => `${ps.length>1 ? T[lang].periodsW : T[lang].period} ${ps.join(' & ')}`;
 
-/* Location lives in the link: #math1 → #math1-u2 → #math1-u2-l0 */
+/* Location lives in the link: #math1 → #math1-u2 → #math1-u2-l1 (see readHash) */
 const itemW = l => l.project ? T[lang].project : TYPE(l.folder)==='readings' ? T[lang].readingW : T[lang].lessonW;
 const numOf = l => l.project ? 'P' : l.n;
 const nameN = l => l.project ? T[lang].project : `${itemW(l)} ${l.n}`;
@@ -140,19 +140,40 @@ const TOPS = FOLDERS.flatMap(f => f.periods.map(p => f.id+p));
 const topInfo = id => { const m = /^([a-z]+)(\d+)$/.exec(id); return {f:F(m[1]), p:+m[2]}; };
 const CHEV = d => `<svg viewBox="0 0 24 24"><path d="${d<0?'M15 5l-7 7 7 7':'M9 5l7 7-7 7'}" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 let loc = {};
+/* Lesson links use the REAL unit/lesson numbers, never the list order (QR codes on paper homework use them — do not change):
+   #math1-u5-l2 (Lesson 2) · #math1-u4-p (unit project) · #ss3-u3-r14 (Reading 14) · #math1-u5-op · #math1-u5-rv
+   No period (#math-u5-l2, for QR / Canvas): the class saved on this iPad if it is that subject, else its first period.
+   Old links (#math1-u5-l8 = 8th in the list) still open: the address bar is then changed to the new form. */
+const itemKey = l => l.project ? 'p' : (TYPE(l.folder)==='readings' ? 'r' : 'l') + l.n;
 function readHash(){
- const [top,u,l] = location.hash.slice(1).split('-'), m = /^([a-z]+)(\d+)$/.exec(top||'');
+ const [top,u,l] = location.hash.slice(1).split('-'), m = /^([a-z]+)(\d*)$/.exec(top||'');
  loc = {};
- if(!m || !F(m[1]) || !F(m[1]).periods.includes(+m[2])) return;
- loc.f = m[1]; loc.p = +m[2];
+ if(!m || !F(m[1])) return;
+ const f = F(m[1]);
+ if(m[2]==='') { const mc = myClass(), s = mc && topInfo(mc); loc.p = s && s.f.id===f.id ? s.p : f.periods[0]; }
+ else if(f.periods.includes(+m[2])) loc.p = +m[2];
+ else return;
+ loc.f = f.id;
  if(TYPE(loc.f)==='projects' || !/^u\d+$/.test(u||'') || !unitsOf(loc.f).includes(+u.slice(1))) return;
  loc.u = +u.slice(1);
  if(l==='op' && TYPE(loc.f)==='lessons'){ loc.op = true; return; }
  if(l==='rv' && TYPE(loc.f)==='lessons'){ loc.rv = true; return; }
- const i = /^l\d+$/.test(l||'') ? +l.slice(1) : -1, src = SRC(loc.f);
- if(src[i] && src[i].folder===loc.f && src[i].unit===loc.u && lp(src[i]).includes(loc.p)) loc.l = i;
+ if(!l) return;
+ const rows = pick(loc.f, loc.p, loc.u), src = SRC(loc.f);
+ const hit = rows.find(([x]) => itemKey(x) === l);                 /* new form: real number */
+ if(hit){ loc.l = hit[1]; return; }
+ const old = /^l(\d+)$/.exec(l), i = old ? +old[1] : -1;          /* old form: place in the list */
+ if(src[i] && rows.some(([,j]) => j===i)) loc.l = i;
+ /* anything else (a lesson not posted yet): the unit page */
 }
-const hashOf = o => o.f ? [o.f+o.p, o.u!=null ? 'u'+o.u : null, o.op ? 'op' : o.rv ? 'rv' : o.l!=null ? 'l'+o.l : null].filter(x => x!=null).join('-') : '';
+/* after readHash: put the full, new-form address in the address bar (no new history step) */
+function fixHash(){
+ if(!loc.f) return;
+ const h = hashOf(loc);
+ if(location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
+}
+const hashOf = o => { if(!o.f) return ''; const it = o.l!=null && SRC(o.f)[o.l] ? itemKey(SRC(o.f)[o.l]) : null;
+ return [o.f+o.p, o.u!=null ? 'u'+o.u : null, o.op ? 'op' : o.rv ? 'rv' : it].filter(x => x!=null).join('-'); };
 const lessonHash = (l,i) => hashOf({f:l.folder, p:(loc.f===l.folder && lp(l).includes(loc.p)) ? loc.p : lp(l)[0], u:l.unit, l:i});
 function go(h){
  q.value = '';
@@ -702,7 +723,7 @@ document.addEventListener('toggle', e => { if(e.target.classList && e.target.cla
 window.addEventListener('hashchange', () => {
  accClosed = false;
  const before = loc.f ? loc.f+loc.p : '';
- readHash();
+ readHash(); fixHash();
  const now = loc.f ? loc.f+loc.p : '';
  if(now) store.set('hub-myclass', now);
  store.set('hub-loc', hashOf(loc));
@@ -716,6 +737,7 @@ if(!location.hash.slice(1)){
  const target = /^[a-z]+\d/.test(saved) ? saved : (mc || '');
  if(target){ history.replaceState(null, '', '#' + target); readHash(); }
 }
+fixHash();
 if(loc.f) store.set('hub-myclass', loc.f + loc.p);
 applyTheme();
 setLang(lang);

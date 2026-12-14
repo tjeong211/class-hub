@@ -39,6 +39,8 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 
 Files loaded by `index.html` end in `?v=dev`; the publish workflow swaps it for the commit id so students get fresh files. Keep `?v=dev` on any new CSS/JS file.
 
+레슨 주소는 #과목반-u유닛-l레슨번호 (`#math1-u5-l2`; unit project `-p`; Reading `#ss3-u3-r14`). 반 없는 `#math-u5-l2`는 QR/Canvas용. 주소 형식은 바꾸지 말 것 (종이 숙제의 QR이 이 주소를 씀).
+
 Adding a lesson should only ever mean editing a data file. Each data file's comment explains the fields.
 
 Private details (school email etc.) live in `CLAUDE.local.md`, which is git-ignored and never pushed.
