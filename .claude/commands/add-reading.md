@@ -11,7 +11,8 @@ Add this Social Studies reading to the class hub: **$ARGUMENTS**
    `unit`, `n`, `title` (English + Spanish), `check`, `words` (optional), `added` = today;
    `date` / `due` stay `''` unless he gave them.
 4. A new unit also needs one line in `SS_UNITS`.
-5. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
+5. Key word definitions go in `SS_WORDS`: use the TCI textbook definitions (fix only typos) and show them to him for OK before adding.
+6. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
 
 ## Rules that always apply (from CLAUDE.md)
 - Do **only** the one item named in the command. If none is named, ask which one — do not guess, do not add others "while you are at it".

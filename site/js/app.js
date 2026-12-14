@@ -269,8 +269,8 @@ function classView(){
  }).join('') + `</div>`;
 }
 
-/* Key word definitions (tap a word to see it). Math: MATH_WORDS in data/math.js. */
-const GLOSS = { lessons: typeof MATH_WORDS === 'object' ? MATH_WORDS : {} };
+/* Key word definitions (tap a word to see it). Math: MATH_WORDS in data/math.js. Social Studies: SS_WORDS in data/social-studies.js. */
+const GLOSS = { lessons: typeof MATH_WORDS === 'object' ? MATH_WORDS : {}, readings: typeof SS_WORDS === 'object' ? SS_WORDS : {} };
 const defOf = (l, word) => { const g = GLOSS[F(l.folder).type] || {}; const d = g[String(word).toLowerCase()]; return d && d[lang] ? d : null; };
 const wordsHtml = l => {
  const ws = (l.words||[]).filter(Boolean); if(!ws.length) return '';

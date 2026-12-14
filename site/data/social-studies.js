@@ -18,5 +18,19 @@ const READINGS = [
   title:{en:'Mohenjodaro', es:'Mohenjo-daro'},
   date:'', due:'', added:'2026-12-11',
   check:'https://drive.google.com/file/d/1oKsS_f_7zgN7jcdfAb4n7u_GmKtXclKv/view',
-  words:['Indus River','citadel','planned city','archaeologist']}
+  words:[['citadel','ciudadela'],['Mohenjodaro','Mohenjo-daro'],['Indus valley civilization','civilización del valle del Indo'],['granary','granero']]}
 ];
+
+/* SS_WORDS: what pops up when a student taps a key word in a reading.
+   Key = the English word exactly as in a reading's words (lowercase is fine). en / es = a short definition.
+   English comes from the TCI textbook; Mr. Jeong checks each definition before it is added. */
+const SS_WORDS = {
+ 'citadel':                   {en:'A fortress built to protect a city.',
+                               es:'Una fortaleza construida para proteger una ciudad.'},
+ 'mohenjodaro':               {en:'One of the first major settlements in ancient India that became a center of the Indus River valley civilization.',
+                               es:'Uno de los primeros asentamientos grandes de la antigua India que se convirtió en un centro de la civilización del valle del río Indo.'},
+ 'indus valley civilization': {en:'An early civilization with an advanced culture, located in the Indus River valley on the Indian subcontinent.',
+                               es:'Una civilización antigua con una cultura avanzada, ubicada en el valle del río Indo en el subcontinente indio.'},
+ 'granary':                   {en:'A place to store grain.',
+                               es:'Un lugar para guardar granos.'}
+};
