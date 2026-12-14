@@ -412,9 +412,11 @@ function lessonView(i){
                    : `<div class="tile off hw" style="--c:${ICON.hw[1]}" aria-disabled="true"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small class="soon">${t.soon}</small>${due}</span></div>`;
   return nav + h + `<div class="grid">${tciT}${chkT}</div>` + pn;
  }
+ /* extra: more student files (Homework B, Shape Cards…) as plain buttons */
+ const extra = (L.extra||[]).filter(x => safe(x.url)).map(x => fileTile0(/^homework/i.test(x.label && x.label.en || '') ? 'hw' : 'one', x.url, '', null, esc(tx(x.label)))).join('');
  const tiles = l.project
-  ? fileTile('slides',L.slides) + fileTile('hw',L.hw,'hw',l,t.projSheet)
-  : fileTile('notes',L.notes) + fileTile('slides',L.slides) + fileTile('one',L.one) + fileTile('hw',L.hw,'hw',l);
+  ? ('slides' in L ? fileTile('slides',L.slides) : '') + extra + ('hw' in L ? fileTile('hw',L.hw,'hw',l,t.projSheet) : '')
+  : fileTile('notes',L.notes) + fileTile('slides',L.slides) + fileTile('one',L.one) + fileTile('hw',L.hw,'hw',l) + extra;
  h += `<div class="grid">${tiles}</div>`;
  if(l.es) h += `<p class="grp esv"><svg class="ico"><use href="#i-globe"/></svg>${t.esH}</p><div class="grid">${fileTile('notes',l.es.notes)}${'slides' in l.es ? fileTile('slides',l.es.slides) : ''}${fileTile('one',l.es.one)}</div>`;
  const helps = ['worked','video'].filter(k => safe((l.help||{})[k]));
