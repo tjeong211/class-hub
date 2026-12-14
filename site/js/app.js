@@ -270,7 +270,7 @@ function classView(){
      const due = isR && validD(l.due) ? ` · ${t.due}: ${shortDate(l.due)}` : '';
      return `<li class="${st}${l.project ? ' proj' : ''}"><span class="dot" aria-hidden="true">${numOf(l)}</span><button type="button" class="tile" style="--c:${f.c}" data-go="${hashOf({f:f.id,p,u,l:i})}"><span><b><span class="sr">${esc(nameN(l))}: </span>${esc(tx(l.title))}${st==='now' ? `<span class="nowchip">${t.dayToday}</span>` : ''}</b><small>${esc(nameN(l))}${when ? ' · ' + when : ''}${due}</small></span></button></li>`;
     }).join('')}</ol>` +
-    (isR ? '' : `<button type="button" class="tile opall" style="--c:${ICON.one[1]}" data-go="${hashOf({f:f.id,p,u,op:true})}"><svg class="ico"><use href="#i-one"/></svg><span><b>${t.opAll}</b><small>${t.opSub}</small></span></button>`)
+    (isR ? '' : `<button type="button" class="tile opall" style="--c:${ICON.one[1]}" data-go="${hashOf({f:f.id,p,u,op:true})}"><svg class="ico"><use href="#i-one"/></svg><span><b>${t.opAll}</b><small>${t.opN.replace('{n}', nL)}</small></span></button>`)
    : `<div class="empty">${t.emptyF}</div>`;
    body = `<div class="ubody">${body}</div>`;
   }
