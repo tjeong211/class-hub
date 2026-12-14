@@ -369,7 +369,7 @@ function projCard(pr, i, kind){
 let pdoneOpen = false;
 function projectsView(){
  const t = T[lang], list = myProjects(loc.f, loc.p);
- if(!list.length) return `<div class="empty">${t.emptyF}</div>`;
+ if(!list.length) return `<div class="empty">${t.emptyP}</div>`;
  const by = st => list.filter(([pr]) => pstate(pr)===st);
  const now = by('now'), next = by('next').sort((a,b) => (a[0].start||'').localeCompare(b[0].start||'')), done = by('done').sort((a,b) => (b[0].end||'').localeCompare(a[0].end||''));
  return (now.length ? `<div class="pcards">${now.map(([pr,i]) => projCard(pr,i,'now')).join('')}</div>` : '') +
@@ -712,3 +712,6 @@ if(loc.f) store.set('hub-myclass', loc.f + loc.p);
 applyTheme();
 setLang(lang);
 }
+
+/* Offline helper: pages opened once still open when the Wi-Fi is slow or off (see sw.js) */
+if('serviceWorker' in navigator && window.isSecureContext) navigator.serviceWorker.register('sw.js').catch(() => {});

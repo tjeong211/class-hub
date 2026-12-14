@@ -19,7 +19,7 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 - A **resource hub only**: Guided Notes, Teacher's Slides (posted after class), One Pager, Homework;
   Social Studies TCI readings + Reading Check PDFs; Intervention Math projects.
 - No submissions (homework is paper, turned in in class), no messaging (questions go to Canvas Inbox).
-- Quick links: Canvas and Aeries are main; NextGen and Classtime are secondary only.
+- No quick-link buttons on the home page (his decision). The only outside button is **Ask Mr. Jeong** (Canvas Inbox through ClassLink). `MORE_LINKS` stay empty unless he asks.
 
 ## Files
 | Path | What it holds |
@@ -35,6 +35,7 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 | `site/calendars/`, `site/doodles/` | Month calendar art and sticker PNGs |
 | `site/css/style.css` | All styles |
 | `site/js/app.js` | Page code (reads the globals above) |
+| `site/sw.js` | Offline helper: pages opened once still open on slow/no Wi‑Fi (Drive files still need internet) |
 
 Files loaded by `index.html` end in `?v=dev`; the publish workflow swaps it for the commit id so students get fresh files. Keep `?v=dev` on any new CSS/JS file.
 
