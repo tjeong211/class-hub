@@ -70,7 +70,7 @@ const LESSONS = [
          hw:'https://drive.google.com/file/d/1i8sKFz8ygkhFHmzKLr2QUSAP4bnmVggC/view'}},
  {folder:'math', unit:4, n:7, project:true, date:'', added:'2026-12-11',
   title:{en:'Winter Bake Sale',es:'Venta de pasteles de invierno'},
-  links:{slides:'https://docs.google.com/presentation/d/1kQf5kV2Q_cfIYpx8wdjSgzDksIvT0UpgLPS1wAWDq0w/edit',
+  links:{slides:'https://docs.google.com/presentation/d/1kQf5kV2Q_cfIYpx8wdjSgzDksIvT0UpgLPS1wAWDq0w/copy',
          hw:'https://drive.google.com/file/d/1WmDzdl3KyNPVAsmpq3oV3_k1f57437PC/view'}},
  {folder:'math', unit:5, n:1, date:'', added:'2026-12-11',
   title:{en:'Adding and Subtracting Decimals',es:'Sumar y restar decimales'},
