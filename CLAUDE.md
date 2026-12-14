@@ -47,6 +47,8 @@ Adding a lesson should only ever mean editing a data file. Each data file's comm
 - Drive access rule: **"1 Student" folders, One Pager / Spanish folders and slides** = personal account
   + tjeong@comptonusd.net (editor) + anyone with the link (viewer). **"2 Teacher" folders** = personal
   account + tjeong@comptonusd.net only (never link-shared). Never link-share a unit/lesson folder or a Quiz folder.
+- Slides students must fill in themselves (e.g. group project slides): link them with `/copy` instead of
+  `/edit` (`https://docs.google.com/presentation/d/FILE_ID/copy`), so a tap makes the student's own copy.
 - Drive file names: `Unit N Lesson N - <Title> - Guided Notes (Student)`, `... - Homework (Student)`,
   `... - Slides`, `Unit N Lesson N - One Pager`. Before adding a link, check the file name is a student file.
 - Every student item should have a Spanish version over time (`es:{notes, slides, one}` in a lesson).

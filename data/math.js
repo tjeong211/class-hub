@@ -79,5 +79,6 @@ const LESSONS = [
          slides:'',
          one:'https://drive.google.com/file/d/1Uy7_RE9pbeieNDtE8yk-gvvc0qrV0l6X/view',
          hw:'https://drive.google.com/file/d/1xSQtpaTTlmrtUMEAzcCELQtO8PWWskIM/view'},
-  es:{notes:'https://drive.google.com/file/d/1LzT8JbWKnC7vN4EDnAF9Y8ntiYWk6NYQ/view'}}
+  es:{notes:'https://drive.google.com/file/d/1LzT8JbWKnC7vN4EDnAF9Y8ntiYWk6NYQ/view',
+      one:'https://drive.google.com/file/d/1arXWsd3ctfVzv-cPkkHxHDKuYvVxfNR_/view'}}
 ];
