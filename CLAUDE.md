@@ -1,0 +1,64 @@
+# 6th Grade Class Hub — rules for Claude
+
+Mr. Jeong's (Justin's) class hub for 6th graders at Bunche Middle School (Compton USD).
+A plain static site (no build step) served by GitHub Pages. Students open it on their own iPads
+(Chromebooks sometimes), with no login.
+
+## Talking with Mr. Jeong
+- Reply in **Korean**. Code, comments and copy-paste prompts can be English.
+- He is new to programming: keep explanations short, plain and focused on the key point.
+- Work in **small steps**, only what was asked. Show the result (screenshots for anything visual)
+  and get his OK before merging into `main` (= what students see).
+
+## Never put on the site, in the data files or in this repo
+- Quiz, test or assessment links (quizzes are paper-only, in class).
+- Answer keys, anything from the **"2 Teacher"** folder, files named Teacher / Answer Key / Lesson Plan.
+- Student names, photos, grades, trackers, or any file with student information.
+
+## What the site is (and is not)
+- A **resource hub only**: Guided Notes, Teacher's Slides (posted after class), One Pager, Homework;
+  Social Studies TCI readings + Reading Check PDFs; Intervention Math projects.
+- No submissions (homework is paper, turned in in class), no messaging (questions go to Canvas Inbox).
+- Quick links: Canvas and Aeries are main; NextGen and Classtime are secondary only.
+
+## Files
+| Path | What it holds |
+|---|---|
+| `index.html` | Page markup only; loads everything below in order |
+| `data/settings.js` | Edit-area rules comment, feature switches, class folders, More links, school start date, This Week (`WEEK`) |
+| `data/math.js` | `MATH_UNITS` + `LESSONS` (Math 6, periods 1 & 4) |
+| `data/social-studies.js` | `SS_UNITS` + `READINGS` (Social Studies, periods 3 & 5, TCI History Alive) |
+| `data/intervention.js` | `PROJECTS` (Intervention Math, periods 6 & 7, project-based) |
+| `i18n/strings.js` | Every word on the page, `en` and `es` |
+| `themes/themes.js` | Monthly pastel palettes + sticker choices |
+| `calendars/`, `doodles/` | Month calendar art and sticker PNGs |
+| `css/style.css` | All styles |
+| `js/app.js` | Page code (reads the globals above) |
+
+Adding a lesson should only ever mean editing a data file. Each data file's comment explains the fields.
+
+## Content rules
+- Add lessons/readings/projects **one at a time, only when he asks** for that specific one.
+- **Teacher's Slides only after class**, when he says so (leave `slides:''` until then).
+- Week numbers keep counting through breaks (school's own way); count from `SCHOOL_START`.
+- All materials come from his Google Drive (his personal account, shared "anyone with the link" —
+  his choice, so he keeps his materials if he changes schools). Social Studies has its own Drive folder.
+  The "Class Hub Planner" sheet only holds links that are not in that Drive folder.
+- Drive file names: `Unit N Lesson N - <Title> - Guided Notes (Student)`, `... - Homework (Student)`,
+  `... - Slides`, `Unit N Lesson N - One Pager`. Before adding a link, check the file name is a student file.
+- Every student item should have a Spanish version over time (`es:{notes, slides, one}` in a lesson).
+
+## Look and accessibility (do not drift)
+- Adventure map / field notebook, not cheesy: cream paper, pastel watercolor, bold black marker stickers.
+- Monthly theme from the student's own date; fonts Fredoka (headings) and Lexend (body).
+- Section order: cover → This Week → 3 steps → folder path + search → folder/lesson trail → More links → footer.
+- EN/ES toggle top right; bilingual key words; Worked Example + Video Help.
+- Simple, calm sentences an 11-year-old English learner can read alone.
+- Big buttons, touch targets ≥ 44px, `prefers-reduced-motion`, dark mode.
+
+## Checking a change
+Serve the folder (`python3 -m http.server`) and screenshot at iPad size (820×1180) in EN and ES,
+light and dark. For changes meant to look the same, compare before/after pixels.
+
+## Later (not yet — only when he asks)
+Drive folder auto-sync (Apps Script / Drive API), automatic This Week, reminders.
