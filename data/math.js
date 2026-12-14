@@ -22,7 +22,8 @@ const MATH_UNITS = [
           One Pagers also show together in the unit's "One Pagers" folder.
    project:true = the unit project. It shows as "P" at the end of the lesson trail; hw = the student project sheet.
    words: key words as ['English','Spanish'].
-   es:   Spanish-version files (optional): es:{notes:'',slides:'',one:''}
+   es:   Spanish-version files (optional): es:{notes:'',one:''}. Spanish slides are not made; add slides:'' only if one is made.
+         Spanish files live in each unit's "Unit N - Spanish (Español)" Drive folder.
    help: Worked Example and Video Help (optional): help:{worked:'',video:''}. A button only shows when it has a link. */
 const LESSONS = [
  {folder:'math', unit:4, n:1, date:'', added:'2026-12-11',
@@ -77,5 +78,6 @@ const LESSONS = [
   links:{notes:'https://drive.google.com/file/d/1POA4NmbD76wQrJvZ6jYMF54zE-HRrfZf/view',
          slides:'',
          one:'https://drive.google.com/file/d/1Uy7_RE9pbeieNDtE8yk-gvvc0qrV0l6X/view',
-         hw:'https://drive.google.com/file/d/1xSQtpaTTlmrtUMEAzcCELQtO8PWWskIM/view'}}
+         hw:'https://drive.google.com/file/d/1xSQtpaTTlmrtUMEAzcCELQtO8PWWskIM/view'},
+  es:{notes:'https://drive.google.com/file/d/1LzT8JbWKnC7vN4EDnAF9Y8ntiYWk6NYQ/view'}}
 ];

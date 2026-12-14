@@ -295,7 +295,7 @@ function lessonView(i){
   ? fileTile('slides',L.slides) + fileTile('hw',L.hw,'hw',l,t.projSheet)
   : fileTile('notes',L.notes) + fileTile('slides',L.slides) + fileTile('one',L.one) + fileTile('hw',L.hw,'hw',l);
  h += `<div class="grid">${tiles}</div>`;
- if(l.es) h += `<p class="grp esv"><svg class="ico"><use href="#i-globe"/></svg>${t.esH}</p><div class="grid">${fileTile('notes',l.es.notes)}${fileTile('slides',l.es.slides)}${fileTile('one',l.es.one)}</div>`;
+ if(l.es) h += `<p class="grp esv"><svg class="ico"><use href="#i-globe"/></svg>${t.esH}</p><div class="grid">${fileTile('notes',l.es.notes)}${'slides' in l.es ? fileTile('slides',l.es.slides) : ''}${fileTile('one',l.es.one)}</div>`;
  const helps = ['worked','video'].filter(k => safe((l.help||{})[k]));
  if(helps.length) h += `<p class="grp"><svg class="ico"><use href="#i-book"/></svg>${t.helpH}</p><div class="grid">${helps.map(k => fileTile(k, l.help[k])).join('')}</div>`;
  return nav + h + pn;
