@@ -216,6 +216,8 @@ function renderCrumbs(){
   if(loc.op) parts.push([hashOf(loc), t.opF]);
   if(loc.l!=null) parts.push([hashOf(loc), tx(SRC(loc.f)[loc.l].title)]);
  }
+ /* in a class folder the back button already says "Home", so the path starts at the folder */
+ if(!term && loc.f && loc.l==null && !loc.op) parts.shift();
  document.getElementById('crumbs').innerHTML = parts.map(([h,lab],i) => {
   const last = i===parts.length-1;
   return (i ? '<span class="sep" aria-hidden="true">›</span>' : '') +
