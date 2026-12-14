@@ -11,3 +11,8 @@
 screenshots/
 # Private notes for Claude (school email etc.)
 CLAUDE.local.md
+
+# QR tool: homework PDFs and QR pictures stay on this computer only
+tools/qr/in/
+tools/qr/out/
+tools/qr/png/
