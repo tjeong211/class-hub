@@ -11,7 +11,8 @@ Add this Math lesson to the class hub: **$ARGUMENTS**
    `unit`, `n`, `title` (English + Spanish), `words` (4–5 key words as ['English','Spanish']),
    `links` (notes, one, hw as `https://drive.google.com/file/d/FILE_ID/view`), `added` = today.
    - `slides:''` — **Teacher's Slides are added only after class**, with /post-slides.
-   - `date` and `due` stay `''` unless he gave them.
+   - **Ask him** (in Korean) for the lesson `date` (the class day) and the homework `due` date (`YYYY-MM-DD`).
+     If he does not know one, leave it `''`. Never guess a date.
    - If a Spanish version exists in the unit's "Unit N - Spanish (Español)" folder, add `es:{notes, one}`.
 3. A new unit also needs one line in `MATH_UNITS` (English + Spanish name).
 4. **Video Help** (he asked for this on every new lesson): find one short official **Khan Academy** video on YouTube

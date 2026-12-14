@@ -11,7 +11,11 @@ Post the Teacher's Slides for: **$ARGUMENTS**
 3. In `site/data/math.js`, set that lesson's `slides:` to `https://docs.google.com/presentation/d/FILE_ID/edit`.
    If students must fill the slides in themselves (e.g. group project slides), use `/copy` instead of `/edit`.
 4. The lesson must already be on the site; if it is not, tell him and suggest /add-lesson first.
-5. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
+5. **Date and homework due date:**
+   - If the lesson's `date` is `''`, set it to today (`YYYY-MM-DD`, the day the class happened). Leave a date that is already there.
+   - Ask him (in Korean) when the homework is due. Put his answer in `due` (`YYYY-MM-DD`).
+     If he does not know, leave `due:''`. Never guess a due date.
+6. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
 
 ## Rules that always apply (from CLAUDE.md)
 - Do **only** the one item named in the command. If none is named, ask which one — do not guess, do not add others "while you are at it".
