@@ -148,7 +148,7 @@ function readHash(){
  if(TYPE(loc.f)==='projects' || !/^u\d+$/.test(u||'') || !unitsOf(loc.f).includes(+u.slice(1))) return;
  loc.u = +u.slice(1);
  if(l==='op' && TYPE(loc.f)==='lessons'){ loc.op = true; return; }
- if(l==='rv'){ loc.rv = true; return; }
+ if(l==='rv' && TYPE(loc.f)==='lessons'){ loc.rv = true; return; }
  const i = /^l\d+$/.test(l||'') ? +l.slice(1) : -1, src = SRC(loc.f);
  if(src[i] && src[i].folder===loc.f && src[i].unit===loc.u && lp(src[i]).includes(loc.p)) loc.l = i;
 }
@@ -273,7 +273,7 @@ function classView(){
      return `<li class="${st}${l.project ? ' proj' : ''}"><span class="dot" aria-hidden="true">${numOf(l)}</span><button type="button" class="tile" style="--c:${f.c}" data-go="${hashOf({f:f.id,p,u,l:i})}"><span><b><span class="sr">${esc(nameN(l))}: </span>${esc(tx(l.title))}${st==='now' ? `<span class="nowchip">${t.dayToday}</span>` : ''}</b><small>${esc(nameN(l))}${when ? ' · ' + when : ''}${due}</small></span></button></li>`;
     }).join('')}</ol>` +
     (isR ? '' : `<button type="button" class="tile opall" style="--c:${ICON.one[1]}" data-go="${hashOf({f:f.id,p,u,op:true})}"><svg class="ico"><use href="#i-one"/></svg><span><b>${t.opAll}</b><small>${t.opN.replace('{n}', nL)}</small></span></button>`) +
-    (hasReview(rows) ? `<button type="button" class="tile opall" style="--c:${ICON.video[1]}" data-go="${hashOf({f:f.id,p,u,rv:true})}"><svg class="ico"><use href="#i-book"/></svg><span><b>${t.rvAll}</b><small>${isR ? t.rvSubR : t.rvSub}</small></span></button>` : '')
+    (!isR && hasReview(rows) ? `<button type="button" class="tile opall" style="--c:${ICON.video[1]}" data-go="${hashOf({f:f.id,p,u,rv:true})}"><svg class="ico"><use href="#i-book"/></svg><span><b>${t.rvAll}</b><small>${t.rvSub}</small></span></button>` : '')
    : `<div class="empty">${t.emptyF}</div>`;
    body = `<div class="ubody">${body}</div>`;
   }
@@ -291,19 +291,21 @@ const wordsHtml = l => {
   return d ? `<button type="button" class="w wdef" aria-expanded="false" data-def="${esc(d[lang])}" data-word="${esc(b ? `${a} · ${b}` : a)}">${inner}</button>` : `<span class="w">${inner}</span>`; };
  return `<div class="words"><b>${T[lang].keyW}</b>${ws.map(chip).join('')}<p class="defbox" role="status" hidden></p></div>`;
 };
-/* Unit review: every key word with its meaning, and each lesson's Video Help, on one page (no quiz content) */
+/* Unit review (Math only): every key word with its meaning, and each lesson's Video Help, on one page (no quiz content) */
 const revWords = l => (l.words||[]).filter(Boolean).map(w => Array.isArray(w) ? w : [w, '']);
 const hasReview = rows => rows.some(([l]) => !l.project && (revWords(l).length || safe((l.help||{}).video)));
 function reviewView(){
  const t = T[lang], f = F(loc.f), rows = pick(loc.f, loc.p, loc.u).filter(([l]) => !l.project);
+ const seen = new Set();
+ /* a word that came up in an earlier lesson of this unit is shown only once */
  const cards = rows.map(([l,i]) => {
-  const ws = revWords(l), vid = safe((l.help||{}).video);
+  const ws = revWords(l).filter(([a]) => { const k = String(a).toLowerCase(); if(seen.has(k)) return false; seen.add(k); return true; }), vid = safe((l.help||{}).video);
   if(!ws.length && !vid) return '';
   const list = ws.map(([a,b]) => { const d = defOf(l, a);
    return `<li><b>${esc(a)}${b ? ` <i>· ${esc(b)}</i>` : ''}</b>${d ? `<span>${esc(d[lang])}</span>` : ''}</li>`; }).join('');
   return `<section class="card rvc"><h3><button type="button" class="rvl" data-go="${hashOf({f:loc.f,p:loc.p,u:loc.u,l:i})}"><small>${esc(nameN(l))}</small>${esc(tx(l.title))}</button></h3>${list ? `<ul class="rvw">${list}</ul>` : ''}${vid ? `<div class="grid">${fileTile('video', vid)}</div>` : ''}</section>`;
  }).join('');
- return cards ? `<p class="rvnote">${f.type==='readings' ? t.rvNoteR : t.rvNote}</p><div class="rvs" style="--c:${f.c}">${cards}</div>` : `<div class="empty">${t.emptyF}</div>`;
+ return cards ? `<p class="rvnote">${t.rvNote}</p><div class="rvs" style="--c:${f.c}">${cards}</div>` : `<div class="empty">${t.emptyF}</div>`;
 }
 function lessonView(i){
  const t = T[lang], src = SRC(loc.f), l = src[i], L = l.links||{}, f = F(l.folder), isR = f.type==='readings';
