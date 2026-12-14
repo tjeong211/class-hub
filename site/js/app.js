@@ -302,7 +302,8 @@ function lessonView(i){
     <li aria-hidden="true">${arr}</li>
     <li><span class="tci-n">${esc(l.n)}</span><span>${t.tciLesson} ${esc(l.n)}</span></li>
    </ol>
-   <p class="tci-s">${t.tciHow}</p></div>`;
+   <p class="tci-s">${t.tciHow}</p>
+   ${classLinkBtn()}</div>`;
   const due = dueBadge(l.due, false);
   const chkT = chk ? `<a class="tile hw" style="--c:${ICON.hw[1]}" href="${esc(chk)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small>${t.checkSub}</small>${due}</span></a>`
                    : `<div class="tile off hw" style="--c:${ICON.hw[1]}" aria-disabled="true"><svg class="ico"><use href="#i-notes"/></svg><span><b>${t.check}</b><small class="soon">${t.soon}</small>${due}</span></div>`;
@@ -451,6 +452,9 @@ function missedItems(f, p){
    "launchpad://" is the ClassLink app's own link, tested on Mr. Jeong's iPad). Elsewhere it opens Canvas Inbox in the browser. */
 const CLASSLINK_APP = 'launchpad://';
 const isIPad = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform==='MacIntel' && navigator.maxTouchPoints > 1);
+const CLASSLINK_WEB = 'https://login.classlink.com/my/comptonusd';
+/* "Open ClassLink" button (TCI card): the app on an iPad, the ClassLink web login elsewhere */
+const classLinkBtn = () => `<a class="pbtn tci-open" href="${isIPad ? CLASSLINK_APP : CLASSLINK_WEB}"${isIPad ? '' : ' target="_blank" rel="noopener"'}><svg class="ico" viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.6"><rect x="4" y="4" width="10" height="10" rx="2.5"/><rect x="18" y="4" width="10" height="10" rx="2.5"/><rect x="4" y="18" width="10" height="10" rx="2.5"/><rect x="18" y="18" width="10" height="10" rx="2.5"/></g></svg>${T[lang].openCL}</a>`;
 function askHtml(){
  const t = T[lang], web = safe(ASK_URL);
  if(!web) return '';
