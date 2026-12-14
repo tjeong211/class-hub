@@ -32,7 +32,7 @@ const FOLDERS = [
 ];
 
 /* LINKS
-   ASK_URL: Canvas Inbox link — shows a small "Ask Mr. Jeong" button in This Week (hidden while "").
+   ASK_URL: Canvas Inbox link — shows an "Ask Mr. Jeong" button on the Home page, next to "Pick your class" (hidden while "").
    MORE_LINKS: the folded "More links" box above the footer. An empty link is hidden; if all are empty, the box is hidden. */
 const ASK_URL = 'https://comptonusd.instructure.com/conversations#filter=type=inbox';
 const MORE_LINKS = [

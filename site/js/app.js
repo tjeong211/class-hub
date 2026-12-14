@@ -375,7 +375,8 @@ function render(){
   h = rows.length ? `<div class="grid">${rows.map(([l,i]) => folderTile(lessonHash(l,i), F(l.folder).c, tx(l.title), `${F(l.folder)[lang]} · ${plist(lp(l))}`)).join('')}</div>`
                   : `<div class="empty">${t.none}</div>`;
  } else if(!loc.f){
-  h = `<div class="homebar"><p>${t.pickClass}</p></div><div class="grid three">${TOPS.map(id => {
+  const ask = safe(ASK_URL);
+  h = `<div class="homebar"><p>${t.pickClass}</p>${ask ? `<a class="pbtn" href="${esc(ask)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-inbox"/></svg>${t.ask}</a>` : ''}</div><div class="grid three">${TOPS.map(id => {
    const {f,p} = topInfo(id), name = `${f[lang]} · ${t.period} ${p}`;
    const rows = pick(f.id,p), nP = rows.filter(([l]) => l.project).length;
    const sub = f.type==='projects' ? count(myProjects(f.id,p).length, 'project') : f.type==='readings' ? count(rows.length, 'reading') : count(rows.length - nP) + (nP ? ` + ${nP} ${nP===1 ? t.project1 : t.projectN}` : '');
@@ -517,8 +518,8 @@ function renderWeekInner(){
  const e = `<div class="card up">${doodle(1)}<h3>${hIco('i-cal')}${t.upH}</h3>${ups.length ? `<ul class="ul">${ups.map(x => { const dt = parseD(x.date);
    return `<li><span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span><span>${esc(x[lang] || x.en || '')}</span></li>`; }).join('')}</ul>` : `<p class="muted">${t.noUp}</p>`}</div>`;
 
- const wn = weekNo(), ask = safe(ASK_URL);
- el.innerHTML = `<div class="wkhead"><h2 id="weekH">${t.weekH}</h2><span class="pill cc" style="--c:${f.c}">${esc(f[lang])} · ${t.period} ${p}</span><span class="when">${wn ? `${t.weekN} ${wn} · ` : ''}${dLabel(TODAY)}</span><span class="wkbtns">${ask ? `<a class="pbtn" href="${esc(ask)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-inbox"/></svg>${t.ask}</a>` : ''}<button type="button" class="pbtn" data-home>${t.change}</button></span></div>
+ const wn = weekNo();
+ el.innerHTML = `<div class="wkhead"><h2 id="weekH">${t.weekH}</h2><span class="pill cc" style="--c:${f.c}">${esc(f[lang])} · ${t.period} ${p}</span><span class="when">${wn ? `${t.weekN} ${wn} · ` : ''}${dLabel(TODAY)}</span><span class="wkbtns"><button type="button" class="pbtn" data-home>${t.change}</button></span></div>
   <div class="wkgrid">${A}${b}${c}${d}${e}</div>`;
 }
 
