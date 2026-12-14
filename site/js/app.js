@@ -562,10 +562,18 @@ function setLang(l){
  document.querySelectorAll('.lang button').forEach(b => b.setAttribute('aria-pressed', b.dataset.lang===l));
  q.placeholder = T[l].find;
  document.title = l==='es' ? 'Centro de la clase de 6.º grado' : '6th Grade Class Hub';
- renderLinks(); renderRegion(); renderWeek(); render(); renderUpdated();
+ renderLinks(); renderRegion(); renderWeek(); render(); renderUpdated(); renderBreak();
  lockHeaderText();
 }
 /* Footer "Updated …" line: shows UPDATED exactly as written (no Date object, so no time-zone shift). */
+/* Break banner (settings.js BREAK): shown from "from" until the day before "back" */
+function renderBreak(){
+ const el = document.getElementById('brk'), b = typeof BREAK === 'object' && BREAK ? BREAK : {};
+ const ok = d => /^\d{4}-\d{2}-\d{2}$/.test(d||''), today = isoD(TODAY);
+ const on = ok(b.from) && ok(b.back) && b.from <= today && today < b.back && b[lang];
+ el.hidden = !on;
+ el.innerHTML = on ? `${TH ? sticker(TH.divider, 'brk-pic', 'c4') : ''}<span>${esc(b[lang])}</span>` : '';
+}
 function renderUpdated(){
  const el = document.getElementById('updated');
  const s = typeof UPDATED === 'string' ? UPDATED.trim() : '';

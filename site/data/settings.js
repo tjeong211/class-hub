@@ -31,6 +31,13 @@ const FOLDERS = [
  {id:'int',  type:'projects', c:'#6a4396', en:'Intervention Math', es:'Matemáticas de intervención', periods:[6,7]}
 ];
 
+/* BREAK BANNER
+   Shows a message at the top of every page from "from" up to the day before "back" (YYYY-MM-DD, the student's own date).
+   It hides itself on the "back" day. Leave from:'' to turn it off. */
+const BREAK = {from:'2026-12-19', back:'2027-01-04',
+ en:'Happy Winter Break! See you on Monday, January 4.',
+ es:'¡Felices vacaciones de invierno! Nos vemos el lunes 4 de enero.'};
+
 /* LINKS
    ASK_URL: Canvas Inbox link — shows an "Ask Mr. Jeong" button on the Home page (hidden while ""). On an iPad the button opens the ClassLink app, with a small "Open in Safari" link to this address.
    MORE_LINKS: the folded "More links" box above the footer. An empty link is hidden; if all are empty, the box is hidden. */
