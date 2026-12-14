@@ -14,13 +14,18 @@ Add this Math lesson to the class hub: **$ARGUMENTS**
    - `date` and `due` stay `''` unless he gave them.
    - If a Spanish version exists in the unit's "Unit N - Spanish (Español)" folder, add `es:{notes, one}`.
 3. A new unit also needs one line in `MATH_UNITS` (English + Spanish name).
-4. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
+4. **Video Help** (he asked for this on every new lesson): find one short official **Khan Academy** video on YouTube
+   that matches the lesson's skill (search `https://www.youtube.com/results?search_query=khan+academy+<topic>`).
+   Check it with `https://www.youtube.com/oembed?url=https://www.youtube.com/watch?v=ID&format=json`:
+   `author_name` must be exactly "Khan Academy". Add `help:{video:'https://www.youtube.com/watch?v=ID'}`.
+   English only (he does not want Spanish videos). Show him the title and link with the screenshots.
+5. Last step: in `site/data/settings.js`, set `UPDATED` to today's date (`YYYY-MM-DD`).
 
 ## Rules that always apply (from CLAUDE.md)
 - Do **only** the one item named in the command. If none is named, ask which one — do not guess, do not add others "while you are at it".
 - **Never** link a Quiz, Test, Assessment, Answer Key, Teacher file, Lesson Plan, or anything in a "2 Teacher" folder — not even in a comment.
 - Never put student names, photos, grades or trackers anywhere in the repo.
-- Every link must be `https://` and a Google Drive / Docs (or TCI) link. Check in Drive that the file name is a **student** file and that it is shared "anyone with the link" (viewer); if it is not, tell him and stop.
+- Every link must be `https://` and a Google Drive / Docs link (TCI, Canvas, or a Khan Academy YouTube video for Video Help). Check in Drive that the file name is a **student** file and that it is shared "anyone with the link" (viewer); if it is not, tell him and stop.
 - Talk to Mr. Jeong in **Korean**, short and plain.
 
 ## Finish the same way every time
