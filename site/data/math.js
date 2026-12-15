@@ -314,7 +314,7 @@ const LESSONS = [
   title:{en:'Part, Percent, or Whole',es:'Parte, porcentaje o entero'},
   es:{notes:'https://drive.google.com/file/d/1KcARWzbhB0q1T86m2LNI-dGBAUVXWcwP/view', one:'https://drive.google.com/file/d/1FwKuxIO5RO6LqPjMZVkAXPNDg465rWmh/view'},
   help:{video:'https://www.youtube.com/watch?v=d1oNF88SAgg'},
-  words:[['unknown','desconocido'],['estimate','estimar'],['percent','porcentaje']],
+  words:[['unknown','desconocido'],['estimate','estimación'],['percent','porcentaje']],
   links:{notes:'https://drive.google.com/file/d/1mAwpIwKpMu8D6FG_S2TmAfYnFKV4SPrG/view',
          slides:'https://docs.google.com/presentation/d/1xYKFmTg4RynCkhDyNW_vAQ9mTVaWazwKjXdbbIGjau0/edit',
          one:'https://drive.google.com/file/d/12EKDC_ItmPrTZMYCuVJ8XEt54TfmCYdm/view',
