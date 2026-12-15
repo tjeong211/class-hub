@@ -16,3 +16,4 @@ CLAUDE.local.md
 tools/qr/in/
 tools/qr/out/
 tools/qr/png/
+__pycache__/
