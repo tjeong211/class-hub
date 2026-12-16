@@ -6,7 +6,7 @@ What it does
      with "Help & videos / Ayuda y videos" under it.
   2. tools/qr/in/*.pdf → tools/qr/out/*.pdf (same file name): the lesson's QR is stamped in the
      top-right corner of page 1, only where that corner is empty. A PDF with no empty corner is skipped
-     and listed at the end. The lesson comes from the file name ("Unit 5 Lesson 2 - ...").
+     and listed at the end. The lesson comes from the file name ("Unit 5 Lesson 2 - ..." or "Unit 4 Project - ...").
 
 The in/, out/ and png/ folders are git-ignored: PDFs never go into the repository.
 
@@ -119,7 +119,11 @@ def main():
     done, skipped = [], []
     for pdf in sorted((HERE / 'in').glob('*.pdf')):
         m = re.search(r'Unit\s*(\d+)\s*Lesson\s*(\d+)', pdf.name, re.I)
-        l = m and next((x for x in ls if x['f'] == 'math' and not x['p'] and x['u'] == int(m[1]) and x['n'] == int(m[2])), None)
+        pm = re.search(r'Unit\s*(\d+)\s*Project', pdf.name, re.I)
+        if m:
+            l = next((x for x in ls if x['f'] == 'math' and not x['p'] and x['u'] == int(m[1]) and x['n'] == int(m[2])), None)
+        else:
+            l = pm and next((x for x in ls if x['f'] == 'math' and x['p'] and x['u'] == int(pm[1])), None)
         if not l:
             if not a.only: skipped.append((pdf.name, 'no matching lesson on the site'))
             continue
