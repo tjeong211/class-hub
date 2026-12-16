@@ -49,7 +49,7 @@ const SCHOOL_START = '2026-08-12';
 
 /* UPDATED: last time the site content changed (YYYY-MM-DD), shown small in the footer. Empty or not a date = the line is hidden.
    Claude가 사이트 내용을 바꿀 때마다 오늘 날짜로 바꿈. */
-const UPDATED = '2026-12-15';
+const UPDATED = '2026-12-16';
 
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
