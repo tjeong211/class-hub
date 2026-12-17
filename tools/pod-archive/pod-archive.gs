@@ -5,8 +5,10 @@
  * from the live deck to the archive deck 8 days after its date (e.g. Monday Dec 7 → moved Tuesday Dec 15, 3 PM).
  *  - Speaker notes (the answers) go with the slide.
  *  - New slides go just before the archive's TEMPLATE slide, in date order.
- *  - A "Week N" divider is copied into the archive in front of that week's first slide,
- *    and leaves the live deck once all of its week's slides have moved.
+ *  - When the week changes, the archive gets a "Week N" divider in front of that week's first slide:
+ *    copied from the live deck if you made one, otherwise made new (same look as the other dividers,
+ *    with the week number, Monday–Thursday dates and the topic from the POD slide).
+ *    A live-deck divider leaves the live deck once all of its week's slides have moved.
  *  - The title slide and TEMPLATE slides never move.
  *
  * Setup (once): see README.md in this folder.
@@ -110,20 +112,29 @@ function run_(apply) {
     log.push((apply ? 'MOVING' : 'PREVIEW (nothing changes)') + ' · now ' + now + ' (' + TZ + ')');
     if (!due.length) log.push('Nothing is due yet.');
 
+    const planned = {}; // weeks that get a divider in this run (for the preview)
     due.forEach(x => {
       log.push('Move ' + x.i.label + (x.i.week ? ' (Week ' + x.i.week + ')' : '') + ' — due ' + x.dueAt.replace('T', ' '));
+      const wk = x.i.week;
+      // the week changed: the archive gets that week's divider, in front of the week's first slide
+      const needDiv = wk != null && !planned[wk] && !hasDivider_(arch, wk, today);
+      const liveDiv = x.div && x.div.i.week === wk ? x.div : null;
+      if (needDiv) {
+        planned[wk] = true;
+        log.push('  + add a Week ' + wk + ' divider to the archive (' + (liveDiv ? 'copied from the live deck' : 'made new: ' + weekRange_(x.i.date) + ' · ' + weekTopic_(x.s)) + ')');
+      }
       if (!apply) return;
-      const wk = x.i.week != null ? x.i.week : (x.div ? x.div.i.week : null);
-      // 1. copy the slide in front of the archive's TEMPLATE (or at the end)
+      // 1. copy the slide in front of the archive's TEMPLATE (or at the end), with its speaker notes
       const copy = insertBeforeTemplate_(arch, x.s, today);
       const n = notes_(x.s);
       if (n && notes_(copy) !== n) copy.getNotesPage().getSpeakerNotesShape().getText().setText(n);
-      // 2. the week's divider, in front of that week's first archive slide, if the archive has none yet
-      if (wk != null && x.div && !hasDivider_(arch, wk, today)) {
-        const d = insertBeforeTemplate_(arch, x.div.s, today);
+      // 2. the divider
+      if (needDiv) {
+        // insert straight in front of the week's first archive slide
         const first = arch.getSlides().findIndex(s => { const i = info_(s, today); return i.kind === 'day' && i.week === wk; });
-        if (first >= 0) d.move(first);
-        log.push('  + copied the Week ' + wk + ' divider into the archive');
+        const at = first >= 0 ? first : arch.getSlides().findIndex(s => s.getObjectId() === copy.getObjectId());
+        const d = liveDiv ? arch.insertSlide(at, liveDiv.s) : newDivider_(arch, wk, x, at, today);
+        if (!d) log.push('  ! no divider in the archive to copy the look from — skipped');
       }
       // 3. only now remove it from the live deck
       x.s.remove();
@@ -153,6 +164,29 @@ function insertBeforeTemplate_(arch, slide, today) {
   const ss = arch.getSlides();
   const t = ss.findIndex(s => info_(s, today).kind === 'template');
   return t >= 0 ? arch.insertSlide(t, slide) : arch.appendSlide(slide);
+}
+/* A new "Week N" divider: a copy of the archive's last divider (same look) with new words. */
+function newDivider_(arch, wk, x, at, today) {
+  const ds = arch.getSlides().filter(s => info_(s, today).kind === 'divider');
+  if (!ds.length) return null;
+  const src = ds[ds.length - 1], old = lines_(src);   // e.g. ["Week 16", "November 30 – December 3", "Dividing Fractions (6.NS.1)"]
+  const d = arch.insertSlide(at, src);
+  const want = ['Week ' + wk, weekRange_(x.i.date), weekTopic_(x.s)];
+  old.slice(0, 3).forEach((o, k) => { if (want[k] && o !== want[k]) d.replaceAllText(o, want[k]); });
+  return d;
+}
+/* "December 14 – 17" or "November 30 – December 3": Monday to Thursday of that date's week */
+function weekRange_(iso) {
+  const dt = new Date(Date.UTC(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10)));
+  const dow = dt.getUTCDay() || 7, mon = new Date(dt.getTime() - (dow - 1) * 864e5), thu = new Date(mon.getTime() + 3 * 864e5);
+  const M = d => Utilities.formatDate(d, 'UTC', 'MMMM'), D = d => +Utilities.formatDate(d, 'UTC', 'd');
+  return M(mon) + ' ' + D(mon) + ' – ' + (M(thu) === M(mon) ? '' : M(thu) + ' ') + D(thu);
+}
+/* "Week 18 · Dividing Fractions · 6.NS.1" → "Dividing Fractions (6.NS.1)";  "Week 14 · Fraction Review" → "Fraction Review" */
+function weekTopic_(slide) {
+  const l = lines_(slide).find(s => /^Week\s+\d+\s+·/.test(s)) || '';
+  const p = l.split('·').slice(1).map(s => s.trim()).filter(Boolean);
+  return p.length >= 2 ? p[0] + ' (' + p.slice(1).join(' · ') + ')' : (p[0] || '');
 }
 function weekInArchive_(arch, wk, today) {
   return arch.getSlides().some(s => { const i = info_(s, today); return i.week === wk; });
