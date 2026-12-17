@@ -618,7 +618,11 @@ function renderWeekInner(){
  const ms = brk ? [] : missedItems(f, p);
  const miss = ms.length ? `<div class="card missed"><h3>${hIco('i-cal')}${t.missed}<span class="hsub">${t.missedSub}</span></h3><ul class="ul">${ms.map(x => { const dt = parseD(x.d);
    return `<li><button type="button" class="mrow" data-go="${x.go}"><span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button></li>`; }).join('')}</ul></div>` : '';
- const A = `<div class="acol">${a}${miss}</div>`;
+ /* Problem of the Day (settings.js POD, Math only): published links, so the speaker-note answers stay hidden */
+ const pd = typeof POD === 'object' && POD ? POD : {}, pT = safe(pd.today), pP = safe(pd.past);
+ const podTile = (u, name, sub) => `<a class="tile pod" style="--c:#0d8a5f" href="${esc(u)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pod"/></svg><span><b>${name}</b><small>${sub}</small></span></a>`;
+ const pod = f.type==='lessons' && (pT || pP) ? `<div class="card podc"><h3>${hIco('i-pod')}${t.podH}</h3><p class="tapnote">${t.podP}${sayBtn(t.podP)}</p><div class="podg">${pT ? podTile(pT, t.podToday, t.podTodayS) : ''}${pP ? podTile(pP, t.podPast, t.podPastS) : ''}</div></div>` : '';
+ const A = `<div class="acol">${a}${pod}${miss}</div>`;
 
  /* b: due this week */
  const items = dueItems(f, p);

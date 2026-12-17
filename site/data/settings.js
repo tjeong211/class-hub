@@ -44,6 +44,12 @@ const BREAK = {from:'2026-12-19', back:'2027-01-04',
    are all inside ClassLink). It is set in js/app.js (CLASSLINK_APP / CLASSLINK_WEB) — nothing to fill in here. */
 const ASK_URL = 'https://comptonusd.instructure.com/conversations#filter=type=inbox';
 
+/* POD (Problem of the Day): Math only, shown in Math's This Week box as two buttons.
+   Use the "Publish to web" links (File → Share → Publish to web), NOT the normal /edit link:
+   the POD decks keep the answers in the speaker notes, and only the published link hides them.
+   today: the live deck (this week's problems).  past: the archive deck.  "" hides that button. */
+const POD = {today:'', past:''};
+
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
 

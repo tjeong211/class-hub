@@ -387,3 +387,7 @@ button.say>svg{width:24px;height:24px;flex:none}
 .rvw li>.say{position:absolute;top:50%;right:8px;transform:translateY(-50%);margin:0}
 .defbox b:has(.say){display:flex;align-items:center;justify-content:space-between;gap:8px}
 .defbox b .say{margin:-4px -6px 2px 0}
+
+/* Problem of the Day card (This Week, Math) */
+.podg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
+.tile.pod{min-height:72px}.tile.pod .ico{width:40px;height:40px}.tile.pod b{font-weight:700}
