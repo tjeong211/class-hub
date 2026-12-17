@@ -48,14 +48,17 @@ const ASK_URL = 'https://comptonusd.instructure.com/conversations#filter=type=in
    Use the "Publish to web" links (File → Share → Publish to web), NOT the normal /edit link:
    the POD decks keep the answers in the speaker notes, and only the published link hides them.
    today: the live deck (this week's problems).  past: the archive deck.  "" hides that button. */
-const POD = {today:'', past:''};
+const POD = {
+ today:'https://docs.google.com/presentation/d/e/2PACX-1vS04OrMbDAtNbMBNsofCfTsTB7PjlZygkwxchz_YEqXR2S5i4tx0sqBbMZA8-7D4-WhPA250ZUJfEtI/pub?start=false&loop=false&delayms=3000',
+ past:'https://docs.google.com/presentation/d/e/2PACX-1vRw7PmsuqQu4Zk2lrnegklmzbBdwZF7dSm1G7QuS3o5Xrj9dy_r_hEQ6HZkmv5iCJYTq_8w1SA25ic9/pub?start=false&loop=false&delayms=3000'
+};
 
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
 
 /* UPDATED: last time the site content changed (YYYY-MM-DD), shown small in the footer. Empty or not a date = the line is hidden.
    Claude가 사이트 내용을 바꿀 때마다 오늘 날짜로 바꿈. */
-const UPDATED = '2026-12-16';
+const UPDATED = '2026-12-17';
 
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
