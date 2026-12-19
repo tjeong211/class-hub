@@ -80,6 +80,11 @@ function ymd_(y, mo, d) { // tz-safe date arithmetic in UTC
 function addDays_(iso, n) {
   return ymd_(+iso.slice(0, 4), +iso.slice(5, 7) - 1, +iso.slice(8, 10) + n);
 }
+function setNotes_(slide, text) {
+  const t = slide.getNotesPage().getSpeakerNotesShape().getText();
+  t.clear();
+  if (text) t.setText(text);
+}
 function notes_(slide) {
   try { return slide.getNotesPage().getSpeakerNotesShape().getText().asString(); } catch (e) { return ''; }
 }
@@ -112,8 +117,10 @@ function run_(apply) {
     log.push((apply ? 'MOVING' : 'PREVIEW (nothing changes)') + ' · now ' + now + ' (' + TZ + ')');
     if (!due.length) log.push('Nothing is due yet.');
 
+    let stopped = false; // set when a copy fails: later slides wait, so the archive keeps its order
     const planned = {}; // weeks that get a divider in this run (for the preview)
     due.forEach(x => {
+      if (stopped) return;
       log.push('Move ' + x.i.label + (x.i.week ? ' (Week ' + x.i.week + ')' : '') + ' — due ' + x.dueAt.replace('T', ' '));
       const wk = x.i.week;
       // the week changed: the archive gets that week's divider, in front of the week's first slide
@@ -125,9 +132,18 @@ function run_(apply) {
       }
       if (!apply) return;
       // 1. copy the slide in front of the archive's TEMPLATE (or at the end), with its speaker notes
-      const copy = insertBeforeTemplate_(arch, x.s, today);
       const n = notes_(x.s);
-      if (n && notes_(copy) !== n) copy.getNotesPage().getSpeakerNotesShape().getText().setText(n);
+      if (!n.trim()) log.push('  ! this slide has no answers in its speaker notes');
+      const copy = insertBeforeTemplate_(arch, x.s, today);
+      // always write the answers ourselves, then read them back from a fresh look-up of the copy
+      setNotes_(copy, n);
+      const back = notes_(arch.getSlideById(copy.getObjectId()));
+      if (back.trim() !== n.trim()) {
+        log.push('  ! the answers did not copy correctly — this slide stays in the live deck. Check it by hand. Later slides wait until tomorrow.');
+        copy.remove();
+        stopped = true;
+        return;
+      }
       // 2. the divider
       if (needDiv) {
         // insert straight in front of the week's first archive slide
