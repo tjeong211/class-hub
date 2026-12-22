@@ -555,7 +555,8 @@ function didItems(f, p, from, to){
  } else {
   for(const [l,i] of SRC(f.id).map((l,i) => [l,i]).filter(([l]) => l.folder===f.id && lp(l).includes(p)))
    for(const d of ldates(l)) if(inR(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i}), o:0});
-  for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){ const k = (t.didK||{})[x.kind] || ''; out.push({d:x.date, title:x[lang] || x.en || k, sub:k, kind:x.kind, o:1}); }
+  for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){ const k = (t.didK||{})[x.kind] || '', num = x.n != null && x.n !== '' ? ` #${x.n}` : '';
+   out.push({d:x.date, title:x[lang] || x.en || (k + num), sub:x.site || k, kind:x.kind, o:1}); }
  }
  return out.sort((a,b) => a.d.localeCompare(b.d) || (a.o||0)-(b.o||0));
 }

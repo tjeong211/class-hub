@@ -70,8 +70,10 @@ const UPDATED = '2026-12-22';
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
    comingUp: quizzes and tests (names only, never a link) — date (YYYY-MM-DD) + name in English and Spanish. Past dates hide by themselves.
-   did:      "Things we did this week" extras that are not lessons — NAMES ONLY, never a link (Mr. Jeong's rule).
-             date (YYYY-MM-DD) + kind + optional name, e.g. {date:'2027-01-07', kind:'qc', en:'Unit 5 Quick Check', es:'Revisión rápida de la Unidad 5'}
+   did:      "Class Log" extras that are not lessons — NAMES ONLY, never a link (Mr. Jeong's rule).
+             date (YYYY-MM-DD) + kind, plus n (number) and site (where students do it), e.g.
+             {date:'2027-01-07', kind:'qc', n:13, site:'Classtime'}  →  "Quick Check #13" with a "Classtime" tag.
+             An own name is optional: en:'…', es:'…' (then it is shown instead of "Quick Check #13").
              kind: 'tm' Task Model · 'cr' Constructive Response · 'pt' Performance Task · 'qc' Quick Check.
              Lessons show up by themselves from their date in math.js.
    Everything else in This Week fills itself from LESSONS, READINGS, PROJECTS and UNITS. */
