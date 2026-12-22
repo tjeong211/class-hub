@@ -70,13 +70,12 @@ const UPDATED = '2026-12-22';
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
    comingUp: quizzes and tests (names only, never a link) — date (YYYY-MM-DD) + name in English and Spanish. Past dates hide by themselves.
-   did:      "Class Log" extras that are not lessons — NAMES ONLY, never a link (Mr. Jeong's rule).
-             date (YYYY-MM-DD) + kind, plus n (number) and site (where students do it), e.g.
-             {date:'2027-01-07', kind:'qc', n:13, site:'Classtime'}  →  "Quick Check #13" with a "Classtime" tag.
-             An own name is optional: en:'…', es:'…' (then it is shown instead of "Quick Check #13").
-             Task Model, Constructive Response and Performance Task are done in the district workbook: no site, so no tag.
-             {date:'2027-01-08', kind:'tm', n:4, page:12}  →  "Task Model #4" with "Workbook p. 12" under it (page is optional).
-             kind: 'tm' Task Model · 'cr' Constructive Response · 'pt' Performance Task · 'qc' Quick Check.
+   did:      "Class Log" extras that are not lessons — NAMES ONLY, never a link (Mr. Jeong's rule). One entry per thing:
+             Quick Check (number + platform):      {date:'2027-01-07', kind:'qc', n:13, site:'Classtime'}   → "Quick Check #13" + Classtime tag
+             Task Model (page):                    {date:'2027-01-08', kind:'tm', page:12}                  → "Task Model" · Workbook p. 12
+             Constructed Response (page):          {date:'2027-01-08', kind:'cr', page:20}                  → "Constructed Response" · Workbook p. 20
+             Performance Task (name + page):       {date:'2027-01-09', kind:'pt', en:'Bake Sale', es:'Venta de pasteles', page:30}
+                                                   → "Bake Sale" · Performance Task · Workbook p. 30
              Lessons show up by themselves from their date in math.js.
    Everything else in This Week fills itself from LESSONS, READINGS, PROJECTS and UNITS. */
 const WEEK = {

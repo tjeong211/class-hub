@@ -555,8 +555,13 @@ function didItems(f, p, from, to){
  } else {
   for(const [l,i] of SRC(f.id).map((l,i) => [l,i]).filter(([l]) => l.folder===f.id && lp(l).includes(p)))
    for(const d of ldates(l)) if(inR(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i}), o:0});
-  for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){ const k = (t.didK||{})[x.kind] || '', num = x.n != null && x.n !== '' ? ` #${x.n}` : '';
-   out.push({d:x.date, title:x[lang] || x.en || (k + num), sub:x.site || '', pg:x.page != null && x.page !== '' ? `${t.didWb} ${x.page}` : '', kind:x.kind, o:1}); }
+  /* Quick Check: number + platform tag · Task Model / Constructed Response: page · Performance Task: name + page */
+  for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){
+   const k = (t.didK||{})[x.kind] || '', has = v => v != null && v !== '', pg = has(x.page) ? `${t.didWb}\u00a0${x.page}` : '', nm = x[lang] || x.en || '';
+   if(x.kind==='qc') out.push({d:x.date, title:k + (has(x.n) ? ` #${x.n}` : ''), sub:x.site || '', kind:x.kind, o:1});
+   else if(x.kind==='pt') out.push({d:x.date, title:nm || k, pg:[nm ? k : '', pg].filter(Boolean).join(' · '), kind:x.kind, o:1});
+   else out.push({d:x.date, title:k, pg, kind:x.kind, o:1});
+  }
  }
  return out.sort((a,b) => a.d.localeCompare(b.d) || (a.o||0)-(b.o||0));
 }
