@@ -556,7 +556,7 @@ function didItems(f, p, from, to){
   for(const [l,i] of SRC(f.id).map((l,i) => [l,i]).filter(([l]) => l.folder===f.id && lp(l).includes(p)))
    for(const d of ldates(l)) if(inR(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i}), o:0});
   for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){ const k = (t.didK||{})[x.kind] || '', num = x.n != null && x.n !== '' ? ` #${x.n}` : '';
-   out.push({d:x.date, title:x[lang] || x.en || (k + num), sub:x.site || '', kind:x.kind, o:1}); }
+   out.push({d:x.date, title:x[lang] || x.en || (k + num), sub:x.site || '', pg:x.page != null && x.page !== '' ? `${t.didWb} ${x.page}` : '', kind:x.kind, o:1}); }
  }
  return out.sort((a,b) => a.d.localeCompare(b.d) || (a.o||0)-(b.o||0));
 }
@@ -625,7 +625,7 @@ function renderWeekInner(){
  const ms = brk ? [] : missedItems(f, p);
  const didRow = x => { const dt = parseD(x.d), box = `<span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span>`;
    return x.go ? `<li><button type="button" class="mrow" data-go="${x.go}">${box}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button></li>`
-     : `<li><div class="mrow nolink">${box}<span><b>${esc(x.title)}</b>${x.sub ? `<small><span class="kchip k-${esc(x.kind||'')}">${esc(x.sub)}</span></small>` : ''}</span></div></li>`; };
+     : `<li><div class="mrow nolink">${box}<span><b>${esc(x.title)}</b>${x.sub ? `<small><span class="kchip k-${esc(x.kind||'')}">${esc(x.sub)}</span></small>` : ''}${x.pg ? `<small>${esc(x.pg)}</small>` : ''}</span></div></li>`; };
  /* earlier weeks of this trimester, newest first, each folded */
  const tm = termNow(), mon0 = isoD(mondayOf(TODAY)), before = d => { const x = parseD(d); x.setDate(x.getDate() - 1); return isoD(x); };
  const old = tm ? didItems(f, p, tm.from, before(mon0)) : [];

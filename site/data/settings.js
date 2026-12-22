@@ -75,7 +75,7 @@ const UPDATED = '2026-12-22';
              {date:'2027-01-07', kind:'qc', n:13, site:'Classtime'}  →  "Quick Check #13" with a "Classtime" tag.
              An own name is optional: en:'…', es:'…' (then it is shown instead of "Quick Check #13").
              Task Model, Constructive Response and Performance Task are done in the district workbook: no site, so no tag.
-             {date:'2027-01-08', kind:'tm', n:4}  →  "Task Model #4".
+             {date:'2027-01-08', kind:'tm', n:4, page:12}  →  "Task Model #4" with "Workbook p. 12" under it (page is optional).
              kind: 'tm' Task Model · 'cr' Constructive Response · 'pt' Performance Task · 'qc' Quick Check.
              Lessons show up by themselves from their date in math.js.
    Everything else in This Week fills itself from LESSONS, READINGS, PROJECTS and UNITS. */
