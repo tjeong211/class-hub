@@ -81,8 +81,8 @@ light and dark. For changes meant to look the same, compare before/after pixels.
 ## Automations (running now)
 | What | Runs where | When | Does |
 |---|---|---|---|
-| `tools/weekly-email/weekly-email.gs` | his Apps Script project "6th Grade Math POD Slideshow" | Sun ~7 PM LA | Fills the "This Week" tab of the Class Hub Planner sheet with next Mon–Fri (day type from the "Breaks" tab), copies last week to "Log", emails him an "Open This Week" link. No email on all-no-school weeks. |
-| `tools/pod-archive/pod-archive.gs` | same Apps Script project | daily ~3 PM LA | Moves POD day slides from the live deck to the archive deck 8 days after their date (with speaker notes = answers, checked), adds "Week N" dividers. |
+| `tools/weekly-email/weekly-email.gs` | his Apps Script project "6th Grade Math This Week" | Sun ~7 PM LA | Fills the "This Week" tab of the Class Hub Planner sheet with next Mon–Fri (day type from the "Breaks" tab), copies last week to "Log", emails him an "Open This Week" link. No email on all-no-school weeks. |
+| `tools/pod-archive/pod-archive.gs` | his Apps Script project "6th Grade Math POD Slideshow" | daily ~3 PM LA | Moves POD day slides from the live deck to the archive deck 8 days after their date (with speaker notes = answers, checked), adds "Week N" dividers. |
 | Claude scheduled task "Class Hub: read This Week + post slides" | this Claude Code session | Mon 5:47 AM LA | Reads "This Week", schedules a post per lesson day (12:30 minimum/last day, 1:30 early release, else 3:30 PM), puts the Teacher's Slides link in `math.js`, pushes to main, writes "✓ posted" in the Posted column. He pre-approved these slide posts (no per-post OK); every other change still needs his OK. |
 
 There is no POD-problem script: he makes POD slides by hand; the site's POD buttons use "Publish to web" links that update by themselves.
