@@ -547,17 +547,23 @@ function dueItems(f, p){
  }
  return all.filter(x => validD(x.due) && (!validD(x.added) || x.added <= today));
 }
-/* what the class did Monday → today, for a student who was absent */
-function missedItems(f, p){
- const mon = isoD(mondayOf(TODAY)), today = isoD(TODAY), inWk = d => validD(d) && d >= mon && d <= today, out = [];
+/* what the class did: lessons (from their dates) + names-only extras (WEEK.did: Task Model, CR, PT, Quick Check) */
+function didItems(f, p, from, to){
+ const t = T[lang], inR = d => validD(d) && d >= from && d <= to, out = [];
  if(f.type==='projects'){
-  for(const [pr,i] of myProjects(f.id, p)) (pr.steps||[]).forEach(s => { if(inWk(s.due)) out.push({d:s.due, title:tx(s.name), sub:tx(pr.title), go:hashOf({f:f.id,p})}); });
+  for(const [pr,i] of myProjects(f.id, p)) (pr.steps||[]).forEach(s => { if(inR(s.due)) out.push({d:s.due, title:tx(s.name), sub:tx(pr.title), go:hashOf({f:f.id,p})}); });
  } else {
   for(const [l,i] of SRC(f.id).map((l,i) => [l,i]).filter(([l]) => l.folder===f.id && lp(l).includes(p)))
-   for(const d of ldates(l)) if(inWk(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i})});
+   for(const d of ldates(l)) if(inR(d)) out.push({d, title:tx(l.title), sub:label(l), go:hashOf({f:f.id,p,u:l.unit,l:i}), o:0});
+  for(const x of (wkOf(f.id + p).did||[])) if(inR(x.date)){ const k = (t.didK||{})[x.kind] || ''; out.push({d:x.date, title:x[lang] || x.en || k, sub:k, kind:x.kind, o:1}); }
  }
- return out.sort((a,b) => a.d.localeCompare(b.d));
+ return out.sort((a,b) => a.d.localeCompare(b.d) || (a.o||0)-(b.o||0));
 }
+const missedItems = (f, p) => didItems(f, p, isoD(mondayOf(TODAY)), isoD(TODAY));
+/* the trimester we are in (settings.js TERMS) */
+const termNow = () => { const d = isoD(TODAY), ts = typeof TERMS==='object' && Array.isArray(TERMS) ? TERMS.filter(x => validD(x.from) && validD(x.to)) : [];
+ return ts.find(x => d >= x.from && d <= x.to) || ts.filter(x => x.to < d).pop() || null; };
+const openWeeks = new Set();
 /* Ask Mr. Jeong: on an iPad the button opens the ClassLink app (students reach Canvas only through ClassLink;
    "launchpad://" is the ClassLink app's own link, tested on Mr. Jeong's iPad). Elsewhere it opens Canvas Inbox in the browser. */
 const CLASSLINK_APP = 'launchpad://';
@@ -616,13 +622,23 @@ function renderWeekInner(){
  const brk = onBreak();
  if(brk) a = `<div class="today none">${hIco('i-cal')}<span><small>${isR ? t.todayR : t.todayL}</small><b style="font-size:19px">${esc(brk)}</b></span></div>`;
  const ms = brk ? [] : missedItems(f, p);
- const miss = ms.length ? `<div class="card missed"><h3>${hIco('i-cal')}${t.missed}<span class="hsub">${t.missedSub}</span></h3><ul class="ul">${ms.map(x => { const dt = parseD(x.d);
-   return `<li><button type="button" class="mrow" data-go="${x.go}"><span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button></li>`; }).join('')}</ul></div>` : '';
+ const didRow = x => { const dt = parseD(x.d), box = `<span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span>`;
+   return x.go ? `<li><button type="button" class="mrow" data-go="${x.go}">${box}<span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span></button></li>`
+     : `<li><div class="mrow nolink">${box}<span>${x.title!==x.sub ? `<b>${esc(x.title)}</b>` : ''}<small><span class="kchip k-${esc(x.kind||'')}">${esc(x.sub)}</span></small></span></div></li>`; };
+ /* earlier weeks of this trimester, newest first, each folded */
+ const tm = termNow(), mon0 = isoD(mondayOf(TODAY)), before = d => { const x = parseD(d); x.setDate(x.getDate() - 1); return isoD(x); };
+ const old = tm ? didItems(f, p, tm.from, before(mon0)) : [];
+ const byWk = {}; old.forEach(x => { const m = isoD(mondayOf(parseD(x.d))); (byWk[m] = byWk[m] || []).push(x); });
+ const wkN = m => validD(SCHOOL_START) ? Math.round((parseD(m) - mondayOf(parseD(SCHOOL_START))) / (7*864e5)) + 1 : 0;
+ const fri = m => { const x = parseD(m); x.setDate(x.getDate() + 4); return x; };
+ const earlier = Object.keys(byWk).sort().reverse().map(m => { const a0 = parseD(m), a1 = fri(m);
+   return `<details class="wkold" data-wk="${m}"${openWeeks.has(m) ? ' open' : ''}><summary><b>${t.weekN} ${wkN(m)}</b><small>${a0.getMonth()+1}/${a0.getDate()} – ${a1.getMonth()+1}/${a1.getDate()} · ${byWk[m].length}</small></summary><ul class="ul">${byWk[m].map(didRow).join('')}</ul></details>`; }).join('');
+ const miss = (ms.length || earlier) ? `<div class="card missed"><h3>${hIco('i-cal')}${t.missed}<span class="hsub">${t.missedSub}</span></h3>${ms.length ? `<ul class="ul">${ms.map(didRow).join('')}</ul>` : `<p class="muted">${t.didNone}</p>`}
+   ${earlier ? `<details class="earlier"${openWeeks.has('all') ? ' open' : ''} data-wk="all"><summary>${t.didEarlier} · ${t.didTerm} ${tm.n}</summary>${earlier}</details>` : ''}</div>` : '';
  /* Problem of the Day (settings.js POD, Math only): published links, so the speaker-note answers stay hidden */
  const pd = typeof POD === 'object' && POD ? POD : {}, pT = safe(pd.today), pP = safe(pd.past);
  const podTile = (u, name, sub) => `<a class="tile pod" style="--c:#0d8a5f" href="${esc(u)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pod"/></svg><span><b>${name}</b><small>${sub}</small></span></a>`;
  const pod = f.type==='lessons' && (pT || pP) ? `<div class="card podc"><h3>${hIco('i-pod')}${t.podH}</h3><p class="tapnote">${t.podP}${sayBtn(t.podP)}</p><div class="podg">${pT ? podTile(pT, t.podToday, t.podTodayS) : ''}${pP ? podTile(pP, t.podPast, t.podPastS) : ''}</div></div>` : '';
- const A = `<div class="acol">${a}${pod}${miss}</div>`;
 
  /* b: due this week */
  const items = dueItems(f, p);
@@ -654,7 +670,7 @@ function renderWeekInner(){
 
  const wn = weekNo();
  el.innerHTML = `<div class="wkhead"><h2 id="weekH">${t.weekH}</h2><span class="pill cc" style="--c:${f.c}">${esc(f[lang])} · ${t.period} ${p}</span><span class="when">${wn ? `${t.weekN} ${wn} · ` : ''}${dLabel(TODAY)}</span><span class="wkbtns"><button type="button" class="pbtn" data-home>${t.change}</button></span></div>
-  <div class="wkgrid${brk ? ' nob' : ''}">${A}${b}${c}${d}${e}</div>`;
+  <div class="wkgrid"><div class="wcol">${a}${pod}${d}</div><div class="wcol">${b}${miss}${c}${e}</div></div>`;
 }
 
 /* the title block gets the height of the longer language, so nothing moves when EN/ES is switched */
@@ -708,6 +724,7 @@ function renderUpdated(){
 }
 
 document.getElementById('sampleNote').hidden = !SHOW_SAMPLE_NOTE;
+document.addEventListener('toggle', e => { const d = e.target; if(d && d.matches && d.matches('details[data-wk]')) d.open ? openWeeks.add(d.dataset.wk) : openWeeks.delete(d.dataset.wk); }, true);
 document.querySelectorAll('.lang button').forEach(b => b.addEventListener('click', () => setLang(b.dataset.lang)));
 document.addEventListener('change', e => {
  const c = e.target.closest('[data-done]'); if(!c) return;

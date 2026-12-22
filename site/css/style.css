@@ -43,9 +43,13 @@ a{color:inherit}:focus-visible{outline:3px solid var(--blue-ink);outline-offset:
 .wkhead .pill{font-size:15px;font-weight:700}
 .when{color:var(--mute);font-size:15px}
 .wkhead .wkbtns{margin-inline-start:auto;display:flex;flex-wrap:wrap;gap:8px}.wkbtns .pbtn{text-decoration:none}.wkbtns .pbtn .ico{width:20px;height:20px}
-.wkgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);grid-template-areas:"a b" "c b" "d e";gap:16px;align-items:start}
-.wkgrid.nob{grid-template-areas:"a c" "d e"}
-@media(max-width:760px){.wkgrid{grid-template-columns:minmax(0,1fr);grid-template-areas:"a" "b" "c" "d" "e"}.wkgrid.nob{grid-template-areas:"a" "c" "d" "e"}}
+/* two equal columns; the last card of each column stretches so both columns end at the same line */
+.wkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
+.wcol{display:flex;flex-direction:column;gap:16px;min-width:0}
+.wcol>:last-child{flex:1 0 auto}
+/* one column on a phone: cards in reading order */
+@media(max-width:760px){.wkgrid{display:flex;flex-direction:column}.wcol{display:contents}
+ .wkgrid .today{order:1}.podc{order:2}.missed{order:3}.duec{order:4}.goal{order:5}.miss{order:6}.up{order:7}}
 .card{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:18px 20px}
 .card h3{font-size:18px;margin-bottom:12px;display:flex;align-items:center;gap:8px}
 .card h3 .ico{width:24px;height:24px;color:var(--blue-ink)}
@@ -57,7 +61,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--blue-ink);outline-offset:
 .today .go svg{width:24px;height:24px}
 .today.none{background:var(--card);color:var(--mute);border:2px dashed var(--line);box-shadow:none;cursor:default}
 .today.none small{color:var(--mute)}.today.none .ico{background:var(--soft);color:var(--mute)}
-.duec{grid-area:b}.goal{grid-area:c}.miss{grid-area:d}.up{grid-area:e}
+
 .goal p{margin:0;font-size:20px;font-weight:500;line-height:1.35}
 .dl,.ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
 .drow{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 12px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink);font:inherit;text-align:start;cursor:pointer}
@@ -188,9 +192,18 @@ body:has(.fab:not([hidden])) .lang{margin-inline-end:140px}
 .row .ico{width:36px;height:36px;color:var(--cc)}
 .row span{flex:1}.row b{display:block;font-weight:500;line-height:1.2}.row small{display:block;color:var(--mute);font-size:14px}
 .row time{flex:none;font-size:14px;color:var(--mute);white-space:nowrap}
-.acol{grid-area:a;display:flex;flex-direction:column;gap:16px;min-width:0}
+
 .missed .ul li{gap:12px}.missed .mrow{display:flex;align-items:center;gap:12px;width:100%;padding:6px 8px;border:0;border-radius:12px;background:none;color:var(--ink);font:inherit;text-align:start;cursor:pointer}
 .missed .mrow:hover{background:var(--soft)}.missed .mrow b{display:block;font-weight:500;line-height:1.2}.missed .mrow small{display:block;font-size:14px;color:var(--mute)}
+.missed .mrow.nolink{cursor:default}.missed .mrow.nolink:hover{background:none}
+.kchip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:13px;font-weight:600;background:var(--soft);color:var(--ink)}
+.k-qc{background:#fde7c8;color:#6b3d00}.k-tm{background:#dbeafe;color:#1e3a8a}.k-cr{background:#ede4fb;color:#4c1d95}.k-pt{background:#d9f2e6;color:#0b5a3c}
+.missed details.earlier{margin-top:12px;border-top:1px dashed var(--line,#cbd5e1);padding-top:10px}
+.missed details summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-weight:600;color:var(--ink);list-style:none}
+.missed details summary::-webkit-details-marker{display:none}
+.missed details summary::before{content:'▸';display:inline-block;transition:transform .2s}.missed details[open]>summary::before{transform:rotate(90deg)}
+.missed details.wkold{margin-inline-start:10px}.missed details.wkold summary small{font-weight:400;color:var(--mute);font-size:14px}
+@media (prefers-reduced-motion:reduce){.missed details summary::before{transition:none}}
 .missed .hsub{font-size:14px;font-weight:400;color:var(--mute);margin-inline-start:4px}
 .trail .dot{display:grid;place-items:center;font:700 13px Lexend,sans-serif;color:var(--c)}
 .trail li.past .dot{color:#fff}.trail li.now .dot{color:var(--on-accent)}

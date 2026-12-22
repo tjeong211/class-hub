@@ -53,19 +53,30 @@ const POD = {
  past:'https://docs.google.com/presentation/d/e/2PACX-1vRw7PmsuqQu4Zk2lrnegklmzbBdwZF7dSm1G7QuS3o5Xrj9dy_r_hEQ6HZkmv5iCJYTq_8w1SA25ic9/pub?start=false&loop=false&delayms=3000'
 };
 
+/* TERMS: the school's trimesters. "Earlier weeks" in This Week shows every week of the trimester we are in now. */
+const TERMS = [
+ {n:1, from:'2026-08-12', to:'2026-11-06'},
+ {n:2, from:'2026-11-09', to:'2027-03-01'},
+ {n:3, from:'2027-03-02', to:'2027-06-04'}
+];
+
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
 
 /* UPDATED: last time the site content changed (YYYY-MM-DD), shown small in the footer. Empty or not a date = the line is hidden.
    Claude가 사이트 내용을 바꿀 때마다 오늘 날짜로 바꿈. */
-const UPDATED = '2026-12-17';
+const UPDATED = '2026-12-22';
 
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
    comingUp: quizzes and tests (names only, never a link) — date (YYYY-MM-DD) + name in English and Spanish. Past dates hide by themselves.
+   did:      "Things we did this week" extras that are not lessons — NAMES ONLY, never a link (Mr. Jeong's rule).
+             date (YYYY-MM-DD) + kind + optional name, e.g. {date:'2027-01-07', kind:'qc', en:'Unit 5 Quick Check', es:'Revisión rápida de la Unidad 5'}
+             kind: 'tm' Task Model · 'cr' Constructive Response · 'pt' Performance Task · 'qc' Quick Check.
+             Lessons show up by themselves from their date in math.js.
    Everything else in This Week fills itself from LESSONS, READINGS, PROJECTS and UNITS. */
 const WEEK = {
- math1:{comingUp:[]},
+ math1:{comingUp:[], did:[]},
  math4:{same:'math1'},
  ss3:{comingUp:[]},
  ss5:{same:'ss3'},
