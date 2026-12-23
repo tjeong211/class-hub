@@ -644,7 +644,7 @@ function renderWeekInner(){
  /* Problem of the Day (settings.js POD, Math only): published links, so the speaker-note answers stay hidden */
  const pd = typeof POD === 'object' && POD ? POD : {}, pT = safe(pd.today), pP = safe(pd.past);
  const podTile = (u, name, sub) => `<a class="tile pod" style="--c:#0d8a5f" href="${esc(u)}" target="_blank" rel="noopener"><svg class="ico"><use href="#i-pod"/></svg><span><b>${name}</b><small>${sub}</small></span></a>`;
- const pod = f.type==='lessons' && (pT || pP) ? `<div class="card podc"><h3>${hIco('i-pod')}${t.podH}</h3><p class="tapnote">${t.podP}${sayBtn(t.podP)}</p><div class="podg">${pT ? podTile(pT, t.podToday, t.podTodayS) : ''}${pP ? podTile(pP, t.podPast, t.podPastS) : ''}</div></div>` : '';
+ const pod = f.type==='lessons' && (pT || pP) ? `<div class="card podc"><h3>${hIco('i-pod')}${t.podH}</h3><p class="tapnote">${brk ? t.podBrk : t.podP}${sayBtn(brk ? t.podBrk : t.podP)}</p><div class="podg">${pT ? podTile(pT, t.podToday, t.podTodayS) : ''}${pP ? podTile(pP, t.podPast, t.podPastS) : ''}</div></div>` : '';
 
  /* b: due this week */
  const items = dueItems(f, p);
@@ -671,7 +671,7 @@ function renderWeekInner(){
 
  /* e: coming up */
  const ups = (wk.comingUp||[]).filter(x => validD(x.date) && dayDiff(x.date) >= 0).sort((x,y) => x.date.localeCompare(y.date)).slice(0,5);
- const e = `<div class="card up">${doodle(1)}<h3>${hIco('i-cal')}${t.upH}</h3>${ups.length ? `<ul class="ul">${ups.map(x => { const dt = parseD(x.date);
+ const e = `<div class="card up${ups.length ? '' : ' empty'}">${doodle(1)}<h3>${hIco('i-cal')}${t.upH}</h3>${ups.length ? `<ul class="ul">${ups.map(x => { const dt = parseD(x.date);
    return `<li><span class="dbox"><small>${DOW[lang][dt.getDay()]}</small><b>${dt.getMonth()+1}/${dt.getDate()}</b></span><span>${esc(x[lang] || x.en || '')}</span></li>`; }).join('')}</ul>` : `<p class="muted">${t.noUp}</p>`}</div>`;
 
  const wn = weekNo();

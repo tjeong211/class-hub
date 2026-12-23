@@ -47,6 +47,7 @@ a{color:inherit}:focus-visible{outline:3px solid var(--blue-ink);outline-offset:
 .wkgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:stretch}
 .wcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .wcol>:last-child{flex:1 0 auto}
+.wcol>.up.empty{flex:0 0 auto}  /* empty Coming Up: only as tall as its words */
 /* one column on a phone: cards in reading order */
 @media(max-width:760px){.wkgrid{display:flex;flex-direction:column}.wcol{display:contents}
  .wkgrid .today{order:1}.podc{order:2}.missed{order:3}.duec{order:4}.goal{order:5}.miss{order:6}.up{order:7}}
