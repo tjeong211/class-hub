@@ -15,6 +15,8 @@
  *   previewPOD()        → only writes in the log what it WOULD move. Changes nothing.
  *   archivePOD()        → moves what is due now.
  *   setupDailyTrigger() → runs archivePOD every day at 3 PM by itself.
+ *   lockLiveDeck()      → run once: turns off "anyone with the link" on the live deck.
+ *                         Students still see it through the "Publish to web" link on the Class Hub.
  */
 
 const LIVE_ID    = '1ufyQtFHr5jmgPJ94fQbCvEsa0yRKb6y-77WCKj6_Uww'; // POD - Problem of the Day 2026-27
@@ -35,6 +37,17 @@ function setupDailyTrigger() {
     .forEach(t => ScriptApp.deleteTrigger(t));
   ScriptApp.newTrigger('archivePOD').timeBased().everyDays(1).atHour(15).nearMinute(5).inTimezone(TZ).create();
   Logger.log('Done: archivePOD will run every day at about 3 PM (' + TZ + ').');
+}
+
+/** Run once. Only people added by name (you + your school account) can open the live deck's /edit link.
+ *  "Publish to web" is separate, so the Class Hub's "Today's Problem" button keeps working. */
+function lockLiveDeck() {
+  const f = DriveApp.getFileById(LIVE_ID);
+  f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
+  Logger.log('Live deck "' + f.getName() + '"');
+  Logger.log('  link sharing now: ' + f.getSharingAccess() + ' / ' + f.getSharingPermission() +
+             '   (PRIVATE / NONE = only people added by name)');
+  Logger.log('  people added by name: ' + f.getEditors().length + ' editor(s), ' + f.getViewers().length + ' viewer(s)');
 }
 
 /* ---------- reading a slide ---------- */
