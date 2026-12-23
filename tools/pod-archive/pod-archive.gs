@@ -4,7 +4,9 @@
  * Every school day at about 3 PM (Los Angeles time) it moves each dated POD slide
  * from the live deck to the archive deck 8 days after its date (e.g. Monday Dec 7 → moved Tuesday Dec 15, 3 PM).
  *  - Speaker notes (the answers) go with the slide.
- *  - New slides go just before the archive's TEMPLATE slide, in date order.
+ *  - The archive shows the NEWEST week first (Week 17, Week 16, Week 15 …), and inside each week
+ *    Monday → Thursday. A new week's slides go right after the title slide; a later day goes after
+ *    the earlier days of its own week.
  *  - When the week changes, the archive gets a "Week N" divider in front of that week's first slide:
  *    copied from the live deck if you made one, otherwise made new (same look as the other dividers,
  *    with the week number, Monday–Thursday dates and the topic from the POD slide).
@@ -149,10 +151,10 @@ function run_(apply) {
         log.push('  + add a Week ' + wk + ' divider to the archive (' + (liveDiv ? 'copied from the live deck' : 'made new: ' + weekRange_(x.i.date) + ' · ' + weekTopic_(x.s)) + ')');
       }
       if (!apply) return;
-      // 1. copy the slide in front of the archive's TEMPLATE (or at the end), with its speaker notes
+      // 1. copy the slide into its week in the archive (newest week first, Mon → Thu inside a week), with its speaker notes
       const n = notes_(x.s);
       if (!n.trim()) log.push('  ! this slide has no answers in its speaker notes');
-      const copy = insertBeforeTemplate_(arch, x.s, today);
+      const copy = arch.insertSlide(slotFor_(arch, x.i, today), x.s);
       // always write the answers ourselves, then read them back from a fresh look-up of the copy
       setNotes_(copy, n);
       const back = notes_(arch.getSlideById(copy.getObjectId()));
@@ -194,10 +196,46 @@ function run_(apply) {
   }
 }
 
-function insertBeforeTemplate_(arch, slide, today) {
-  const ss = arch.getSlides();
-  const t = ss.findIndex(s => info_(s, today).kind === 'template');
-  return t >= 0 ? arch.insertSlide(t, slide) : arch.appendSlide(slide);
+/* Where a day slide goes in the archive (newest week first, Monday → Thursday inside a week):
+ *  - before a later day of the same week, else right after the last slide of its week;
+ *  - a week not in the archive yet goes in front of the first OLDER week (normally right after the title);
+ *  - otherwise (no week number, or no older week) just before the TEMPLATE slide, or at the end. */
+function slotFor_(arch, d, today) {
+  const is = arch.getSlides().map(s => info_(s, today));
+  const tmpl = is.findIndex(i => i.kind === 'template'), end = tmpl >= 0 ? tmpl : is.length;
+  if (d.week == null) return end;
+  const later = is.findIndex(i => i.kind === 'day' && i.week === d.week && i.date > d.date);
+  if (later >= 0) return later;
+  let last = -1; is.forEach((i, k) => { if (i.week === d.week) last = k; });
+  if (last >= 0) return last + 1;
+  const older = is.findIndex(i => i.week != null && i.week < d.week);
+  return older >= 0 ? older : end;
+}
+/* Run once (the archive used to be oldest-first): puts the weeks newest-first, Monday → Thursday inside each.
+ * The title slide stays first, the TEMPLATE stays last, speaker notes stay. previewReorder() only logs. */
+function previewReorder() { return reorder_(false); }
+function reorderArchiveNewestFirst() { return reorder_(true); }
+function reorder_(apply) {
+  const today = Utilities.formatDate(new Date(), TZ, 'yyyy-MM-dd');
+  const arch = SlidesApp.openById(prop_('ARCHIVE_ID'));
+  const ss = arch.getSlides(), is = ss.map(s => info_(s, today));
+  const head = [], tail = [], weeks = {}, order = [];
+  let wk = null;
+  ss.forEach((s, k) => {
+    const i = is[k];
+    if (i.kind === 'divider' || (i.kind === 'day' && i.week != null)) wk = i.week;
+    if (i.kind === 'template') { tail.push(s); return; }
+    if (wk == null) { head.push(s); return; }
+    if (!weeks[wk]) { weeks[wk] = []; order.push(wk); }
+    weeks[wk].push(s);
+  });
+  order.sort((a, b) => b - a);
+  const want = head.concat(...order.map(w => weeks[w]), tail);
+  Logger.log((apply ? 'REORDER' : 'PREVIEW (nothing changes)') + ': ' + order.map(w => 'Week ' + w + ' (' + weeks[w].length + ' slides)').join(' → '));
+  if (want.length !== ss.length) { Logger.log('! slide count does not match — nothing changed'); return; }
+  if (!apply) return;
+  want.forEach((s, k) => s.move(k));
+  Logger.log('Done. ' + want.length + ' slides.');
 }
 /* A new "Week N" divider: a copy of the archive's last divider (same look) with new words. */
 function newDivider_(arch, wk, x, at, today) {
