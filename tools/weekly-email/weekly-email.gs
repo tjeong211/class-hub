@@ -13,7 +13,13 @@
  *
  * Run once: setupWeeklyEmail  (then you can try previewWeeklyEmail / sendWeeklyEmailNow)
  */
-const PLANNER_ID = '1Nv0kchusYauQCxTSHjfwKkiFHMfiFAOxgzGUVxthg5c';
+/* The Planner sheet ID is NOT in this code (the code is in a public repo).
+   Put it in Project Settings → Script Properties:  PLANNER_ID = the Class Hub Planner sheet. */
+function prop_(key) {
+  const v = (PropertiesService.getScriptProperties().getProperty(key) || '').trim();
+  if (!v) throw new Error('Script Properties에 ' + key + '를 넣어주세요 (Project Settings → Script Properties). / Add ' + key + ' in Script Properties.');
+  return v;
+}
 const TZ = 'America/Los_Angeles';
 const HEAD = ['Day', 'Date', 'School day', 'Lesson (type here, e.g. U5 L6)', 'Slides go up', 'Posted (Claude fills this)', 'Notes'];
 const DAYS = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
@@ -38,7 +44,7 @@ function previewWeeklyEmail() {
 function sendWeeklyEmailNow() { weeklyEmail(); }
 
 function weeklyEmail() {
-  const ss = SpreadsheetApp.openById(PLANNER_ID);
+  const ss = SpreadsheetApp.openById(prop_('PLANNER_ID'));
   const tab = ss.getSheetByName('This Week'), log = ss.getSheetByName('Log');
   const monday = nextMonday_(today_());
 
@@ -94,7 +100,7 @@ function buildWeek_(monday) {
   return {rows, allOff: rows.every(r => r[2].startsWith('No school'))};
 }
 function readBreaks_() {
-  const v = SpreadsheetApp.openById(PLANNER_ID).getSheetByName('Breaks').getDataRange().getDisplayValues();
+  const v = SpreadsheetApp.openById(prop_('PLANNER_ID')).getSheetByName('Breaks').getDataRange().getDisplayValues();
   return v.slice(1).filter(r => /^\d{4}-\d\d-\d\d$/.test(r[0])).map(r => ({from: r[0], to: r[1] || r[0], type: r[2], name: r[3]}));
 }
 function dayType_(date, breaks) {

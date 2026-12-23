@@ -14,6 +14,7 @@ A plain static site (no build step) served by GitHub Pages. Students open it on 
 - Quiz, test or assessment links (quizzes are paper-only, in class).
 - Answer keys, anything from the **"2 Teacher"** folder, files named Teacher / Answer Key / Lesson Plan.
 - Student names, photos, grades, trackers, or any file with student information.
+- Google 파일 ID(덱, 시트, 보관 파일)는 저장소에 쓰지 않는다. 학생용 링크는 site/data에만. (Apps Script reads them from Script Properties; the real IDs are in CLAUDE.local.md.)
 
 ## What the site is (and is not)
 - A **resource hub only**: Guided Notes, Teacher's Slides (posted after class), One Pager, Homework;

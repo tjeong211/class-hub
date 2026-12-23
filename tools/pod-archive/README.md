@@ -15,11 +15,28 @@
 
 슬라이드는 지금처럼 만들면 됩니다: 날짜 줄은 `Monday, January 4` 형식, 그 밑 줄은 `Week 20 · ...` 형식.
 
+## 스크립트 속성 (파일 ID 넣기)
+코드는 공개 저장소에 있어서 **파일 ID를 코드에 쓰지 않아요.** 대신 Apps Script에 한 번 넣어 둡니다.
+값이 없으면 실행할 때 "Script Properties에 LIVE_ID를 넣어주세요" 오류가 나고 멈춰요.
+
+1. Apps Script 프로젝트 왼쪽 메뉴의 **⚙️ 프로젝트 설정(Project Settings)**
+2. 맨 아래 **스크립트 속성(Script Properties)** → **스크립트 속성 추가**
+3. 아래 표대로 **속성**과 **값**을 넣고 → **스크립트 속성 저장**
+
+| 속성 | 값 |
+|---|---|
+| `LIVE_ID` | `POD - Problem of the Day 2026-27` 덱의 파일 ID |
+| `ARCHIVE_ID` | `POD Archive 2026-27 (Teacher Only)` 덱의 파일 ID |
+
+파일 ID는 Google 파일 주소의 `/d/` 와 `/edit` 사이 글자예요: `https://docs.google.com/.../d/`**여기**`/edit`
+(같은 프로젝트에 POD와 이메일 스크립트가 같이 있으면 속성 세 개를 한 곳에 다 넣으면 돼요.)
+
 ## 설치 (한 번만, 5분)
 
 1. 개인 계정(덱 주인)으로 https://script.google.com 을 열고 **새 프로젝트**를 만듭니다.
 2. 프로젝트 이름: `POD Auto Archive`.
 3. `Code.gs` 안의 내용을 모두 지우고, `pod-archive.gs` 내용을 통째로 붙여넣고 저장(💾)합니다.
+   그다음 위 **스크립트 속성**에 `LIVE_ID`, `ARCHIVE_ID` 를 넣습니다.
 4. 위쪽 함수 목록에서 **`previewPOD`** 를 고르고 **실행**을 누릅니다.
    - 처음 한 번 권한 확인 창이 나옵니다: 계정 선택 → "고급" → "POD Auto Archive(으)로 이동" → 허용.
    - 아래 "실행 로그"에 무엇을 옮길지만 나옵니다. **아무것도 바뀌지 않습니다.**
@@ -30,4 +47,5 @@
 - 실행 기록: 왼쪽 메뉴 **실행(Executions)**.
 - 끄기: 왼쪽 메뉴 **트리거(Triggers)** → `archivePOD` 옆 ⋮ → 삭제.
 - 지금 바로 옮기기: `archivePOD` 를 골라 실행.
-- 덱을 새 학년도 덱으로 바꾸면 `pod-archive.gs` 맨 위의 `LIVE_ID`, `ARCHIVE_ID` 를 새 파일 ID로 바꿉니다.
+- 덱을 새 학년도 덱으로 바꾸면 **스크립트 속성**의 `LIVE_ID`, `ARCHIVE_ID` 값만 새 파일 ID로 바꿉니다 (코드는 그대로).
+- `lockLiveDeck` (한 번만): live 덱의 "링크가 있는 모든 사용자" 공유를 끕니다. 사이트 버튼은 "웹에 게시" 링크라 계속 열려요.

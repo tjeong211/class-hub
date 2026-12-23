@@ -10,5 +10,21 @@
 ## 설치 (한 번만)
 1. script.google.com → 이미 있는 "6th Grade Math POD Slideshow" 프로젝트 열기
 2. 왼쪽 **파일 +** → 스크립트 → 이름 `weekly-email` → `weekly-email.gs` 내용 전체 붙여넣기 → 저장
+   그다음 아래 **스크립트 속성**에 `PLANNER_ID` 를 넣기
 3. 위쪽 함수 목록에서 `previewWeeklyEmail` 선택 → 실행 → 권한 허용 → 실행 로그 확인
 4. `setupWeeklyEmail` 실행 → "Done" 이 나오면 끝
+
+## 스크립트 속성 (파일 ID 넣기)
+코드는 공개 저장소에 있어서 **파일 ID를 코드에 쓰지 않아요.** 대신 Apps Script에 한 번 넣어 둡니다.
+값이 없으면 실행할 때 "Script Properties에 PLANNER_ID를 넣어주세요" 오류가 나고 멈춰요.
+
+1. Apps Script 프로젝트 왼쪽 메뉴의 **⚙️ 프로젝트 설정(Project Settings)**
+2. 맨 아래 **스크립트 속성(Script Properties)** → **스크립트 속성 추가**
+3. 아래 표대로 **속성**과 **값**을 넣고 → **스크립트 속성 저장**
+
+| 속성 | 값 |
+|---|---|
+| `PLANNER_ID` | `Class Hub Planner` 시트의 파일 ID |
+
+파일 ID는 Google 파일 주소의 `/d/` 와 `/edit` 사이 글자예요: `https://docs.google.com/.../d/`**여기**`/edit`
+(같은 프로젝트에 POD와 이메일 스크립트가 같이 있으면 속성 세 개를 한 곳에 다 넣으면 돼요.)

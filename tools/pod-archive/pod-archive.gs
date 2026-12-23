@@ -19,8 +19,13 @@
  *                         Students still see it through the "Publish to web" link on the Class Hub.
  */
 
-const LIVE_ID    = '1ufyQtFHr5jmgPJ94fQbCvEsa0yRKb6y-77WCKj6_Uww'; // POD - Problem of the Day 2026-27
-const ARCHIVE_ID = '1etV-UmGjx0xm5X8cEx8GKscpXDdjbkAqdgGtZvb-Eu0'; // POD Archive 2026-27 (Teacher Only)
+/* The deck IDs are NOT in this code (the code is in a public repo). Put them in
+   Project Settings → Script Properties:  LIVE_ID = live POD deck,  ARCHIVE_ID = POD archive deck. */
+function prop_(key) {
+  const v = (PropertiesService.getScriptProperties().getProperty(key) || '').trim();
+  if (!v) throw new Error('Script Properties에 ' + key + '를 넣어주세요 (Project Settings → Script Properties). / Add ' + key + ' in Script Properties.');
+  return v;
+}
 const TZ = 'America/Los_Angeles';
 const DAYS_LATER = 8;   // move this many days after the POD date
 const AT = '15:00';     // ... at this time of day
@@ -42,7 +47,7 @@ function setupDailyTrigger() {
 /** Run once. Only people added by name (you + your school account) can open the live deck's /edit link.
  *  "Publish to web" is separate, so the Class Hub's "Today's Problem" button keeps working. */
 function lockLiveDeck() {
-  const f = DriveApp.getFileById(LIVE_ID);
+  const f = DriveApp.getFileById(prop_('LIVE_ID'));
   f.setSharing(DriveApp.Access.PRIVATE, DriveApp.Permission.NONE);
   Logger.log('Live deck "' + f.getName() + '"');
   Logger.log('  link sharing now: ' + f.getSharingAccess() + ' / ' + f.getSharingPermission() +
@@ -110,7 +115,7 @@ function run_(apply) {
   try {
     const now = Utilities.formatDate(new Date(), TZ, "yyyy-MM-dd'T'HH:mm");
     const today = now.slice(0, 10);
-    const live = SlidesApp.openById(LIVE_ID), arch = SlidesApp.openById(ARCHIVE_ID);
+    const live = SlidesApp.openById(prop_('LIVE_ID')), arch = SlidesApp.openById(prop_('ARCHIVE_ID'));
     const ls = live.getSlides().map(s => ({s, i: info_(s, today)}));
 
     // which day slides are due, and which divider each one sits under
