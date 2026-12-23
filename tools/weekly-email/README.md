@@ -8,8 +8,8 @@
 - Claude가 월요일 새벽에 This Week를 읽고, 그날 시간에 Slides를 올린 뒤 **Posted** 칸에 적어요.
 
 ## 설치 (한 번만)
-1. script.google.com → 이미 있는 "6th Grade Math POD Slideshow" 프로젝트 열기
-2. 왼쪽 **파일 +** → 스크립트 → 이름 `weekly-email` → `weekly-email.gs` 내용 전체 붙여넣기 → 저장
+1. script.google.com → **"6th Grade Math This Week"** 프로젝트 열기 (POD와 따로 있는 프로젝트)
+2. 파일 `weekly-email` 열기 (없으면 왼쪽 **파일 +** → 스크립트 → 이름 `weekly-email`) → `weekly-email.gs` 내용 전체 붙여넣기 → 저장
    그다음 아래 **스크립트 속성**에 `PLANNER_ID` 를 넣기
 3. 위쪽 함수 목록에서 `previewWeeklyEmail` 선택 → 실행 → 권한 허용 → 실행 로그 확인
 4. `setupWeeklyEmail` 실행 → "Done" 이 나오면 끝
@@ -27,4 +27,4 @@
 | `PLANNER_ID` | `Class Hub Planner` 시트의 파일 ID |
 
 파일 ID는 Google 파일 주소의 `/d/` 와 `/edit` 사이 글자예요: `https://docs.google.com/.../d/`**여기**`/edit`
-(같은 프로젝트에 POD와 이메일 스크립트가 같이 있으면 속성 세 개를 한 곳에 다 넣으면 돼요.)
+(스크립트 속성은 프로젝트마다 따로예요. 이 프로젝트에는 `PLANNER_ID` 하나만 넣어요.)

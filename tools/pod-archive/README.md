@@ -29,7 +29,7 @@
 | `ARCHIVE_ID` | `POD Archive 2026-27 (Teacher Only)` 덱의 파일 ID |
 
 파일 ID는 Google 파일 주소의 `/d/` 와 `/edit` 사이 글자예요: `https://docs.google.com/.../d/`**여기**`/edit`
-(같은 프로젝트에 POD와 이메일 스크립트가 같이 있으면 속성 세 개를 한 곳에 다 넣으면 돼요.)
+(스크립트 속성은 프로젝트마다 따로예요. **"6th Grade Math POD Slideshow"** 프로젝트에 `LIVE_ID`, `ARCHIVE_ID` 두 개를 넣어요.)
 
 ## 설치 (한 번만, 5분)
 
