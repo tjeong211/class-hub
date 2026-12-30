@@ -154,6 +154,7 @@ function readHash(){
  else if(f.periods.includes(+m[2])) loc.p = +m[2];
  else return;
  loc.f = f.id;
+ if(u==='mw' && mwTab(loc.f + loc.p)){ loc.mw = true; return; }
  if(TYPE(loc.f)==='projects' || !/^u\d+$/.test(u||'') || !unitsOf(loc.f).includes(+u.slice(1))) return;
  loc.u = +u.slice(1);
  if(l==='op' && TYPE(loc.f)==='lessons'){ loc.op = true; return; }
@@ -183,7 +184,7 @@ function fixHash(){
  const h = hashOf(loc);
  if(location.hash.slice(1) !== h) history.replaceState(null, '', '#' + h);
 }
-const hashOf = o => { if(!o.f) return ''; const it = o.l!=null && SRC(o.f)[o.l] ? itemKey(SRC(o.f)[o.l]) : null;
+const hashOf = o => { if(!o.f) return ''; if(o.mw) return o.f + o.p + '-mw'; const it = o.l!=null && SRC(o.f)[o.l] ? itemKey(SRC(o.f)[o.l]) : null;
  return [o.f+o.p, o.u!=null ? 'u'+o.u : null, o.op ? 'op' : o.rv ? 'rv' : it].filter(x => x!=null).join('-'); };
 const lessonHash = (l,i) => hashOf({f:l.folder, p:(loc.f===l.folder && lp(l).includes(loc.p)) ? loc.p : lp(l)[0], u:l.unit, l:i});
 function go(h){
@@ -250,6 +251,7 @@ function renderCrumbs(){
  if(term) parts.push(['#search', t.results]);
  else {
   if(loc.f) parts.push([hashOf({f:loc.f,p:loc.p}), `${F(loc.f)[lang]} · ${t.period} ${loc.p}`]);
+  if(loc.mw) parts.push([hashOf(loc), t.mwH]);
   if(loc.u!=null && (loc.l!=null || loc.op || loc.rv)) parts.push([hashOf({f:loc.f,p:loc.p,u:loc.u}), unitName(loc.f,loc.u)]);
   if(loc.op) parts.push([hashOf(loc), t.opF]);
   if(loc.rv) parts.push([hashOf(loc), t.rvF]);
@@ -490,6 +492,8 @@ function render(){
    const sub = f.type==='projects' ? count(myProjects(f.id,p).length, 'project') : f.type==='readings' ? count(rows.length, 'reading') : count(rows.length - nP) + (nP ? ` + ${nP} ${nP===1 ? t.project1 : t.projectN}` : '');
    return folderTile(hashOf({f:f.id,p}), f.c, name, sub, true);
   }).join('')}</div>` + recentList();
+ } else if(loc.mw){
+  h = missingView();
  } else if(TYPE(loc.f)==='projects'){
   h = projectsView();
  } else if(loc.rv){
@@ -505,12 +509,64 @@ function render(){
  } else h = lessonView(loc.l);
  v.innerHTML = h;
  const ty = loc.f ? TYPE(loc.f) : '';
- document.getElementById('mainH').textContent = (!term && !loc.f) ? t.pickH : (!term && ty==='readings') ? t.readingsH : (!term && ty==='projects') ? t.projectsH : t.lessonsH;
+ document.getElementById('mainH').textContent = (!term && !loc.f) ? t.pickH : (!term && loc.mw) ? t.mwH : (!term && ty==='readings') ? t.readingsH : (!term && ty==='projects') ? t.projectsH : t.lessonsH;
  document.getElementById('steps').hidden = !!loc.f;
  document.querySelector('.fab').hidden = !loc.f && !term;
  renderCrumbs();
  holdScroll(keepY);
 }
+
+/* MISSING WORK (#math1-mw): the student types their 6-digit number; the Apps Script web app answers with
+   only that student's assignments (name, week, done / missing / excused). The number and the answer stay
+   in this page only: nothing is saved on the iPad, and a new class or reload clears it. */
+const mwTab = id => { const m = typeof MISSING==='object' && MISSING; return m && /^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(m.url||'') && m.tabs && m.tabs[id] || ''; };
+let mw = {for:'', id:'', st:'', items:[], updated:'', show:'missing'};
+function missingView(){
+ const t = T[lang], cls = loc.f + loc.p;
+ if(mw.for !== cls) mw = {for:cls, id:'', st:'', items:[], updated:'', show:'missing'};
+ const form = `<form class="mwform" data-mwform><label for="mwid">${t.mwAsk}</label>
+  <div class="mwrow"><input id="mwid" name="id" inputmode="numeric" pattern="[0-9]{6}" maxlength="6" autocomplete="off" autocorrect="off" spellcheck="false" placeholder="123456" value="${esc(mw.id)}" aria-describedby="mwnote">
+  <button type="submit" class="mwgo">${t.mwGo}</button></div>
+  <p id="mwnote" class="muted">${t.mwNote}</p></form>`;
+ let body = '';
+ if(mw.st==='busy') body = `<p class="muted mwmsg" role="status">${t.mwWait}</p>`;
+ else if(mw.st && mw.st!=='ok') body = `<p class="mwmsg warn" role="alert">${t['mwE_'+mw.st] || t.mwE_net}</p>`;
+ else if(mw.st==='ok'){
+  const all = mw.items, nMiss = all.filter(x => x.s==='missing').length, nDone = all.filter(x => x.s==='done').length;
+  const list = all.filter(x => mw.show==='all' || x.s===mw.show || (mw.show==='done' && x.s==='ex'));
+  const segB = (k, lab, n) => `<button type="button" data-mwshow="${k}" aria-pressed="${mw.show===k}">${lab} (${n})</button>`;
+  const weeks = [...new Set(list.map(x => x.w))].sort((a,b) => (b==null) - (a==null) || b - a);
+  const chip = s => `<span class="mwchip mw-${s}">${s==='done' ? t.mwDone : s==='ex' ? t.mwEx : t.mwMiss}</span>`;
+  body = `<div class="mwsum" role="status">${nMiss ? `<b>${nMiss}</b> ${nMiss===1 ? t.mwOne : t.mwMany}` : `<b>${t.caughtUp}</b>`}${mw.updated ? `<small>${t.mwUpd} ${esc(mw.updated)}</small>` : ''}</div>
+   <div class="seg" role="group" aria-label="${t.mwShow}">${segB('missing', t.mwInc, nMiss)}${segB('done', t.mwComp, all.length - nMiss)}${segB('all', t.mwAll, all.length)}</div>
+   ${list.length ? weeks.map(w => `<h3 class="mwweek">${w==null ? t.mwNoWk : `${t.weekN} ${w}`}</h3><ul class="mwlist">${list.filter(x => x.w===w).sort((a,b) => a.o-b.o).map(x =>
+     `<li class="mw-${x.s}"><span>${esc(x.t)}</span>${chip(x.s)}</li>`).join('')}</ul>`).join('')
+   : `<p class="caught">${mw.show==='missing' ? t.caughtUp : t.mwNone}</p>`}`;
+ }
+ else if(mw.st==='') body = '';
+ return `<div class="card mwcard">${form}<div class="mwout" aria-live="polite">${mw.loading ? `<p class="muted mwmsg" role="status">${t.mwLoad}</p>` : body}</div></div>`;
+}
+async function mwLookup(id){
+ const cls = loc.f + loc.p, tab = mwTab(cls);
+ mw = {...mw, for:cls, id, st:'', items:[], loading:true}; render();
+ if(!/^\d{6}$/.test(id)){ mw = {...mw, loading:false, st:'id'}; render(); return; }
+ let r;
+ try{
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+  const res = await fetch(`${MISSING.url}?c=${encodeURIComponent(tab)}&id=${id}`, {signal:ctl.signal, credentials:'omit', cache:'no-store'});
+  clearTimeout(tm); r = await res.json();
+ }catch(e){ r = {ok:false, err:'net'}; }
+ if(mw.for !== cls || mw.id !== id) return;                     /* the student moved on */
+ const items = r && r.ok && Array.isArray(r.items) ? r.items.filter(x => x && typeof x.t==='string' && ['done','missing','ex'].includes(x.s))
+   .map(x => ({t:x.t.slice(0,120), w:Number.isInteger(x.w) ? x.w : null, s:x.s, o:+x.o||0})) : [];
+ mw = {...mw, loading:false, st: r && r.ok ? 'ok' : String(r && r.err || 'net'), items, updated: r && r.ok && typeof r.updated==='string' ? r.updated.slice(0,40) : ''};
+ render();
+ document.querySelector('.mwout')?.focus?.();
+}
+document.addEventListener('submit', e => { const f = e.target.closest('[data-mwform]'); if(!f) return; e.preventDefault();
+ mwLookup(String(f.elements.id.value||'').replace(/\D/g,'')); });
+document.addEventListener('click', e => { const b = e.target.closest('[data-mwshow]'); if(!b) return;
+ mw.show = b.dataset.mwshow; render(); document.querySelector(`[data-mwshow="${mw.show}"]`)?.focus({preventScroll:true}); });
 
 /* THIS WEEK: the student picks their class once; it is remembered on their iPad. */
 let showDone = false;
@@ -664,7 +720,8 @@ function renderWeekInner(){
  const ordered = sortBy==='new' ? recent : recent.slice().sort((x,y) => x.due.localeCompare(y.due) || x.o1-y.o1 || x.o2-y.o2);
  const open = ordered.filter(x => !done.has(x.key)), fin = ordered.filter(x => done.has(x.key));
  const chkRow = (x, on) => `<li class="${on?'fin':''}"><label><span class="cb"><input type="checkbox" data-done="${esc(x.key)}" ${on?'checked':''}><small>${t.doneB}</small></span><span><b>${esc(x.title)}</b><small>${esc(x.sub)}</small></span>${on ? `<span class="due ok">${shortDate(x.due)}</span>` : dueBadge(x.due, true)}</label></li>`;
- const d = `<div class="card miss"><h3>${hIco('i-canvas')}${t.missH}</h3><p class="tapnote">${t.missP}</p>
+ const mwBtn = mwTab(f.id + p) ? `<button type="button" class="mwopen" data-go="${f.id}${p}-mw">${t.mwOpen}</button>` : '';
+ const d = `<div class="card miss"><h3>${hIco('i-canvas')}${t.missH}</h3>${mwBtn}<p class="tapnote">${t.missP}</p>
   ${ordered.length ? `<div class="seg" role="group" aria-label="${t.sortL}"><button type="button" data-sort="soon" aria-pressed="${sortBy==='soon'}">${t.sortSoon}</button><button type="button" data-sort="new" aria-pressed="${sortBy==='new'}">${t.sortNew}</button></div>` : ''}
   ${open.length ? `<ul class="chk">${open.map(x => chkRow(x,false)).join('')}</ul>` : `<p class="caught">${t.caughtUp}</p>`}
   ${fin.length ? `<div class="done-row">${t.finished} (${fin.length}) · <button type="button" class="linkbtn" data-showdone>${showDone ? t.hideDone : t.showDone}</button></div>${showDone ? `<ul class="chk">${fin.map(x => chkRow(x,true)).join('')}</ul>` : ''}` : ''}</div>`;
@@ -806,8 +863,9 @@ window.addEventListener('hashchange', () => {
  readHash(); fixHash();
  const now = loc.f ? loc.f+loc.p : '';
  if(now) store.set('hub-myclass', now);
- store.set('hub-place', hashOf(loc));
+ if(!loc.mw) store.set('hub-place', hashOf(loc));   /* Missing Work is never the page that opens next time */
  renderWeek(); render();
+ if(loc.mw) document.getElementById('mainH').scrollIntoView({block:'start'});
 });
 
 /* First visit: Home. Next visits: the student's own class page (This Week), or where they last were inside it. */

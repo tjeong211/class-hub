@@ -405,3 +405,21 @@ button.say>svg{width:24px;height:24px;flex:none}
 /* Problem of the Day card (This Week, Math) */
 .podg{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin-top:10px}
 .tile.pod{min-height:72px}.tile.pod .ico{width:40px;height:40px}.tile.pod b{font-weight:700}
+/* Missing Work page */
+.mwcard{max-width:720px}
+.mwform label{display:block;font-weight:600;font-size:18px;margin-bottom:8px}
+.mwrow{display:flex;gap:10px;flex-wrap:wrap}
+.mwrow input{font:600 24px Lexend,sans-serif;letter-spacing:.18em;width:9.5ch;min-height:52px;padding:0 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);color:var(--ink)}
+.mwrow input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.mwgo,.mwopen{font:600 17px Lexend,sans-serif;min-height:52px;padding:0 22px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer}
+.mwopen{min-height:44px;margin:4px 0 10px;width:100%}
+.mwout{margin-top:14px;outline:none}
+.mwmsg.warn{color:var(--red,#b3261e);font-weight:500}
+.mwsum{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;margin:6px 0 12px;font-size:18px}
+.mwsum b{font-size:24px}.mwsum small{color:var(--mute);margin-left:auto;font-size:14px}
+.mwweek{font-size:16px;margin:18px 0 6px;color:var(--mute)}
+.mwlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.mwlist li{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+.mwlist li.mw-missing{border-color:#e3a6a0}
+.mwchip{flex:none;font-size:14px;font-weight:600;padding:3px 10px;border-radius:999px}
+.mw-missing .mwchip{background:#fbe3e0;color:#8c1d14}.mw-done .mwchip{background:#d9f2e3;color:#145c34}.mw-ex .mwchip{background:#e6e6ef;color:#3d3d55}

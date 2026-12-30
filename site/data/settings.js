@@ -60,6 +60,12 @@ const TERMS = [
  {n:3, from:'2027-03-02', to:'2027-06-04'}
 ];
 
+/* MISSING WORK: students type their 6-digit student number and see only their own assignments.
+   url:  the Apps Script web app (tools/missing-work). Empty = the Missing Work button is hidden.
+   tabs: which tracker tab each class reads. A class not listed has no Missing Work page.
+   The tracker sheet itself is private; nothing about students is stored on this site. */
+const MISSING = {url:'', tabs:{math1:'Period 1', math4:'Period 4', ss5:'Period 5 Social Studies'}};
+
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
 

@@ -9,7 +9,8 @@
    Problems are listed with the file and the place in the data. Exit code 1 = problems found. */
 const fs = require('fs'), path = require('path'), vm = require('vm');
 
-const ALLOWED_HOSTS = [/^drive\.google\.com$/, /^docs\.google\.com$/, /(^|\.)teachtci\.com$/, /^comptonusd\.instructure\.com$/, /^www\.youtube\.com$/];
+const ALLOWED_HOSTS = [/^drive\.google\.com$/, /^docs\.google\.com$/, /(^|\.)teachtci\.com$/, /^comptonusd\.instructure\.com$/, /^www\.youtube\.com$/,
+  /^script\.google\.com$/];   // only the Missing Work web app (MISSING.url in settings.js)
 const DATA_DIR = process.argv[2] || path.join(__dirname, '..', 'site', 'data');
 
 const files = fs.readdirSync(DATA_DIR).filter(f => f.endsWith('.js')).sort();
