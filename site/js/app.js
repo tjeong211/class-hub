@@ -553,7 +553,7 @@ async function mwLookup(id){
  let r;
  try{
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
-  const res = await fetch(`${MISSING.url}?c=${encodeURIComponent(tab)}&id=${id}`, {signal:ctl.signal, credentials:'omit', cache:'no-store'});
+  const res = await fetch(`${MISSING.url}?k=${encodeURIComponent(tab)}&id=${id}`, {signal:ctl.signal, credentials:'omit', cache:'no-store'});
   clearTimeout(tm); r = await res.json();
  }catch(e){ r = {ok:false, err:'net'}; }
  if(mw.for !== cls || mw.id !== id) return;                     /* the student moved on */

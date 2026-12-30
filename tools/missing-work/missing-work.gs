@@ -29,7 +29,8 @@ const MAX_PER_MINUTE = 120;   // all lookups together; slows down anyone trying 
 
 function doGet(e) {
   const p = (e && e.parameter) || {};
-  return out_(lookup_(String(p.c || ''), String(p.id || '').trim()));
+  return out_(lookup_(String(p.k || ''),   // k = tab name ("c" is reserved by Apps Script)
+                      String(p.id || '').trim()));
 }
 function out_(obj) {
   return ContentService.createTextOutput(JSON.stringify(obj)).setMimeType(ContentService.MimeType.JSON);

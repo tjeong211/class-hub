@@ -64,14 +64,14 @@ const TERMS = [
    url:  the Apps Script web app (tools/missing-work). Empty = the Missing Work button is hidden.
    tabs: which tracker tab each class reads. A class not listed has no Missing Work page.
    The tracker sheet itself is private; nothing about students is stored on this site. */
-const MISSING = {url:'', tabs:{math1:'Period 1', math4:'Period 4', ss3:'Period 3 Social Studies', ss5:'Period 5 Social Studies', int6:'Period 6 Intervention', int7:'Period 7 Intervention'}};
+const MISSING = {url:'https://script.google.com/macros/s/AKfycbzQobuiqA_LvhHJF4NRhDNAeUTmVOYiJELL2mnZI8p2fqDMd0CN848kg_SmKlFIJErfyA/exec', tabs:{math1:'Period 1', math4:'Period 4', ss3:'Period 3 Social Studies', ss5:'Period 5 Social Studies', int6:'Period 6 Intervention', int7:'Period 7 Intervention'}};
 
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
 
 /* UPDATED: last time the site content changed (YYYY-MM-DD), shown small in the footer. Empty or not a date = the line is hidden.
    Claude가 사이트 내용을 바꿀 때마다 오늘 날짜로 바꿈. */
-const UPDATED = '2026-12-23';
+const UPDATED = '2026-12-30';
 
 /* CLASSES — one block per class folder: math1, math4, ss3, ss5, int6, int7.
    same:     use another class's settings, e.g. same:'math1'. Any field you add next to it overrides that one field.
