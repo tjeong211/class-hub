@@ -507,6 +507,9 @@ function render(){
    (esRows.length ? `<p class="grp esv"><svg class="ico"><use href="#i-globe"/></svg>${t.esH}</p><div class="grid">${esRows.map(([l]) => opTile(l, l.es.one)).join('')}</div>` : '')
    : `<div class="empty">${t.emptyF}</div>`;
  } else h = lessonView(loc.l);
+ /* Social Studies and Intervention have no This Week page, so their class page carries the Missing Work button */
+ if(!term && loc.f && !loc.mw && !loc.rv && !loc.op && loc.u==null && loc.l==null && TYPE(loc.f)!=='lessons' && mwTab(loc.f + loc.p))
+  h = `<div class="mwbar"><button type="button" class="mwopen" data-go="${loc.f}${loc.p}-mw">${t.mwOpen}</button></div>` + h;
  v.innerHTML = h;
  const ty = loc.f ? TYPE(loc.f) : '';
  document.getElementById('mainH').textContent = (!term && !loc.f) ? t.pickH : (!term && loc.mw) ? t.mwH : (!term && ty==='readings') ? t.readingsH : (!term && ty==='projects') ? t.projectsH : t.lessonsH;
