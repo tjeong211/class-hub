@@ -64,7 +64,7 @@ const TERMS = [
    url:  the Apps Script web app (tools/missing-work). Empty = the Missing Work button is hidden.
    tabs: which tracker tab each class reads. A class not listed has no Missing Work page.
    The tracker sheet itself is private; nothing about students is stored on this site. */
-const MISSING = {url:'', tabs:{math1:'Period 1', math4:'Period 4', ss5:'Period 5 Social Studies'}};
+const MISSING = {url:'', tabs:{math1:'Period 1', math4:'Period 4', ss3:'Period 3 Social Studies', ss5:'Period 5 Social Studies', int6:'Period 6 Intervention', int7:'Period 7 Intervention'}};
 
 /* SCHOOL_START: first day of school (YYYY-MM-DD). "Week 18" in This Week counts calendar weeks from here. */
 const SCHOOL_START = '2026-08-12';
