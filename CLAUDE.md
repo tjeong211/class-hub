@@ -65,7 +65,7 @@ Private details (school email etc.) live in `CLAUDE.local.md`, which is git-igno
 
 ## Look and accessibility (do not drift)
 - Adventure map / field notebook, not cheesy: cream paper, pastel watercolor, bold black marker stickers.
-- Monthly theme from the student's own date; fonts Fredoka (headings) and Lexend (body).
+- Monthly theme from the student's own date; font **Justin Hand** (his handwriting, `site/fonts/JustinHand-*.woff2`, Spanish accents added) everywhere, Fredoka/Lexend only as fallback.
 - Section order: cover → This Week → 3 steps → folder path + search → folder/lesson trail → More links → footer.
 - EN/ES toggle top right; bilingual key words; Worked Example + Video Help.
 - Simple, calm sentences an 11-year-old English learner can read alone.
