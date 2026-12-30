@@ -538,11 +538,14 @@ function missingView(){
   const all = mw.items, nMiss = all.filter(x => x.s==='missing').length, nDone = all.filter(x => x.s==='done').length;
   const list = all.filter(x => mw.show==='all' || x.s===mw.show || (mw.show==='done' && x.s==='ex'));
   const segB = (k, lab, n) => `<button type="button" data-mwshow="${k}" aria-pressed="${mw.show===k}">${lab} (${n})</button>`;
-  const weeks = [...new Set(list.map(x => x.w))].sort((a,b) => (b==null) - (a==null) || b - a);
+  /* Math groups by week; Social Studies and Intervention show one plain list (no week headings) */
+  const byWeek = TYPE(loc.f)==='lessons';
+  const weeks = byWeek ? [...new Set(list.map(x => x.w))].sort((a,b) => (b==null) - (a==null) || b - a) : [null];
+  const wkH = w => byWeek ? `<h3 class="mwweek">${w==null ? t.mwNoWk : `${t.weekN} ${w}`}</h3>` : '';
   const chip = s => `<span class="mwchip mw-${s}">${s==='done' ? t.mwDone : s==='ex' ? t.mwEx : t.mwMiss}</span>`;
   body = `<div class="mwsum" role="status">${nMiss ? `<b>${nMiss}</b> ${nMiss===1 ? t.mwOne : t.mwMany}` : `<b>${t.caughtUp}</b>`}${mw.updated ? `<small>${t.mwUpd} ${esc(mw.updated)}</small>` : ''}</div>
    <div class="seg" role="group" aria-label="${t.mwShow}">${segB('missing', t.mwInc, nMiss)}${segB('done', t.mwComp, all.length - nMiss)}${segB('all', t.mwAll, all.length)}</div>
-   ${list.length ? weeks.map(w => `<h3 class="mwweek">${w==null ? t.mwNoWk : `${t.weekN} ${w}`}</h3><ul class="mwlist">${list.filter(x => x.w===w).sort((a,b) => a.o-b.o).map(x =>
+   ${list.length ? weeks.map(w => `${wkH(w)}<ul class="mwlist">${list.filter(x => !byWeek || x.w===w).sort((a,b) => a.o-b.o).map(x =>
      `<li class="mw-${x.s}"><span>${esc(x.t)}</span>${chip(x.s)}</li>`).join('')}</ul>`).join('')
    : `<p class="caught">${mw.show==='missing' ? t.caughtUp : t.mwNone}</p>`}`;
  }
