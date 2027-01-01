@@ -63,11 +63,11 @@ GitHub Pages publishes only `site/`. Adding content should only ever mean editin
 2. Serve it (`cd site && python3 -m http.server`) and screenshot at 820×1180 in EN and ES, light and dark.
 3. Commit to the working branch, push it, show him, and wait for his OK before `main`.
 
-## Automations (running now)
-| What | When (LA time) | Does |
-|---|---|---|
-| `tools/weekly-email/` (his Apps Script) | Sun ~7 PM | Fills "This Week" in the planner sheet, logs last week, emails him a link. Silent on no-school weeks. |
-| `tools/pod-archive/` (his Apps Script) | daily ~3 PM | Moves each POD slide to the archive deck 8 days after its date. |
-| Scheduled task "Class Hub: read This Week + post slides" | Mon 5:47 AM | Posts each day's slides and Class Log entry after class, pushes to `main`, writes "✓ posted" in the sheet. |
+## Automations
+His Apps Scripts and the Monday slide-posting task are described in `tools/CLAUDE.md`. Read it before changing `tools/`, This Week or how slides get posted.
 
-He makes POD slides by hand. If a `.gs` file changes, send him the whole file to paste into Apps Script.
+## Saving usage
+- For code, use the `ponytail` skill if it is available: the smallest change that fully works.
+- Read only the files the task needs. Search first, and read long files in parts.
+- Do small changes directly. For a big one, plan it, give the building to the `builder` agent and repetitive work to `helper`, then check the result yourself before showing him.
+- The hard parts stay with you: plans, security rules, saved-data changes, math answers, final check.
